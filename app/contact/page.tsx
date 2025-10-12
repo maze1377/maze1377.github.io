@@ -88,13 +88,13 @@ export default function ContactPage() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="section bg-gradient-to-b from-primary-50 to-white dark:from-neutral-900 dark:to-neutral-950">
+      <section className="section bg-gradient-to-b from-primary-50 to-white">
         <div className="container-custom">
           <div className="max-w-4xl mx-auto text-center space-y-6">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-neutral-900 dark:text-white">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-neutral-900">
               Let&apos;s Work Together
             </h1>
-            <p className="text-xl md:text-2xl text-neutral-600 dark:text-neutral-300">
+            <p className="text-xl md:text-2xl text-neutral-600">
               Ready to scale your systems, optimize your infrastructure, or build a high-performing team?
             </p>
           </div>
@@ -109,11 +109,11 @@ export default function ContactPage() {
               const Icon = method.icon;
               const content = (
                 <div className="glass rounded-2xl p-6 text-center h-full hover:shadow-lg transition-shadow">
-                  <Icon className="w-12 h-12 text-primary-600 dark:text-primary-400 mx-auto mb-4" />
-                  <h3 className="text-lg font-bold text-neutral-900 dark:text-white mb-2">
+                  <Icon className="w-12 h-12 text-primary-600 mx-auto mb-4" />
+                  <h3 className="text-lg font-bold text-neutral-900 mb-2">
                     {method.title}
                   </h3>
-                  <p className="text-neutral-600 dark:text-neutral-400">
+                  <p className="text-neutral-600">
                     {method.value}
                   </p>
                 </div>
@@ -132,17 +132,17 @@ export default function ContactPage() {
           {/* Contact Form */}
           <div className="max-w-3xl mx-auto">
             <div className="glass rounded-3xl p-8 md:p-12">
-              <h2 className="text-3xl font-bold text-neutral-900 dark:text-white mb-2">
+              <h2 className="text-3xl font-bold text-neutral-900 mb-2">
                 Send a Message
               </h2>
-              <p className="text-neutral-600 dark:text-neutral-400 mb-8">
+              <p className="text-neutral-600 mb-8">
                 Fill out the form below and I&apos;ll get back to you within 24-48 hours.
               </p>
 
               <form onSubmit={handleSubmit} className="space-y-6">
                 {/* Name */}
                 <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-neutral-900 dark:text-white mb-2">
+                  <label htmlFor="name" className="block text-sm font-medium text-neutral-900 mb-2">
                     Name <span className="text-red-500">*</span>
                   </label>
                   <input
@@ -152,14 +152,14 @@ export default function ContactPage() {
                     value={formData.name}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 dark:focus:ring-primary-400"
+                    className="w-full px-4 py-3 rounded-xl border border-neutral-300 bg-white text-neutral-900 focus:outline-none focus:ring-2 focus:ring-primary-500"
                     placeholder="Your full name"
                   />
                 </div>
 
                 {/* Email */}
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-neutral-900 dark:text-white mb-2">
+                  <label htmlFor="email" className="block text-sm font-medium text-neutral-900 mb-2">
                     Email <span className="text-red-500">*</span>
                   </label>
                   <input
@@ -169,14 +169,14 @@ export default function ContactPage() {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 dark:focus:ring-primary-400"
+                    className="w-full px-4 py-3 rounded-xl border border-neutral-300 bg-white text-neutral-900 focus:outline-none focus:ring-2 focus:ring-primary-500"
                     placeholder="your@email.com"
                   />
                 </div>
 
                 {/* Company */}
                 <div>
-                  <label htmlFor="company" className="block text-sm font-medium text-neutral-900 dark:text-white mb-2">
+                  <label htmlFor="company" className="block text-sm font-medium text-neutral-900 mb-2">
                     Company / Organization
                   </label>
                   <input
@@ -185,14 +185,14 @@ export default function ContactPage() {
                     name="company"
                     value={formData.company}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 dark:focus:ring-primary-400"
+                    className="w-full px-4 py-3 rounded-xl border border-neutral-300 bg-white text-neutral-900 focus:outline-none focus:ring-2 focus:ring-primary-500"
                     placeholder="Your company name (optional)"
                   />
                 </div>
 
                 {/* Budget/Timeline */}
                 <div>
-                  <label htmlFor="budget" className="block text-sm font-medium text-neutral-900 dark:text-white mb-2">
+                  <label htmlFor="budget" className="block text-sm font-medium text-neutral-900 mb-2">
                     Project Budget / Timeline
                   </label>
                   <select
@@ -200,7 +200,7 @@ export default function ContactPage() {
                     name="budget"
                     value={formData.budget}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 dark:focus:ring-primary-400"
+                    className="w-full px-4 py-3 rounded-xl border border-neutral-300 bg-white text-neutral-900 focus:outline-none focus:ring-2 focus:ring-primary-500"
                   >
                     <option value="">Select an option (optional)</option>
                     <option value="consultation">Free Consultation</option>
@@ -213,7 +213,7 @@ export default function ContactPage() {
 
                 {/* Message */}
                 <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-neutral-900 dark:text-white mb-2">
+                  <label htmlFor="message" className="block text-sm font-medium text-neutral-900 mb-2">
                     Message <span className="text-red-500">*</span>
                   </label>
                   <textarea
@@ -223,20 +223,20 @@ export default function ContactPage() {
                     onChange={handleChange}
                     required
                     rows={6}
-                    className="w-full px-4 py-3 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 dark:focus:ring-primary-400 resize-none"
+                    className="w-full px-4 py-3 rounded-xl border border-neutral-300 bg-white text-neutral-900 focus:outline-none focus:ring-2 focus:ring-primary-500 resize-none"
                     placeholder="Tell me about your project, challenges, or how I can help..."
                   />
                 </div>
 
                 {/* Status Messages */}
                 {status === 'success' && (
-                  <div className="p-4 rounded-xl bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-200">
+                  <div className="p-4 rounded-xl bg-green-100 text-green-800">
                     Thank you for your message! I&apos;ll get back to you within 24-48 hours.
                   </div>
                 )}
 
                 {status === 'error' && (
-                  <div className="p-4 rounded-xl bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-200">
+                  <div className="p-4 rounded-xl bg-red-100 text-red-800">
                     {errorMessage}
                   </div>
                 )}
@@ -250,7 +250,7 @@ export default function ContactPage() {
                   {status === 'submitting' ? 'Sending...' : 'Send Message'}
                 </button>
 
-                <p className="text-sm text-neutral-600 dark:text-neutral-400 text-center">
+                <p className="text-sm text-neutral-600 text-center">
                   By submitting this form, you agree to be contacted about your inquiry.
                 </p>
               </form>
@@ -260,10 +260,10 @@ export default function ContactPage() {
       </section>
 
       {/* Social Links */}
-      <section className="section bg-neutral-50 dark:bg-neutral-900/50">
+      <section className="section bg-neutral-50">
         <div className="container-custom">
           <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-bold mb-8 text-neutral-900 dark:text-white">
+            <h2 className="text-3xl md:text-4xl font-bold mb-8 text-neutral-900">
               Connect on Social Media
             </h2>
             <div className="flex justify-center gap-6">
@@ -273,7 +273,7 @@ export default function ContactPage() {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-6 py-3 glass rounded-xl hover:shadow-lg transition-all font-medium text-neutral-700 dark:text-neutral-300 hover:text-primary-600 dark:hover:text-primary-400"
+                  className="px-6 py-3 glass rounded-xl hover:shadow-lg transition-all font-medium text-neutral-700 hover:text-primary-600"
                 >
                   {link.name}
                 </a>

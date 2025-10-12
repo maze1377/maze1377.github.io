@@ -3,17 +3,17 @@ import { NAVIGATION_ITEMS } from '@/lib/constants';
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-neutral-50 dark:bg-neutral-950">
+    <div className="min-h-screen flex items-center justify-center bg-neutral-50">
       <div className="container-custom">
         <div className="max-w-2xl mx-auto text-center space-y-8">
           <div className="space-y-4">
-            <h1 className="text-8xl md:text-9xl font-bold text-primary-600 dark:text-primary-400">
+            <h1 className="text-8xl md:text-9xl font-bold text-primary-600">
               404
             </h1>
-            <h2 className="text-3xl md:text-4xl font-bold text-neutral-900 dark:text-white">
+            <h2 className="text-3xl md:text-4xl font-bold text-neutral-900">
               Page Not Found
             </h2>
-            <p className="text-lg text-neutral-600 dark:text-neutral-300">
+            <p className="text-lg text-neutral-600">
               The page you&apos;re looking for doesn&apos;t exist or has been moved.
             </p>
           </div>
@@ -27,7 +27,7 @@ export default function NotFound() {
             </Link>
 
             <div className="pt-8">
-              <p className="text-sm font-semibold text-neutral-500 dark:text-neutral-400 mb-4">
+              <p className="text-sm font-semibold text-neutral-500 mb-4">
                 Quick Links:
               </p>
               <div className="flex flex-wrap gap-3 justify-center">
@@ -35,7 +35,7 @@ export default function NotFound() {
                   <Link
                     key={item.id}
                     href={item.href}
-                    className="px-4 py-2 text-sm font-medium text-neutral-700 dark:text-neutral-300 hover:text-primary-600 dark:hover:text-primary-400 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+                    className="px-4 py-2 text-sm font-medium text-neutral-700 hover:text-primary-600 rounded-lg hover:bg-neutral-100 transition-colors"
                   >
                     {item.name}
                   </Link>

@@ -4,7 +4,7 @@
 User-agent: *
 Allow: /
 
-# Sitemap location
+# Sitemap location (update with your actual domain)
 Sitemap: https://mahdiakbarizarkesh.ir/sitemap.xml
 
 # Disallow specific paths

@@ -31,13 +31,13 @@ export function Footer() {
   const footerLinks = NAVIGATION_ITEMS.filter((item) => item.id !== 'home');
 
   return (
-    <footer className="bg-neutral-50 dark:bg-neutral-900 border-t border-neutral-200 dark:border-neutral-800">
+    <footer className="bg-neutral-50 border-t border-neutral-200">
       <div className="container-custom py-12 md:py-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           {/* Brand */}
           <div>
             <h3 className="text-lg font-bold mb-4 gradient-text">{SITE_CONFIG.name}</h3>
-            <p className="text-sm text-neutral-600 dark:text-neutral-300">
+            <p className="text-sm text-neutral-600">
               {SITE_CONFIG.title}
               <br />
               Building scalable systems that serve millions
@@ -46,7 +46,7 @@ export function Footer() {
 
           {/* Navigation */}
           <div>
-            <h3 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100 mb-4">
+            <h3 className="text-sm font-semibold text-neutral-900 mb-4">
               Quick Links
             </h3>
             <ul className="space-y-2">
@@ -54,7 +54,7 @@ export function Footer() {
                 <li key={item.id}>
                   <Link
                     href={item.href}
-                    className="text-sm text-neutral-600 dark:text-neutral-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+                    className="text-sm text-neutral-600 hover:text-primary-600 transition-colors"
                   >
                     {item.name}
                   </Link>
@@ -65,7 +65,7 @@ export function Footer() {
 
           {/* Social */}
           <div>
-            <h3 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100 mb-4">
+            <h3 className="text-sm font-semibold text-neutral-900 mb-4">
               Connect
             </h3>
             <div className="flex space-x-4">
@@ -77,7 +77,7 @@ export function Footer() {
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2.5 rounded-lg text-neutral-600 dark:text-neutral-400 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+                    className="p-2.5 rounded-lg text-neutral-600 hover:text-primary-600 hover:bg-neutral-100 transition-colors"
                     aria-label={`Visit ${item.name} profile`}
                   >
                     <Icon className="h-6 w-6" aria-hidden="true" />
@@ -86,12 +86,12 @@ export function Footer() {
               })}
             </div>
             <div className="mt-4">
-              <p className="text-sm text-neutral-600 dark:text-neutral-300">
+              <p className="text-sm text-neutral-600">
                 {SITE_CONFIG.location}
                 <br />
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
-                  className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+                  className="hover:text-primary-600 transition-colors"
                   rel="noopener"
                 >
                   {SITE_CONFIG.email}
@@ -102,15 +102,15 @@ export function Footer() {
         </div>
 
         {/* Bottom */}
-        <div className="pt-8 border-t border-neutral-200 dark:border-neutral-800">
+        <div className="pt-8 border-t border-neutral-200">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            <p className="text-sm text-neutral-600 dark:text-neutral-300">
+            <p className="text-sm text-neutral-600">
               © {new Date().getFullYear()} {SITE_CONFIG.name}. All rights reserved.
             </p>
             <div className="flex space-x-6">
               <Link
                 href="/privacy"
-                className="text-sm text-neutral-600 dark:text-neutral-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+                className="text-sm text-neutral-600 hover:text-primary-600 transition-colors"
               >
                 Privacy Policy
               </Link>

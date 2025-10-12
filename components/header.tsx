@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
-import { ThemeToggle } from './theme-toggle';
 import { NAVIGATION_ITEMS } from '@/lib/constants';
 
 export function Header() {
@@ -49,8 +48,8 @@ export function Header() {
                   href={item.href}
                   className={`px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
                     isActive
-                      ? 'text-primary-600 dark:text-primary-400 bg-neutral-100 dark:bg-neutral-800'
-                      : 'text-neutral-700 dark:text-neutral-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-neutral-100 dark:hover:bg-neutral-800'
+                      ? 'text-primary-600 bg-neutral-100'
+                      : 'text-neutral-700 hover:text-primary-600 hover:bg-neutral-100'
                   }`}
                   aria-current={isActive ? 'page' : undefined}
                 >
@@ -60,14 +59,12 @@ export function Header() {
             })}
           </div>
 
-          {/* Theme Toggle & Mobile Menu Button */}
-          <div className="flex items-center space-x-2">
-            <ThemeToggle />
-
+          {/* Mobile Menu Button */}
+          <div className="flex items-center">
             {/* Mobile menu button - 44px touch target */}
             <button
               type="button"
-              className="md:hidden p-2.5 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+              className="md:hidden p-2.5 rounded-lg hover:bg-neutral-100 transition-colors"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-expanded={mobileMenuOpen}
               aria-label="Toggle navigation menu"
@@ -98,8 +95,8 @@ export function Header() {
                   href={item.href}
                   className={`block px-3 py-2 text-base font-medium rounded-lg transition-colors ${
                     isActive
-                      ? 'text-primary-600 dark:text-primary-400 bg-neutral-100 dark:bg-neutral-800'
-                      : 'text-neutral-700 dark:text-neutral-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-neutral-100 dark:hover:bg-neutral-800'
+                      ? 'text-primary-600 bg-neutral-100'
+                      : 'text-neutral-700 hover:text-primary-600 hover:bg-neutral-100'
                   }`}
                   onClick={() => setMobileMenuOpen(false)}
                   aria-current={isActive ? 'page' : undefined}

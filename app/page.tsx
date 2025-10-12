@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { RocketLaunchIcon, CpuChipIcon, ArrowRightIcon } from '@heroicons/react/24/outline';
 import { HIGHLIGHTS, SKILL_CATEGORIES } from '@/lib/data/homepage';
@@ -10,7 +11,7 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="section bg-gradient-to-b from-neutral-50 to-white dark:from-neutral-900 dark:to-neutral-950">
+      <section className="section bg-gradient-to-b from-neutral-50 to-white">
         <div className="container-custom">
           <motion.div
             className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
@@ -21,26 +22,26 @@ export default function Home() {
             {/* Left: Text content */}
             <motion.div variants={fadeInUp} className="space-y-6">
               <div className="space-y-4">
-                <p className="text-lg font-medium text-primary-600 dark:text-primary-400">
+                <p className="text-lg font-medium text-primary-600">
                   Hi, I&apos;m
                 </p>
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-neutral-900 dark:text-white">
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-neutral-900">
                   Mehdi Akbari Zarkesh
                 </h1>
                 <p className="text-2xl md:text-3xl font-semibold gradient-text">
-                  AI Product Manager & System Architect
+                  AI <strong className="font-bold">Technical</strong> Product Manager & System Architect
                 </p>
-                <p className="text-lg md:text-xl text-neutral-600 dark:text-neutral-200 max-w-2xl">
-                  AI-focused Technical Product Manager building <strong className="text-primary-600 dark:text-primary-400">multi-agent systems</strong> at Co-Planet.
-                  Expert in modern AI product stack with experience spanning <strong className="text-primary-600 dark:text-primary-400">0→1 ventures and growth-stage startups</strong>.
-                  Architected <strong className="text-primary-600 dark:text-primary-400">10K+ RPS systems</strong> with Golang and Kubernetes,
-                  worked on products with <strong className="text-primary-600 dark:text-primary-400">51M+ users</strong> at Cafe Bazaar.
+                <p className="text-lg md:text-xl text-neutral-600 max-w-2xl">
+                  AI-focused <strong>Technical</strong> Product Manager building <strong className="text-primary-600">multi-agent systems</strong> at alienintellect.ai.
+                  Expert in modern AI product stack with experience spanning <strong className="text-primary-600">0→1 ventures and growth-stage startups</strong>.
+                  Architected <strong className="text-primary-600">10K+ RPS systems</strong> with Python (with some Golang) and Kubernetes,
+                  worked on products with <strong className="text-primary-600">51M+ users</strong> at Cafe Bazaar.
                 </p>
               </div>
 
-              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800">
+              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-green-50 border border-green-200">
                 <span className="w-2.5 h-2.5 rounded-full bg-green-500" aria-hidden="true"></span>
-                <span className="text-sm font-medium text-green-700 dark:text-green-300">
+                <span className="text-sm font-medium text-green-700">
                   Available for consulting and full-time opportunities
                 </span>
               </div>
@@ -56,7 +57,7 @@ export default function Home() {
                 </Link>
                 <Link
                   href="/portfolio"
-                  className="inline-flex items-center justify-center px-6 py-3 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 font-medium rounded-xl border-2 border-neutral-300 dark:border-neutral-600 hover:border-primary-500 dark:hover:border-primary-500 hover:bg-neutral-50 dark:hover:bg-neutral-700 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 min-h-[48px]"
+                  className="inline-flex items-center justify-center px-6 py-3 bg-white text-neutral-900 font-medium rounded-xl border-2 border-neutral-300 hover:border-primary-500 hover:bg-neutral-50 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 min-h-[48px]"
                 >
                   View Portfolio
                 </Link>
@@ -69,18 +70,15 @@ export default function Home() {
               className="relative flex justify-center lg:justify-end"
             >
               <div className="relative w-full max-w-md aspect-square">
-                <div className="glass rounded-3xl p-8 h-full flex items-center justify-center">
-                  <div className="text-center space-y-4">
-                    <div className="w-48 h-48 mx-auto rounded-full bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center text-white text-6xl font-bold">
-                      MA
-                    </div>
-                    <p className="text-sm text-neutral-600 dark:text-neutral-300">
-                      Add your photo to
-                      <br />
-                      <code className="text-xs bg-neutral-100 dark:bg-neutral-800 px-2 py-1 rounded">
-                        public/images/profile.jpg
-                      </code>
-                    </p>
+                <div className="glass rounded-3xl overflow-hidden h-full">
+                  <div className="relative w-full h-full">
+                    <Image
+                      src="/images/profile.jpg"
+                      alt="Mehdi Akbari Zarkesh"
+                      fill
+                      className="object-cover"
+                      priority
+                    />
                   </div>
                 </div>
 
@@ -109,9 +107,9 @@ export default function Home() {
       </section>
 
       {/* Highlights */}
-      <section className="section-sm bg-white dark:bg-neutral-950">
+      <section className="section-sm bg-white">
         <div className="container-custom">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-neutral-900 dark:text-white">
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-neutral-900">
             Proven Track Record
           </h2>
 
@@ -133,10 +131,10 @@ export default function Home() {
                   aria-hidden="true"
                 />
                 <div className="text-4xl font-bold text-primary-600 mb-3">{item.metric}</div>
-                <div className="text-sm font-semibold text-neutral-900 dark:text-white mb-1">
+                <div className="text-sm font-semibold text-neutral-900 mb-1">
                   {item.label}
                 </div>
-                <div className="text-sm text-neutral-600 dark:text-neutral-300">
+                <div className="text-sm text-neutral-600">
                   {item.description}
                 </div>
               </motion.div>
@@ -146,7 +144,7 @@ export default function Home() {
       </section>
 
       {/* Skills */}
-      <section className="section bg-neutral-50 dark:bg-neutral-900">
+      <section className="section bg-neutral-50">
         <div className="container-custom">
           <motion.div
             className="text-center mb-16"
@@ -154,12 +152,12 @@ export default function Home() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-neutral-900 dark:text-white">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-neutral-900">
               Technical Expertise
             </h2>
-            <p className="text-xl text-neutral-600 dark:text-neutral-200 max-w-3xl mx-auto">
+            <p className="text-xl text-neutral-600 max-w-3xl mx-auto">
               Converting ideas into scalable running products. AI product stack expertise, production-ready
-              Golang code, Kubernetes orchestration, and strategic product leadership for 0→1 product-market fit
+              Python code (with some Golang), Kubernetes orchestration, and strategic product leadership for 0→1 product-market fit
             </p>
           </motion.div>
 
@@ -197,7 +195,7 @@ export default function Home() {
                           d="M5 13l4 4L19 7"
                         />
                       </svg>
-                      <span className="text-neutral-700 dark:text-neutral-300">{skill}</span>
+                      <span className="text-neutral-700">{skill}</span>
                     </li>
                   ))}
                 </ul>
@@ -208,7 +206,7 @@ export default function Home() {
       </section>
 
       {/* Blog & Content */}
-      <section className="section bg-neutral-50 dark:bg-neutral-900/50">
+      <section className="section bg-neutral-50">
         <div className="container-custom">
           <motion.div
             className="text-center mb-12"
@@ -216,10 +214,10 @@ export default function Home() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-neutral-900 dark:text-white mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-neutral-900 mb-4">
               Learn & Connect
             </h2>
-            <p className="text-xl text-neutral-600 dark:text-neutral-300">
+            <p className="text-xl text-neutral-600">
               Technical insights, tutorials, and engineering discussions
             </p>
           </motion.div>
@@ -241,15 +239,15 @@ export default function Home() {
                   </svg>
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-neutral-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                  <h3 className="text-xl font-bold text-neutral-900 group-hover:text-primary-600 transition-colors">
                     Telegram Channel
                   </h3>
-                  <p className="text-sm text-neutral-500 dark:text-neutral-400">
+                  <p className="text-sm text-neutral-500">
                     @mahdi_akbari_zarkesh
                   </p>
                 </div>
               </div>
-              <p className="text-neutral-600 dark:text-neutral-300">
+              <p className="text-neutral-600">
                 Technical notes, system design insights, and engineering best practices in Persian and English.
               </p>
             </motion.a>
@@ -267,18 +265,18 @@ export default function Home() {
                   </svg>
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-neutral-900 dark:text-white">
+                  <h3 className="text-xl font-bold text-neutral-900">
                     Blog & Articles
                   </h3>
-                  <p className="text-sm text-neutral-500 dark:text-neutral-400">
+                  <p className="text-sm text-neutral-500">
                     Coming Soon
                   </p>
                 </div>
               </div>
-              <p className="text-neutral-600 dark:text-neutral-300 mb-4">
+              <p className="text-neutral-600 mb-4">
                 In-depth articles on distributed systems, product management, and engineering leadership.
               </p>
-              <p className="text-sm text-primary-600 dark:text-primary-400 font-medium">
+              <p className="text-sm text-primary-600 font-medium">
                 Subscribe to be notified when new content is published
               </p>
             </motion.div>
@@ -301,7 +299,7 @@ export default function Home() {
             <p className="text-xl opacity-90 leading-relaxed">
               Whether you need to <strong>scale to millions of users</strong>,{' '}
               <strong>build high-performing engineering teams</strong>, or{' '}
-              <strong>architect distributed systems</strong> - I bring 7 years of hands-on
+              <strong>architect distributed systems</strong> - I bring +7 years of hands-on
               experience from code to product leadership.
             </p>
 

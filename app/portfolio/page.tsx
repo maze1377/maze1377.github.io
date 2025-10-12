@@ -29,9 +29,9 @@ const caseStudies: CaseStudy[] = [
   {
     id: 'ai-mvp-development',
     title: 'AI-Powered MVP: Concept to Closed Beta',
-    company: 'Co-Planet',
-    role: 'Technical Product Manager',
-    duration: '2022-Present',
+    company: 'alienintellect.ai',
+    role: 'Technical Product Manager, AI',
+    duration: '2024-Present',
     challenge: 'Lead end-to-end product development from concept to closed beta launch for an AI-powered creative platform. Build and integrate multiple AI models (lyric generation, image generation, music composition) while leading cross-functional teams and incorporating early adopter feedback.',
     solution: 'Architected multi-agent system combining prompt engineering, RAG, and function calling for creative AI workflows. Led MVP development with iterative design cycles based on early adopter feedback. Implemented AI observability and evaluation frameworks for model performance. Coordinated cross-functional teams across engineering, design, and product using Agile methodologies.',
     results: [
@@ -57,7 +57,7 @@ const caseStudies: CaseStudy[] = [
     results: [
       'Successfully achieved 10,000+ requests per second throughput',
       'Reduced average response time by 65%',
-      'Maintained 99.9% uptime on products serving 51M+ users',
+      'Maintained 99.9% uptime on products serving 51M+ users at Cafe Bazaar',
       'Enabled seamless horizontal scaling during traffic spikes',
       'Implemented comprehensive monitoring with Prometheus and Grafana',
     ],
@@ -167,13 +167,13 @@ export default function PortfolioPage() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="section bg-gradient-to-b from-primary-50 to-white dark:from-neutral-900 dark:to-neutral-950">
+      <section className="section bg-gradient-to-b from-primary-50 to-white">
         <div className="container-custom">
           <div className="max-w-4xl mx-auto text-center space-y-6">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-neutral-900 dark:text-white">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-neutral-900">
               Portfolio & Case Studies
             </h1>
-            <p className="text-xl md:text-2xl text-neutral-600 dark:text-neutral-300">
+            <p className="text-xl md:text-2xl text-neutral-600">
               Real-world impact: From 10K RPS architectures to products serving 51M+ users at Cafe Bazaar
             </p>
           </div>
@@ -193,20 +193,20 @@ export default function PortfolioPage() {
                     <div className="flex items-start gap-6 mb-8">
                       <div className={`w-16 h-16 rounded-2xl flex items-center justify-center flex-shrink-0 ${
                         study.color === 'primary'
-                          ? 'bg-primary-100 dark:bg-primary-900/30'
-                          : 'bg-accent-100 dark:bg-accent-900/30'
+                          ? 'bg-primary-100'
+                          : 'bg-accent-100'
                       }`}>
                         <Icon className={`w-8 h-8 ${
                           study.color === 'primary'
-                            ? 'text-primary-600 dark:text-primary-400'
-                            : 'text-accent-600 dark:text-accent-400'
+                            ? 'text-primary-600'
+                            : 'text-accent-600'
                         }`} />
                       </div>
                       <div className="flex-1">
-                        <h2 className="text-2xl md:text-3xl font-bold text-neutral-900 dark:text-white mb-2">
+                        <h2 className="text-2xl md:text-3xl font-bold text-neutral-900 mb-2">
                           {study.title}
                         </h2>
-                        <div className="flex flex-wrap gap-4 text-sm md:text-base text-neutral-600 dark:text-neutral-400">
+                        <div className="flex flex-wrap gap-4 text-sm md:text-base text-neutral-600">
                           <span className="font-medium">{study.company}</span>
                           <span>•</span>
                           <span>{study.role}</span>
@@ -220,27 +220,27 @@ export default function PortfolioPage() {
                     <div className="space-y-6">
                       {/* Challenge */}
                       <div>
-                        <h3 className="text-lg font-bold text-neutral-900 dark:text-white mb-3">
+                        <h3 className="text-lg font-bold text-neutral-900 mb-3">
                           Challenge
                         </h3>
-                        <p className="text-neutral-600 dark:text-neutral-300 leading-relaxed">
+                        <p className="text-neutral-600 leading-relaxed">
                           {study.challenge}
                         </p>
                       </div>
 
                       {/* Solution */}
                       <div>
-                        <h3 className="text-lg font-bold text-neutral-900 dark:text-white mb-3">
+                        <h3 className="text-lg font-bold text-neutral-900 mb-3">
                           Solution
                         </h3>
-                        <p className="text-neutral-600 dark:text-neutral-300 leading-relaxed">
+                        <p className="text-neutral-600 leading-relaxed">
                           {study.solution}
                         </p>
                       </div>
 
                       {/* Results */}
                       <div>
-                        <h3 className="text-lg font-bold text-neutral-900 dark:text-white mb-3">
+                        <h3 className="text-lg font-bold text-neutral-900 mb-3">
                           Results & Impact
                         </h3>
                         <ul className="space-y-2">
@@ -248,10 +248,10 @@ export default function PortfolioPage() {
                             <li key={idx} className="flex items-start gap-3">
                               <ArrowRightIcon className={`w-5 h-5 flex-shrink-0 mt-0.5 ${
                                 study.color === 'primary'
-                                  ? 'text-primary-600 dark:text-primary-400'
-                                  : 'text-accent-600 dark:text-accent-400'
+                                  ? 'text-primary-600'
+                                  : 'text-accent-600'
                               }`} />
-                              <span className="text-neutral-600 dark:text-neutral-300">{result}</span>
+                              <span className="text-neutral-600">{result}</span>
                             </li>
                           ))}
                         </ul>
@@ -259,14 +259,14 @@ export default function PortfolioPage() {
 
                       {/* Technologies */}
                       <div>
-                        <h3 className="text-lg font-bold text-neutral-900 dark:text-white mb-3">
+                        <h3 className="text-lg font-bold text-neutral-900 mb-3">
                           Technologies Used
                         </h3>
                         <div className="flex flex-wrap gap-2">
                           {study.technologies.map((tech) => (
                             <span
                               key={tech}
-                              className="px-3 py-1 text-sm font-medium rounded-lg bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300"
+                              className="px-3 py-1 text-sm font-medium rounded-lg bg-neutral-100 text-neutral-700"
                             >
                               {tech}
                             </span>
@@ -278,7 +278,7 @@ export default function PortfolioPage() {
 
                   {/* Divider */}
                   {index < caseStudies.length - 1 && (
-                    <div className="mt-16 border-t border-neutral-200 dark:border-neutral-800" />
+                    <div className="mt-16 border-t border-neutral-200" />
                   )}
                 </div>
               );
@@ -288,13 +288,13 @@ export default function PortfolioPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="section bg-gradient-to-b from-white to-primary-50 dark:from-neutral-950 dark:to-neutral-900">
+      <section className="section bg-gradient-to-b from-white to-primary-50">
         <div className="container-custom">
           <div className="max-w-4xl mx-auto text-center space-y-8">
-            <h2 className="text-3xl md:text-4xl font-bold text-neutral-900 dark:text-white">
+            <h2 className="text-3xl md:text-4xl font-bold text-neutral-900">
               Ready to Build Something Great?
             </h2>
-            <p className="text-xl text-neutral-600 dark:text-neutral-300">
+            <p className="text-xl text-neutral-600">
               Let&apos;s discuss how we can architect scalable systems and build high-performing teams together.
             </p>
             <Link
