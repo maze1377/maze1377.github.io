@@ -3,7 +3,7 @@
  */
 
 export const SITE_CONFIG = {
-  name: 'Mehdi Akbari Zarkesh',
+  name: 'Mahdi Akbari Zarkesh',
   title: 'AI Technical Product Manager | Solutions Architect',
   email: 'm_akbarizarkesh@yahoo.com',
   location: 'Iran • Open to Remote Work',

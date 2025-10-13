@@ -1,6 +1,6 @@
 # Project Overview
 
-## Mehdi Akbari Zarkesh - Personal Landing Page
+## Mahdi Akbari Zarkesh - Personal Landing Page
 
 A production-ready, modern personal landing page showcasing professional expertise in AI product management, solutions architecture, and software engineering.
 
@@ -9,7 +9,7 @@ A production-ready, modern personal landing page showcasing professional experti
 ## Key Information
 
 ### Personal Details
-- **Name**: Mehdi Akbari Zarkesh (also known as Mahdi Akbari)
+- **Name**: Mahdi Akbari Zarkesh (also known as Mahdi Akbari)
 - **Current Role**: Technical Product Manager at **alienintellect.ai**
 - **LinkedIn**: https://www.linkedin.com/in/mahdiakbarizarkesh/
 - **GitHub**: https://github.com/maze1377

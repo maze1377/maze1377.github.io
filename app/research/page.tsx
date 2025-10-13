@@ -2,10 +2,10 @@ import type { Metadata } from 'next';
 import { AcademicCapIcon, ArrowTopRightOnSquareIcon, DocumentTextIcon } from '@heroicons/react/24/outline';
 
 export const metadata: Metadata = {
-  title: 'Research & Publications | Mehdi Akbari Zarkesh',
+  title: 'Research & Publications | Mahdi Akbari Zarkesh',
   description: 'Published academic research in Blockchain & Healthcare, Fog Computing, and Workflow Scheduling. Papers published in Springer and other prestigious journals.',
   openGraph: {
-    title: 'Research & Publications - Mehdi Akbari Zarkesh',
+    title: 'Research & Publications - Mahdi Akbari Zarkesh',
     description: 'Published academic research in Blockchain, Healthcare, Fog Computing, and distributed systems.',
   },
 };

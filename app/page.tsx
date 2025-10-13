@@ -26,16 +26,16 @@ export default function Home() {
                   Hi, I&apos;m
                 </p>
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-neutral-900">
-                  Mehdi Akbari Zarkesh
+                  Mahdi Akbari Zarkesh
                 </h1>
                 <p className="text-2xl md:text-3xl font-semibold gradient-text">
                   AI <strong className="font-bold">Technical</strong> Product Manager & System Architect
                 </p>
                 <p className="text-lg md:text-xl text-neutral-600 max-w-2xl">
-                  AI-focused <strong>Technical</strong> Product Manager building <strong className="text-primary-600">multi-agent systems</strong> at alienintellect.ai.
-                  Expert in modern AI product stack with experience spanning <strong className="text-primary-600">0→1 ventures and growth-stage startups</strong>.
-                  Architected <strong className="text-primary-600">10K+ RPS systems</strong> with Python (with some Golang) and Kubernetes,
-                  worked on products with <strong className="text-primary-600">51M+ users</strong> at Cafe Bazaar.
+                  Transform your ideas into scalable AI-powered products. <strong>Technical Product Manager who codes</strong> — building <strong className="text-primary-600">multi-agent systems</strong> at alienintellect.ai with hands-on Python and cloud services expertise.
+                  Proven track record: architected <strong className="text-primary-600">10K+ RPS systems</strong>,
+                  scaled products to <strong className="text-primary-600">51M+ users</strong> at Cafe Bazaar,
+                  and delivered <strong className="text-primary-600">0→1 product-market fit</strong> for startups.
                 </p>
               </div>
 
@@ -74,7 +74,7 @@ export default function Home() {
                   <div className="relative w-full h-full">
                     <Image
                       src="/images/profile.jpg"
-                      alt="Mehdi Akbari Zarkesh"
+                      alt="Mahdi Akbari Zarkesh"
                       fill
                       className="object-cover"
                       priority
@@ -157,7 +157,7 @@ export default function Home() {
             </h2>
             <p className="text-xl text-neutral-600 max-w-3xl mx-auto">
               Converting ideas into scalable running products. AI product stack expertise, production-ready
-              Python code (with some Golang), Kubernetes orchestration, and strategic product leadership for 0→1 product-market fit
+              Python code (with some Golang), cloud orchestration, and strategic product leadership for 0→1 product-market fit
             </p>
           </motion.div>
 
@@ -294,20 +294,20 @@ export default function Home() {
             viewport={{ once: true }}
           >
             <h2 className="text-4xl md:text-5xl font-bold">
-              Let&apos;s Build Systems That Scale
+              Ready to Scale Your Product?
             </h2>
             <p className="text-xl opacity-90 leading-relaxed">
-              Whether you need to <strong>scale to millions of users</strong>,{' '}
-              <strong>build high-performing engineering teams</strong>, or{' '}
-              <strong>architect distributed systems</strong> - I bring +7 years of hands-on
-              experience from code to product leadership.
+              Struggling with <strong>scalability bottlenecks</strong>? Need to <strong>integrate AI capabilities</strong>?
+              Building a <strong>high-performing engineering team</strong>?
+              With +7 years architecting systems from 0→1 to 51M+ users,
+              I deliver <strong>hands-on solutions</strong> — not just recommendations.
             </p>
 
             {/* Social Proof */}
             <div className="flex flex-wrap items-center justify-center gap-6 text-sm opacity-80">
-              <span>✓ 10K RPS Systems</span>
-              <span>✓ Cafe Bazaar (51M+ Users)</span>
-              <span>✓ Perfect GPA</span>
+              <span>✓ 10K+ RPS Systems</span>
+              <span>✓ 51M+ Users at Cafe Bazaar</span>
+              <span>✓ Top 1% Academic Excellence</span>
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">

@@ -5,15 +5,15 @@ import { ArrowTopRightOnSquareIcon, ClockIcon, TagIcon } from '@heroicons/react/
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Blog | AI Systems & Product Management Insights',
-  description: 'Technical articles and insights on AI systems, product management, distributed systems, and software engineering from Mehdi Akbari Zarkesh.',
+  title: 'Blog | AI Product Management & System Architecture Insights',
+  description: 'Practical insights on building AI products, scaling distributed systems, and leading engineering teams. Learn from real-world experience architecting 10K+ RPS systems and scaling to 51M+ users.',
   alternates: {
     canonical: `${SITE_CONFIG.url}/blog`,
   },
   openGraph: {
     type: 'website',
-    title: 'Blog & Articles - Mehdi Akbari Zarkesh',
-    description: 'Technical articles and insights on AI systems, product management, distributed systems, and software engineering.',
+    title: 'Blog & Insights - AI Product Management & Architecture',
+    description: 'Practical guides on AI integration, system scalability, and product leadership. Real lessons from building multi-agent systems and scaling products.',
     url: `${SITE_CONFIG.url}/blog`,
   },
 };

@@ -46,7 +46,7 @@ export const HIGHLIGHTS: readonly Highlight[] = [
     id: 'academic-achievement',
     metric: 'Top 1%',
     label: 'Academic Excellence',
-    description: 'Rank #1 at Ferdowsi University And Master Sharif University',
+    description: 'Rank #1 at Ferdowsi • Top rank at Sharif University',
     icon: AcademicCapIcon,
   },
 ] as const;

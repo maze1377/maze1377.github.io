@@ -1,7 +1,7 @@
 # Claude Memory - Landing Page Project
 
 ## Project Identity
-- **Name**: Mehdi Akbari Zarkesh - Personal Landing Page
+- **Name**: Mahdi Akbari Zarkesh - Personal Landing Page
 - **Version**: 2.2.0
 - **Type**: Production-ready portfolio website
 - **Tech Stack**: Next.js 15.5.4, React 19.1.0, TypeScript 5+, Tailwind CSS 3.4
@@ -35,7 +35,7 @@
 - **Bachelor's**: Ferdowsi University of Mashhad (#1 out of 200 students)
 - **Master's**: Sharif University of Technology (Iran's #1, top distinction)
 - **Summary**: "Top 1% academic excellence"
-- **Summary**: "#1 at Ferdowsi University • Top rank at Sharif University"
+- **Summary**: "Rank #1 at Ferdowsi University • Top rank at Sharif University"
 - **Never**: "Perfect GPA" or "3.8+ GPA"
 
 ## Recent Changes (v2.2.0 - October 12, 2025)

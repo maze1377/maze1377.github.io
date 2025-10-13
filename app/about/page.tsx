@@ -3,15 +3,15 @@ import { AcademicCapIcon, BriefcaseIcon, LightBulbIcon, RocketLaunchIcon, Trophy
 import { SITE_CONFIG } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'About Mehdi | AI Technical Product Manager & Solutions Architect',
-  description: 'Journey from Backend Engineer to AI Technical Product Manager who codes. #1 at Ferdowsi, top rank at Sharif. Hands-on technical leader architecting 10K RPS systems. Worked on products with 51M+ users at Cafe Bazaar. Complete ownership philosophy from code to product.',
+  title: 'About Mahdi | Technical Product Manager Who Codes Python & Cloud',
+  description: 'From Backend Engineer to AI Technical Product Manager. #1 at Ferdowsi, top rank at Sharif. Architected 10K+ RPS systems, scaled products to 51M+ users at Cafe Bazaar. Complete ownership philosophy: hands-on coding + strategic product vision.',
   alternates: {
     canonical: `${SITE_CONFIG.url}/about`,
   },
   openGraph: {
     type: 'profile',
-    title: 'About Mehdi Akbari Zarkesh - AI Technical Product Manager',
-    description: 'Journey from Backend Engineer to AI Technical Product Manager who codes. #1 at Ferdowsi, top rank at Sharif. 10K RPS systems. Worked on products with 51M+ users at Cafe Bazaar.',
+    title: 'About Mahdi Akbari Zarkesh - Product Manager Who Codes',
+    description: 'Technical Product Manager combining hands-on engineering with strategic product vision. Top 1% academic excellence, 10K+ RPS systems, 51M+ users. Real results, not just theory.',
     url: `${SITE_CONFIG.url}/about`,
   },
 };
@@ -28,37 +28,37 @@ const timeline = [
   },
   {
     id: 'senior',
-    year: '2020 - 2022',
+    year: '2022 - 2024',
     role: 'Senior Software Engineer',
     company: 'Cafe Bazaar',
-    description: 'Led cross-functional teams through Python to Go migration, designed 10K RPS architecture, developed documentation system, and merged microservices. Hands-on coding with team mentorship and technical leadership.',
+    description: 'Led cross-functional teams through Python to Go migration, designed 10K+ RPS architecture, developed documentation system, and consolidated microservices. Hands-on coding with team mentorship and technical leadership.',
     icon: BriefcaseIcon,
     color: 'accent',
   },
   {
     id: 'engineer',
-    year: '2017 - 2020',
+    year: '2019 - 2022',
     role: 'Software Engineer',
     company: 'Cafe Bazaar',
-    description: 'Complete ownership of systems. Worked on products serving 51M+ users at Cafe Bazaar. Managed CI/CD, Kubernetes deployments, and Prometheus monitoring.',
+    description: 'Complete ownership of systems. Worked on products scaled to 51M+ users at Cafe Bazaar. Managed CI/CD, Kubernetes deployments, and Prometheus monitoring with hands-on infrastructure work.',
     icon: BriefcaseIcon,
     color: 'accent',
   },
   {
     id: 'consultant',
-    year: '2015 - 2017',
+    year: '2022 - 2025',
     role: 'Business Consultant',
     company: 'Independent',
-    description: 'Helped businesses develop scalable systems, establish robust processes, and make sound architectural decisions.',
+    description: 'Strategic consulting for businesses at the intersection of technology and growth. Help companies develop scalable systems, establish robust processes, and make sound architectural decisions.',
     icon: LightBulbIcon,
     color: 'primary',
   },
   {
     id: 'cloud',
-    year: '2014 - 2015',
+    year: '2018 - 2019',
     role: 'Cloud Developer',
     company: 'Abre Ferdowsi',
-    description: 'Gained hands-on experience with cloud infrastructure and early cloud adoption.',
+    description: 'Gained hands-on experience with cloud infrastructure, early cloud adoption strategies, and distributed systems fundamentals.',
     icon: BriefcaseIcon,
     color: 'accent',
   },
@@ -66,16 +66,16 @@ const timeline = [
 
 const achievements = [
   {
-    id: 'gpa',
+    id: 'ferdowsi',
     icon: AcademicCapIcon,
-    title: 'Perfect GPA (20/20)',
-    description: 'Top of class in undergraduate Computer Engineering, completed in 8 semesters',
+    title: 'Rank #1 at Ferdowsi University',
+    description: 'Ranked first out of 200 students in Computer Engineering (20/20 GPA)',
   },
   {
     id: 'sharif',
     icon: TrophyIcon,
-    title: '1st out of 200 Students',
-    description: "Ranked first at Sharif University (Iran's most prestigious technical university)",
+    title: 'Top Rank at Sharif University',
+    description: "Master's degree with top distinction at Iran's #1 technical university",
   },
   {
     id: 'elite',
@@ -86,14 +86,14 @@ const achievements = [
   {
     id: 'scale',
     icon: RocketLaunchIcon,
-    title: '10K RPS Architecture',
-    description: 'Designed and implemented systems handling 10,000 requests per second',
+    title: '10K+ RPS Architecture',
+    description: 'Architected and scaled distributed systems handling 10,000+ requests per second',
   },
   {
     id: 'users',
     icon: UserGroupIcon,
-    title: 'Cafe Bazaar Platform',
-    description: 'Worked on products serving 51+ million Persian-speaking users globally',
+    title: '51M+ User Platform',
+    description: 'Worked on products scaled to 51+ million users at Cafe Bazaar',
   },
   {
     id: 'research',

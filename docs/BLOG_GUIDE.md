@@ -172,7 +172,7 @@ export function getBlogPostSchema(post: BlogPost, baseUrl: string) {
     datePublished: post.publishedAt,
     author: {
       '@type': 'Person',
-      name: 'Mehdi Akbari Zarkesh',
+      name: 'Mahdi Akbari Zarkesh',
       url: baseUrl,
     },
     keywords: post.tags.join(', '),

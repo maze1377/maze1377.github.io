@@ -65,7 +65,7 @@
 **Purpose**: First impression, hook visitors
 
 **Hero Section**:
-- Name: Mehdi Akbari Zarkesh
+- Name: Mahdi Akbari Zarkesh
 - Title: "Technical Product Manager, AI | Solutions Architect"
 - Description: Emphasize alienintellect.ai, multi-agent systems, Python/Kubernetes, 51M+ users
 - CTA: "Get in Touch" + "View LinkedIn Profile"
@@ -180,7 +180,7 @@
 - Top 1% Academic Excellence
 
 ### Title Tags (50-60 characters)
-- Homepage: "Mehdi Akbari Zarkesh | AI Product Manager & Solutions Architect"
+- Homepage: "Mahdi Akbari Zarkesh | AI Product Manager & Solutions Architect"
 - About: "About | Technical Product Manager specializing in AI"
 - Portfolio: "Portfolio | Real-World Case Studies & Impact"
 - Services: "Services & Consulting | AI Systems & 0→1 Products"

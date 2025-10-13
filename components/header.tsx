@@ -34,7 +34,7 @@ export function Header() {
           {/* Logo */}
           <div className="flex-1">
             <Link href="/" className="flex items-center space-x-2 group">
-              <span className="text-xl font-bold gradient-text">Mehdi Akbari</span>
+              <span className="text-xl font-bold gradient-text">Mahdi Akbari</span>
             </Link>
           </div>
 

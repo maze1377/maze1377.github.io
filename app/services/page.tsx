@@ -3,11 +3,11 @@ import { ArrowRightIcon, BriefcaseIcon, ChartBarIcon, CloudIcon, CodeBracketIcon
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Services & Consulting | Mehdi Akbari Zarkesh',
-  description: 'AI product development, idea-to-product conversion, technical consulting for multi-agent systems, scalable code, product-market fit, and team building. Expert guidance for 0→1 ventures and growth-stage startups.',
+  title: 'AI & Technical Consulting Services | Scale Your Product Fast',
+  description: 'Overcome scalability bottlenecks, integrate AI capabilities, and build high-performing teams. Hands-on consulting for multi-agent systems, distributed architecture, and 0→1 product-market fit. Proven results: 10K+ RPS, 51M+ users.',
   openGraph: {
-    title: 'Services & Consulting - Mehdi Akbari Zarkesh',
-    description: 'AI product development, idea-to-product conversion, multi-agent systems, scalable code, product-market fit.',
+    title: 'Technical Consulting & AI Product Development Services',
+    description: 'Expert consulting for AI integration, system architecture, and team building. Hands-on solutions, not just recommendations. Proven track record scaling products to 51M+ users.',
   },
 };
 
@@ -24,8 +24,8 @@ interface Service {
 const services: Service[] = [
   {
     id: 'architecture',
-    name: 'System Architecture & Scalability',
-    description: 'Design and optimize distributed systems that handle massive scale. Leverage my experience building 10K RPS architectures for products with 51M+ users at Cafe Bazaar.',
+    name: 'Solutions Architecture & Scalability',
+    description: 'Is your system struggling under load? Optimize distributed systems for massive scale. Proven expertise building 10K+ RPS architectures that served 51M+ users at Cafe Bazaar. Get actionable solutions, not theoretical advice.',
     deliverables: [
       'Architecture review and optimization recommendations',
       'Scalability roadmap and implementation plan',
@@ -34,30 +34,30 @@ const services: Service[] = [
       'Microservices architecture design and consolidation',
       'Comprehensive technical documentation',
     ],
-    duration: '4-8 weeks',
+    duration: '2-4 weeks',
     icon: CogIcon,
     color: 'primary',
   },
   {
     id: 'cloud',
-    name: 'Cloud Optimization & Migration',
-    description: 'Optimize your cloud infrastructure for cost, performance, and reliability. Expert guidance on GCP, multi-cloud strategies, and containerization.',
+    name: 'Cloud & Technology Migration',
+    description: 'Cloud costs spiraling out of control? Reduce infrastructure costs by 30-50% while improving performance. Expert migration strategies for cloud platforms, containerization, and orchestration with zero downtime.',
     deliverables: [
       'Cloud infrastructure assessment and audit',
       'Cost optimization recommendations (reduce by 30-50%)',
       'Migration strategy and execution plan',
-      'Kubernetes deployment and optimization',
+      'Container orchestration deployment and optimization',
       'CI/CD pipeline setup and automation',
       'Monitoring and alerting implementation',
     ],
-    duration: '6-12 weeks',
+    duration: '3-6 weeks',
     icon: CloudIcon,
     color: 'accent',
   },
   {
     id: 'team',
     name: 'Team Building & Process Optimization',
-    description: 'Build high-performing engineering teams with standardized processes. Implement the complete ownership philosophy for maximum productivity.',
+    description: 'Team velocity stuck? Ship faster with standardized processes and complete ownership culture. Transform good engineers into high-performing teams that own their success and deliver consistently.',
     deliverables: [
       'Team structure and hiring roadmap',
       'Complete ownership methodology implementation',
@@ -66,14 +66,14 @@ const services: Service[] = [
       'Knowledge sharing and documentation systems',
       'Performance metrics and KPI definition',
     ],
-    duration: '8-16 weeks',
+    duration: '4-8 weeks',
     icon: UserGroupIcon,
     color: 'primary',
   },
   {
     id: 'ai',
     name: 'AI Product Stack & Multi-Agent Systems',
-    description: 'Expert guidance on modern AI product stack including multi-agent systems architecture, LLM integration, and AI-powered features. Leverage experience building multi-agent systems at alienintellect.ai.',
+    description: 'Overwhelmed by AI integration complexity? Navigate the modern AI stack with confidence. Hands-on expertise building production multi-agent systems at alienintellect.ai. From LLM selection to RAG implementation — get it right the first time.',
     deliverables: [
       'Multi-agent system architecture design',
       'AI product stack selection and integration',
@@ -82,14 +82,14 @@ const services: Service[] = [
       'Modern AI technologies, practices, and services',
       'Performance monitoring and optimization',
     ],
-    duration: '6-10 weeks',
+    duration: '3-5 weeks',
     icon: ChartBarIcon,
     color: 'accent',
   },
   {
     id: 'migration',
     name: 'Technology Migration & Modernization',
-    description: 'Strategic technology migrations for improved performance and scalability. Proven experience leading Python to Go migrations and microservices consolidation.',
+    description: 'Afraid of breaking everything during a tech migration? De-risk your technology stack evolution. Led successful Python→Go migrations and microservices consolidation at scale. Minimize disruption, maximize performance gains.',
     deliverables: [
       'Technology stack assessment and recommendations',
       'Migration strategy and risk mitigation plan',
@@ -98,14 +98,14 @@ const services: Service[] = [
       'Team training and knowledge transfer',
       'Post-migration optimization and support',
     ],
-    duration: '8-16 weeks',
+    duration: '4-8 weeks',
     icon: CodeBracketIcon,
     color: 'primary',
   },
   {
     id: 'startup',
     name: '0→1 Ventures & Growth-Stage Startups',
-    description: 'Product management and technical strategy for 0→1 ventures and growth-stage startups. Leverage experience spanning early-stage product development to scaling 51M+ user platforms.',
+    description: 'Struggling to find product-market fit? Get strategic product management from someone who has been there. Proven experience taking products from 0→1 concept to 51M+ users. Technical strategy that drives real growth.',
     deliverables: [
       '0→1 product development strategy',
       'Growth-stage scaling architecture',
@@ -114,14 +114,14 @@ const services: Service[] = [
       'Team structure and hiring strategy',
       'Ongoing technical advisory and mentorship',
     ],
-    duration: '3-6 months (retainer)',
+    duration: '6-12 weeks (retainer)',
     icon: RocketLaunchIcon,
     color: 'accent',
   },
   {
     id: 'business',
     name: 'Business & Technology Consulting',
-    description: 'Strategic guidance for businesses at the intersection of technology and business growth. Leverage 2 years of business consulting experience helping companies scale.',
+    description: 'Technology decisions holding back growth? Bridge the gap between technical capabilities and business objectives. Strategic consulting that aligns your technology investments with real ROI and sustainable growth.',
     deliverables: [
       'Business-technology alignment strategy',
       'Digital transformation roadmap',
@@ -130,7 +130,7 @@ const services: Service[] = [
       'Vendor selection and evaluation',
       'Long-term scalability planning',
     ],
-    duration: '4-12 weeks',
+    duration: '2-6 weeks',
     icon: BriefcaseIcon,
     color: 'primary',
   },
@@ -167,10 +167,10 @@ export default function ServicesPage() {
         <div className="container-custom">
           <div className="max-w-4xl mx-auto text-center space-y-6">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-neutral-900">
-              Consulting & Advisory Services
+              Hands-On Technical Consulting
             </h1>
             <p className="text-xl md:text-2xl text-neutral-600">
-              Convert ideas into scalable running products. AI product development, technical consulting, and team building with hands-on coding expertise
+              Transform your ideas into scalable products. AI integration, system architecture, and team building — delivered by a Technical Product Manager who codes. Real solutions, not just slides.
             </p>
           </div>
         </div>
@@ -332,10 +332,10 @@ export default function ServicesPage() {
         <div className="container-custom">
           <div className="max-w-4xl mx-auto text-center space-y-8">
             <h2 className="text-3xl md:text-4xl font-bold text-neutral-900">
-              Ready to Scale Your Systems?
+              Ready to Solve Your Technical Challenges?
             </h2>
             <p className="text-xl text-neutral-600">
-              Let&apos;s discuss how we can architect solutions that handle your growth and build teams that own their success.
+              Get actionable solutions from hands-on experience scaling systems to 51M+ users. Free 30-minute consultation to discuss your specific challenges.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link

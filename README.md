@@ -1,4 +1,4 @@
-# Mehdi Akbari Zarkesh - Personal Landing Page
+# Mahdi Akbari Zarkesh - Personal Landing Page
 
 A modern, production-ready personal landing page built with Next.js 15, TypeScript, and Tailwind CSS. Optimized for SEO, accessibility, and performance with a clean, professional light theme design.
 

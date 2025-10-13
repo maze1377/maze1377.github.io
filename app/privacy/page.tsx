@@ -4,13 +4,13 @@ import { SITE_CONFIG } from '@/lib/constants';
 export const metadata: Metadata = {
   title: 'Privacy Policy | Data Protection & Security',
   description:
-    'Privacy policy outlining how Mehdi Akbari Zarkesh collects, uses, and protects personal information shared through this website.',
+    'Privacy policy outlining how Mahdi Akbari Zarkesh collects, uses, and protects personal information shared through this website.',
   alternates: {
     canonical: `${SITE_CONFIG.url}/privacy`,
   },
   openGraph: {
     type: 'website',
-    title: 'Privacy Policy - Mehdi Akbari Zarkesh',
+    title: 'Privacy Policy - Mahdi Akbari Zarkesh',
     description:
       'Learn how personal information submitted through this website is collected, stored, and protected, and the rights you have over your data.',
     url: `${SITE_CONFIG.url}/privacy`,
@@ -66,7 +66,7 @@ const sections = [
     id: 'your-rights',
     title: 'Your Rights',
     content: [
-      'You have the right to access, update, or delete your personal information at any time. To make a request, contact Mehdi Akbari Zarkesh via the email address listed below. Requests will be processed within a reasonable timeframe.',
+      'You have the right to access, update, or delete your personal information at any time. To make a request, contact Mahdi Akbari Zarkesh via the email address listed below. Requests will be processed within a reasonable timeframe.',
     ],
   },
   {

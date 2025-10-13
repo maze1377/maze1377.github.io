@@ -13,9 +13,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'Mehdi Akbari Zarkesh | AI Technical Product Manager & System Architect',
+  title: 'Mahdi Akbari Zarkesh | AI Technical Product Manager Who Codes',
   description:
-    'AI Technical Product Manager who codes production Python (with some Golang). Building multi-agent systems at alienintellect.ai. +7 years experience architecting 10K+ RPS systems with Kubernetes. Worked on products with 51M+ users at Cafe Bazaar.',
+    'Transform ideas into scalable AI products. Technical Product Manager with hands-on Python & cloud services expertise. Architected 10K+ RPS systems, scaled products to 51M+ users. Expert in multi-agent systems, 0→1 ventures, and team building. +7 years delivering results.',
   keywords: [
     'AI Technical Product Manager',
     'Technical Product Manager',
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     'Distributed Systems Expert',
     'Microservices Architecture',
     'Golang Developer',
-    'Kubernetes Engineer',
+    'Cloud Infrastructure Engineer',
     'Product Leadership',
     'AI Integration',
     '0 to 1 Product',
@@ -35,26 +35,26 @@ export const metadata: Metadata = {
     'High Performance Systems',
     'Scalability Consultant',
   ],
-  authors: [{ name: 'Mehdi Akbari Zarkesh' }],
-  creator: 'Mehdi Akbari Zarkesh',
+  authors: [{ name: 'Mahdi Akbari Zarkesh' }],
+  creator: 'Mahdi Akbari Zarkesh',
   openGraph: {
     type: 'profile',
     locale: 'en_US',
     url: SITE_CONFIG.url,
-    siteName: 'Mehdi Akbari Zarkesh',
-    title: 'Mehdi Akbari Zarkesh | AI Technical Product Manager & System Architect',
+    siteName: 'Mahdi Akbari Zarkesh',
+    title: 'Mahdi Akbari Zarkesh | AI Technical Product Manager Who Codes',
     description:
-      'AI Technical Product Manager who codes production Python. +7 years experience, 10K+ RPS systems. Worked on products with 51M+ users at Cafe Bazaar. Building multi-agent systems at alienintellect.ai.',
+      'Scale your product with an AI Technical Product Manager who codes. Proven results: 10K+ RPS systems, 51M+ users, 0→1 product-market fit. Expert in multi-agent AI, Python/cloud services, and building high-performing teams. +7 years delivering hands-on solutions.',
     images: [
       {
         url: `${SITE_CONFIG.url}/images/og-image.jpg`,
         width: 1200,
         height: 630,
-        alt: 'Mehdi Akbari Zarkesh - Technical Product Manager & System Architect',
+        alt: 'Mahdi Akbari Zarkesh - Technical Product Manager & System Architect',
         type: 'image/jpeg',
       },
     ],
-    firstName: 'Mehdi',
+    firstName: 'Mahdi',
     lastName: 'Akbari Zarkesh',
     username: 'maz1377',
   },
@@ -62,9 +62,9 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     site: '@akbarithm',
     creator: '@akbarithm',
-    title: 'Mehdi Akbari Zarkesh | AI Technical Product Manager & System Architect',
+    title: 'Mahdi Akbari Zarkesh | Technical Product Manager Who Codes',
     description:
-      'AI Technical Product Manager who codes production Python (with some Golang). +7 years experience building 10K+ RPS systems with Kubernetes. Worked on products with 51M+ users at Cafe Bazaar.',
+      'Transform ideas into scalable AI products. Technical PM with hands-on Python & cloud services expertise. 10K+ RPS systems, 51M+ users, proven 0→1 product-market fit. +7 years delivering results.',
     images: [`${SITE_CONFIG.url}/images/twitter-card.jpg`],
   },
   metadataBase: new URL(SITE_CONFIG.url),

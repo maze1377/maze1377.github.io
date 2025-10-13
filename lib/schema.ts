@@ -7,7 +7,7 @@ export function getPersonSchema(): WithContext<Person> {
     '@type': 'Person',
     '@id': `${SITE_CONFIG.url}/#person`,
     name: SITE_CONFIG.name,
-    givenName: 'Mehdi',
+    givenName: 'Mahdi',
     familyName: 'Akbari Zarkesh',
     alternateName: 'Mahdi Akbari',
     url: SITE_CONFIG.url,
@@ -32,7 +32,7 @@ export function getPersonSchema(): WithContext<Person> {
       },
     ],
     description:
-      'AI Technical Product Manager who codes production Python with a proven track record of scaling products to over 51 million users. Currently building advanced multi-agent systems at alienintellect.ai. Hands-on technical leader with expertise in architecting high-throughput (10K+ RPS) systems with Python and Kubernetes, consistently delivering robust products for both growth-stage startups and 0→1 ventures. Ranked #1 at Ferdowsi University, top distinction at Sharif University, National Elite Foundation member.',
+      'AI Technical Product Manager who codes production Python with a proven track record of scaling products to over 51 million users. Currently building advanced multi-agent systems at alienintellect.ai. Hands-on technical leader with expertise in architecting high-throughput (10K+ RPS) systems with Python and cloud services, consistently delivering robust products for both growth-stage startups and 0→1 ventures. Ranked #1 at Ferdowsi University, top distinction at Sharif University, National Elite Foundation member.',
     knowsAbout: [
       'AI Product Management',
       'Multi-Agent Systems',
@@ -96,7 +96,7 @@ export function getWebSiteSchema(): WithContext<WebSite> {
     url: SITE_CONFIG.url,
     name: `${SITE_CONFIG.name} - ${SITE_CONFIG.title}`,
     description:
-      'Personal website of Mehdi Akbari Zarkesh, AI Technical Product Manager who codes and Solutions Architect with proven track record scaling products to 51M+ users, building multi-agent systems, and architecting high-throughput distributed systems with Python and Kubernetes',
+      'Personal website of Mahdi Akbari Zarkesh, AI Technical Product Manager who codes and Solutions Architect with proven track record scaling products to 51M+ users, building multi-agent systems, and architecting high-throughput distributed systems with Python and cloud services',
     inLanguage: 'en-US',
     author: {
       '@id': `${SITE_CONFIG.url}/#person`,

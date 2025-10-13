@@ -3,11 +3,11 @@ import { ArrowRightIcon, ChartBarIcon, CodeBracketIcon, CpuChipIcon, DocumentTex
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Portfolio | Mehdi Akbari Zarkesh - Case Studies & Projects',
-  description: '10K RPS architecture, worked on products with 51M+ users at Cafe Bazaar, Python to Go migration, microservices consolidation. Real-world case studies.',
+  title: 'Portfolio & Case Studies | Proven Results at Scale',
+  description: 'Real results: 10K+ RPS architecture, scaled products to 51M+ users, Python to Go migration, microservices consolidation. See how hands-on technical leadership delivers measurable outcomes.',
   openGraph: {
-    title: 'Portfolio - Mehdi Akbari Zarkesh',
-    description: '10K RPS architecture, products with 51M+ users, Python to Go migration, microservices consolidation.',
+    title: 'Portfolio & Case Studies - Proven Results',
+    description: 'Real-world case studies: architecting 10K+ RPS systems, scaling to 51M+ users, technology migrations, and team leadership.',
   },
 };
 
