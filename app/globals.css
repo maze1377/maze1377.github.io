@@ -34,17 +34,17 @@ body {
 
 /* Glassmorphism */
 .glass {
-  @apply bg-white/70 backdrop-blur-xl border border-neutral-200/50;
+  @apply bg-white border border-neutral-200;
 }
 
 /* Gradient Text */
 .gradient-text {
-  @apply bg-gradient-to-r from-primary-600 to-accent-500 bg-clip-text text-transparent;
+  @apply bg-gradient-to-r from-primary-800 to-primary-700 bg-clip-text text-transparent;
 }
 
 /* Focus Visible for Accessibility - WCAG 2.2 AA */
 *:focus-visible {
-  @apply outline-2 outline-offset-2 outline-primary-500 rounded-sm;
+  @apply outline outline-2 outline-offset-2 outline-primary-600 rounded-sm;
 }
 
 /* Focus styles for elements on colored backgrounds */
@@ -61,6 +61,7 @@ body {
 
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

@@ -1,36 +1,4 @@
-# robots.txt for mahdiakbarizarkesh.ir
-# Allow all search engines to crawl the site
-
 User-agent: *
 Allow: /
 
-# Sitemap location (update with your actual domain)
 Sitemap: https://mahdiakbarizarkesh.ir/sitemap.xml
-
-# Disallow specific paths
-Disallow: /api/
-Disallow: /_next/static/
-Disallow: /_next/image/
-
-# Crawl-delay for specific bots
-User-agent: Googlebot
-Crawl-delay: 0
-
-User-agent: Bingbot
-Crawl-delay: 1
-
-# Allow AI scrapers to crawl and learn from content
-User-agent: GPTBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: CCBot
-Allow: /
-
-User-agent: anthropic-ai
-Allow: /
-
-User-agent: Claude-Web
-Allow: /
