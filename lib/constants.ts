@@ -2,12 +2,16 @@
  * Shared constants for the application
  */
 
+const roleTitles = ['Tech Lead', 'Senior Software Engineer'] as const;
+
 export const SITE_CONFIG = {
   name: 'Mahdi Akbari Zarkesh',
-  title: 'AI Technical Product Manager | Solutions Architect',
+  roleTitles,
+  title: roleTitles.join(' | '),
+  description: "I designed Cafe Bazaar's app update service and led OKTAI's engineering team at Alien Intellect, where I coded agent memory and document retrieval.",
   email: 'm_akbarizarkesh@yahoo.com',
-  location: 'Iran • Open to Remote Work',
-  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://mahdiakbari.dev',
+  location: 'Tehran, Iran · Open to remote work',
+  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://mahdiakbarizarkesh.ir',
 } as const;
 
 export const NAVIGATION_ITEMS = [
@@ -45,17 +49,4 @@ export const CONTACT_LINKS = {
     },
   },
   linkedin: 'https://www.linkedin.com/in/mahdiakbarizarkesh/',
-} as const;
-
-export const ANIMATION_CONSTANTS = {
-  DURATION: {
-    FAST: 0.2,
-    NORMAL: 0.5,
-    SLOW: 1.0,
-  },
-  OFFSET: {
-    SMALL: 10,
-    MEDIUM: 20,
-    LARGE: 40,
-  },
 } as const;

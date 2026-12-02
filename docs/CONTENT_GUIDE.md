@@ -1,156 +1,51 @@
 # Content Guide
 
-## Core Positioning
+## Career facts
 
-**Primary Statement**: "Technical Product Manager specializing in AI who converts ideas into scalable running products"
+The site presents Mahdi's backend engineering work at Cafe Bazaar and technical leadership at Alien Intellect. Use the employment dates in `app/about/page.tsx`. July 2025 was the handover month when the roles overlapped.
 
----
-
-## Three Pillars of Differentiation
-
-### 1. Product Manager Who Codes
-- Not just strategic, but hands-on
-- Writes production-ready **Python code (with some Golang)**
-- Technical architecture + product vision
-- Bridges engineering and business
-
-### 2. 0→1 to Product-Market Fit
-- Early-stage product development expertise
-- MVP to closed beta to growth
-- Experience across venture stages
-- AI product integration specialist
-
-### 3. Proven at Scale
-- 10K+ RPS architectures
-- 51M+ user platforms (Cafe Bazaar)
-- Cross-functional team leadership
-- Process standardization
-
----
-
-## Critical Content Rules (MUST FOLLOW)
-
-### Experience Duration
-✅ **"+7 Years"** - Emphasizes ongoing growth
-❌ "7 years", "9+ years", or any other number
-
-### 51M+ Users Attribution
-✅ "worked on products with 51M+ users at Cafe Bazaar"
-✅ "Cafe Bazaar platform serving 51M+ users"
-❌ "served 51M+ users" (implies personal project)
-
-### Company Name
-✅ **"alienintellect.ai"** - Current company
-❌ "Ctex Co.", "Co-Planet", or old names
-
-### Academic Positioning
-✅ "#1 at Ferdowsi University • Top rank at Sharif University"
-✅ "Top 1% academic excellence"
-❌ "Perfect GPA", "3.8+ GPA"
-
-### Language Stack
-✅ "production **Python** (with some Golang)"
-✅ "Python and Kubernetes"
-❌ "production Golang" as primary
-
-### Universities
-- **Bachelor's**: Ferdowsi University of Mashhad (#1 out of 200 students)
-- **Master's**: Sharif University of Technology (Iran's #1, top distinction)
-
----
+- At Cafe Bazaar he consolidated and rewrote 15+ services, leaving about 40 percent fewer services. Most changes merged services, including Go into Go. Some rewrites moved Python services to Go. Grafana and Metabase showed 75 percent lower memory use and 80 percent lower response time.
+- Several teams used his shared hashing library in more than five services. Each service computed a bucket from 0 through 99 locally. Ten bucket values represent 10 percent of the bucket space.
+- Cafe Bazaar used Kafka in production for service events. He added Prometheus metrics, Grafana dashboards and alerts to his services and used them on call.
+- At Alien Intellect he wrote the review rules, set up an AI first pass before human review and trained junior engineers through reviews.
+- Attribute the 51M+ user base to the Cafe Bazaar platform and peak request rate to its update service. Report only the measures Mahdi has supplied. Where the scope, window or denominator is unknown, leave that detail open.
 
 ## Content by Page
 
 ### Homepage (`/`)
 **Purpose**: First impression, hook visitors
 
-**Hero Section**:
-- Name: Mahdi Akbari Zarkesh
-- Title: "Technical Product Manager, AI | Solutions Architect"
-- Description: Emphasize alienintellect.ai, multi-agent systems, Python/Kubernetes, 51M+ users
-- CTA: "Get in Touch" + "View LinkedIn Profile"
-
-**Proven Track Record** (4 metrics):
-1. **10K+ RPS** - Architected high-throughput systems
-2. **51M+ Users** - Scaled products at Cafe Bazaar
-3. **+7 Years** - Building systems, products & AI platforms
-4. **Top 1%** - #1 at Ferdowsi, top rank at Sharif
+The hero and `lib/data/homepage.ts` show the target roles and selected work. Keep profile metadata consistent with the visible copy.
 
 **Technical Expertise** (6 categories):
-1. AI Product Stack & Multi-Agent Systems
-2. Product Management & Leadership
-3. Software Engineering: Idea to Product
-4. Kubernetes & Cloud Infrastructure
-5. Databases & Data Systems
-6. Cloud & Distributed Systems
+1. Technical leadership
+2. Backend engineering
+3. AI agent systems
+4. Data and payments
+5. Cloud and observability
+6. Product delivery
 
-### About Page (`/about`)
-**Purpose**: Personal story, credibility, philosophy
+### About and portfolio
 
-**Timeline** (5 roles):
-1. Technical Product Manager (2024-Present) - alienintellect.ai
-2. Senior Software Engineer (2022-2024) - Cafe Bazaar
-3. Software Engineer (2019-2022) - Cafe Bazaar
-4. Business Consultant (2022-2025) - Independent
-5. Cloud Developer (2018-2019) - Abre Ferdowsi
+Use `app/about/page.tsx` for the employment timeline and `app/portfolio/page.tsx` for the case studies. Keep each result attached to its service and employer.
 
-**Achievements**:
-- Ranked #1 at Ferdowsi University
-- Top-Ranked at Sharif University
-- National Elite Foundation member
-- 10K RPS architecture
-- 51M+ user platform experience
-- Multiple publications
+The employment timeline distinguishes three roles.
 
-**Philosophy**:
-1. Complete Ownership: From Code to Product
-2. Technical Excellence in AI & Systems
-3. Knowledge Sharing
+1. Technical Product Manager, AI at Alien Intellect, July 2025 to December 2026.
+2. Software Engineer at Cafe Bazaar, September 2020 to August 2025.
+3. Software Engineer at Ferdowsi Cloud, October 2019 to September 2020.
 
-### Portfolio Page (`/portfolio`)
-**Purpose**: Demonstrate real-world impact
+The update service handled 10,000+ requests per second at peak. Grafana counted wallet API responses without a 5xx error. They made up 99.99 percent of responses. The team that grew from 2 to 11 was at Alien Intellect.
 
-**Case Studies** (Updated metrics):
-1. **AI-Powered MVP** - alienintellect.ai
-2. **10K RPS Architecture** - Cafe Bazaar (64% response time reduction)
-3. **Python to Go Migration** - Cafe Bazaar (103% memory reduction, 6+ services)
-4. **Microservices Consolidation** - Cafe Bazaar (5 services reduced, 78% fewer network calls)
-5. **Documentation System** - Cafe Bazaar (99% automation)
-6. **Complete Ownership Philosophy** - Cafe Bazaar
-7. **Payment & Wallet Platform** - Cafe Bazaar (51M+ users)
+### Services
 
-### Services Page (`/services`)
-**Purpose**: Convert visitors to leads
+The current roles and consulting engagements are in `app/services/page.tsx`.
 
-**Service Offerings** (Updated durations - all divided by 2):
-1. Solutions Architecture & Scalability (2-4 weeks)
-2. Cloud & Technology Migration (3-8 weeks)
-3. Team Building & Process Optimization (4-8 weeks)
-4. AI Product Stack & Multi-Agent Systems (3-5 weeks)
-5. 0→1 Ventures & Growth-Stage Startups (6-12 weeks retainer)
-6. Business & Technology Consulting (2-6 weeks)
+### Research
 
-**Why Work With Me**:
-1. Product Manager Who Codes - Python expertise
-2. 0→1 to Product-Market Fit
-3. Modern AI Product Stack
-4. Proven at Scale
+Use the publisher records and author order linked in `app/research/page.tsx`. The academic rank belongs to the bachelor's degree at Ferdowsi University of Mashhad.
 
-### Research Page (`/research`)
-**Purpose**: Academic credibility
-
-**Publications** (4 total):
-1. EdgeLinker - Blockchain & Healthcare IoT (Scientia Iranica, 2025)
-2. Fog Computing Workflow Scheduling (Springer, 2023)
-3. FaaS Edge Environment (FGCS, 2023)
-4. Cost-Efficient Kubernetes Autoscaling (Bachelor's Thesis, Ferdowsi, 2020)
-
-**Education**:
-- **Master's**: Sharif University of Technology (Iran's #1)
-  - Thesis: Blockchain and Healthcare (IoT)
-- **Bachelor's**: Ferdowsi University of Mashhad
-  - Ranked #1 out of 200 students
-  - Thesis: Cost-Efficient Kubernetes Autoscaling
+The three papers appeared in Scientia Iranica, IEEE CPSAT and The Journal of Supercomputing. Mahdi was first author of the IEEE paper and second author on the other two.
 
 ### Contact Page (`/contact`)
 **Purpose**: Lead capture via mailto
@@ -165,50 +60,16 @@
 
 ---
 
-## SEO Strategy
+## Writing and metadata
 
-### Primary Keywords
-- AI Product Manager
-- Multi-Agent Systems
-- Technical Product Manager
-- Solutions Architect
-- 0→1 Product Development
-- Product-Market Fit
-- **Python Developer** (updated)
-- Kubernetes Expert
-- Sharif University Graduate
-- Top 1% Academic Excellence
+Use the job titles in `lib/constants.ts` and a description specific to the page. Explain technical terms in context. Use the measured value and its original units.
 
-### Title Tags (50-60 characters)
-- Homepage: "Mahdi Akbari Zarkesh | AI Product Manager & Solutions Architect"
-- About: "About | Technical Product Manager specializing in AI"
-- Portfolio: "Portfolio | Real-World Case Studies & Impact"
-- Services: "Services & Consulting | AI Systems & 0→1 Products"
-- Research: "Research & Publications | Blockchain, AI, IoT"
+### Tone and voice
 
-### Meta Descriptions (150-160 characters)
-Include: AI, multi-agent systems, Python, Kubernetes, 10K+ RPS, 51M+ users, alienintellect.ai, Sharif University, Top 1%
-
----
-
-## Tone & Voice
-
-- **Professional but approachable**
-- **Data-driven**: Use specific numbers (10K RPS, 51M+ users, +7 years, 64% reduction, 103% improvement)
-- **Action-oriented**: Built, architected, designed, implemented, developed
-- **Technical but clear**: Explain acronyms in context
-- **Confident without arrogance**
-- **Achievement-focused**: Lead with impact
-
----
-
-## Writing Guidelines
-
-### Numbers & Metrics
-- Use specific numbers: "10,000 RPS" not "high volume"
-- Include percentages: "64% faster", "103% memory reduction"
-- Show impact: "Reduced services by 5", "Automated 99%"
-- Timeframes: "2-4 weeks", "2024-Present"
+- Start a case study with the engineering problem and what Mahdi did.
+- Explain the metric and name the service that produced it.
+- Use Go and Python where the work supports them.
+- Use a source when stating a measurement, date or academic rank.
 
 ### Action Verbs
 ✅ Built, Led, Designed, Architected, Developed, Created, Implemented
@@ -220,13 +81,9 @@ Include: AI, multi-agent systems, Python, Kubernetes, 10K+ RPS, 51M+ users, alie
 - Use industry-standard terminology
 - Provide context for complex concepts
 
-### Social Proof
-Always include:
-- Company names (Cafe Bazaar, alienintellect.ai, Sharif/Ferdowsi Universities)
-- Scale indicators (51M+ users, 10K RPS, Top 1%)
-- Recognized achievements (National Elite Foundation, #1 ranking)
+### Attribution
 
----
+Name the employer, product or university to which each result belongs.
 
 ## Content Maintenance
 
@@ -253,28 +110,19 @@ When changing content:
 
 ## Conversion Optimization
 
-### Primary CTA
-"Get in Touch" → Opens mailto link
+The homepage links to the contact page and case studies. The contact form prepares an email draft that the visitor reviews and sends.
 
-### Secondary CTAs
-- "View LinkedIn Profile" - Professional credibility
-- "Schedule Free Consultation" - Low friction
-- "View Services" - For qualified leads
-- "View Portfolio" - Demonstrate expertise
+### CTA placement
 
-### CTA Placement
-- Above the fold on every page
-- After key sections (highlights, case studies)
-- Bottom of every page (except contact)
+- Put the main contact link in the homepage hero.
+- Link to case studies when the surrounding text describes engineering work.
+- Use the contact page for role descriptions and consulting inquiries.
 
-### Trust Signals
-- LinkedIn, GitHub, Telegram links
-- University credentials (Sharif #1, Ferdowsi #1)
-- Company names (Cafe Bazaar, alienintellect.ai)
-- Specific metrics (10K RPS, 51M+ users, +7 years)
-- Published papers (Springer, Scientia Iranica, IEEE)
+### Trust signals
 
----
+- Link to the author's LinkedIn and GitHub profiles.
+- Use paper records for author order, titles and publication dates.
+- Attribute user scale to Cafe Bazaar and academic rank to Ferdowsi.
 
 ## Blog & Articles
 
@@ -290,22 +138,8 @@ See [`BLOG_GUIDE.md`](./BLOG_GUIDE.md) for detailed blogging instructions.
 
 ---
 
-## Brand Consistency Checklist
+## Before publishing
 
-Use this checklist for all content updates:
+Check the biography, metadata and structured data against the same career facts. Verify paper titles and author order against the publication records.
 
-- [ ] Company name: alienintellect.ai (not Co-Planet)
-- [ ] Experience: +7 years (not just "7 years")
-- [ ] Primary language: Python (with some Golang)
-- [ ] Academic: Top 1% (#1 Ferdowsi, top rank Sharif)
-- [ ] Scale: 51M+ users **at Cafe Bazaar** (attribution correct)
-- [ ] Architecture: 10K+ RPS systems
-- [ ] Bachelor's: Ferdowsi University (#1 out of 200)
-- [ ] Master's: Sharif University (Iran's #1, top distinction)
-- [ ] Current focus: Multi-agent systems, AI product stack
-- [ ] Service durations: All divided by 2 from original
-
----
-
-**Last Updated**: October 11, 2025
-**Status**: Production-ready with accurate, current information
+**Career facts reviewed December 2, 2026.**

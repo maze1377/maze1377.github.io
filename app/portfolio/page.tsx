@@ -1,163 +1,117 @@
-import type { Metadata } from 'next';
 import { ArrowRightIcon, ChartBarIcon, CodeBracketIcon, CpuChipIcon, DocumentTextIcon, RocketLaunchIcon, UserGroupIcon } from '@heroicons/react/24/outline';
 import Link from 'next/link';
+import { pageMetadata } from '@/lib/metadata';
 
-export const metadata: Metadata = {
-  title: 'Portfolio & Case Studies | Proven Results at Scale',
-  description: 'Real results: 10K+ RPS architecture, scaled products to 51M+ users, Python to Go migration, microservices consolidation. See how hands-on technical leadership delivers measurable outcomes.',
-  openGraph: {
-    title: 'Portfolio & Case Studies - Proven Results',
-    description: 'Real-world case studies: architecting 10K+ RPS systems, scaling to 51M+ users, technology migrations, and team leadership.',
-  },
-};
-
+const title = 'Engineering case studies | Mahdi Akbari Zarkesh';
+const description = 'I led the OKTAI agent platform and built production systems at Cafe Bazaar, including the app update service and a shared A/B testing library.';
+export const metadata = pageMetadata('/portfolio', title, description);
 interface CaseStudy {
   id: string;
   title: string;
   company: string;
-  role: string;
-  duration: string;
-  challenge: string;
+  challenge?: string;
   solution: string;
   results: string[];
-  technologies: string[];
+  technologies?: string[];
+  article: string;
   icon: React.ComponentType<{ className?: string }>;
   color: 'primary' | 'accent';
 }
 
 const caseStudies: CaseStudy[] = [
   {
-    id: 'ai-mvp-development',
-    title: 'AI-Powered MVP: Concept to Closed Beta',
-    company: 'alienintellect.ai',
-    role: 'Technical Product Manager, AI',
-    duration: '2024-Present',
-    challenge: 'Lead end-to-end product development from concept to closed beta launch for an AI-powered creative platform. Build and integrate multiple AI models (lyric generation, image generation, music composition) while leading cross-functional teams and incorporating early adopter feedback.',
-    solution: 'Architected multi-agent system combining prompt engineering, RAG, and function calling for creative AI workflows. Led MVP development with iterative design cycles based on early adopter feedback. Implemented AI observability and evaluation frameworks for model performance. Coordinated cross-functional teams across engineering, design, and product using Agile methodologies.',
+    id: 'oktai-agent-platform',
+    article: 'when-a-production-agent-change-is-done',
+    title: 'OKTAI agent platform',
+    company: 'Alien Intellect',
+    challenge: 'OKTAI used five separate agent contexts. I led the work to bring them into one architecture.',
+    solution: 'I coded memory that persisted across sessions for each user and document retrieval that cited its sources. I also coded the evaluation suites and tests used to check agent changes. I extended tool calling so users could see the agent\'s plan and progress.',
     results: [
-      'Successfully launched closed beta with integrated AI models',
-      'Built multi-agent system for creative content generation',
-      'Implemented RAG and vector databases for context-aware generation',
-      'Established AI evaluation and benchmarking frameworks',
-      'Led cross-functional team through 0→1 product development',
-      'Incorporated feedback from early adopters into iterative releases',
+      'We launched OKTAI in private beta, running on production infrastructure.',
     ],
-    technologies: ['Multi-Agent Systems', 'RAG', 'Vector Databases', 'Prompt Engineering', 'LLM Eval', 'Function Calling', 'AI Observability'],
+    technologies: ['Python', 'LangGraph', 'Claude Agent SDK', 'Kubernetes', 'AWS'],
     icon: RocketLaunchIcon,
     color: 'primary',
   },
   {
-    id: 'rps-architecture',
-    title: '10,000 Requests Per Second Architecture',
+    id: 'experiment-assignment',
+    article: 'one-ab-test-standard-across-services',
+    title: 'One A/B testing standard across services',
     company: 'Cafe Bazaar',
-    role: 'Senior Software Engineer',
-    duration: '2020-2022',
-    challenge: 'Design and implement a high-performance architecture capable of handling 10,000 requests per second while serving 51+ million users globally. The existing system was experiencing performance bottlenecks and needed a complete architectural overhaul.',
-    solution: 'Led the design and implementation of a distributed microservices architecture with strategic optimizations: implemented efficient caching layers with Redis, designed horizontal scaling strategies with Kubernetes, optimized database queries and indexing, and used gRPC for inter-service communication to reduce latency.',
+    challenge: 'Each service assigned users to test groups on its own. A user could end up in different groups across services, and one experiment could interfere with another.',
+    solution: 'I built a shared library that hashed the user ID with a fast non-cryptographic hash. Several teams used the library in more than five services. Each service computed the same bucket locally. The result was a number from 0 through 99.',
     results: [
-      'Successfully achieved 10,000+ requests per second throughput',
-      'Reduced average response time by 65%',
-      'Maintained 99.9% uptime on products serving 51M+ users at Cafe Bazaar',
-      'Enabled seamless horizontal scaling during traffic spikes',
-      'Implemented comprehensive monitoring with Prometheus and Grafana',
+      'For example, a team could select buckets 20 through 29. That assigned ten of the hundred buckets to its test.',
+      'A user in that range got the test version in every participating service.',
     ],
-    technologies: ['Golang', 'Kubernetes', 'Redis', 'PostgreSQL', 'gRPC', 'Prometheus', 'Grafana'],
-    icon: CpuChipIcon,
-    color: 'primary',
-  },
-  {
-    id: 'python-go-migration',
-    title: 'Strategic Python to Golang Migration',
-    company: 'Cafe Bazaar',
-    role: 'Senior Software Engineer',
-    duration: '2020-2022',
-    challenge: 'Critical services written in Python were facing scalability issues and performance bottlenecks. The system needed to handle increasing load while maintaining service quality for millions of users.',
-    solution: 'Led a strategic migration of key services from Python to Go, focusing on high-traffic services first. Implemented comprehensive testing strategies, gradual rollout with feature flags, and extensive performance profiling using gprof. Established best practices for Go development across the organization.',
-    results: [
-      'Reduced memory usage by 75% across migrated services',
-      'Improved response times by 80% on average',
-      'Achieved better CPU utilization and concurrent request handling',
-      'Created reusable Go libraries and patterns for future development',
-      'Successfully migrated 15+ critical services with zero downtime',
-    ],
-    technologies: ['Golang', 'Python', 'gprof', 'Docker', 'GitLab CI/CD', 'Kubernetes'],
+    technologies: ['Deterministic hashing', 'A/B testing'],
     icon: CodeBracketIcon,
     color: 'accent',
   },
   {
-    id: 'microservices-consolidation',
-    title: 'Microservices Architecture Optimization',
-    company: 'Cafe Bazaar',
-    role: 'Senior Software Engineer',
-    duration: '2020-2022',
-    challenge: 'The system had evolved into an over-fragmented microservices architecture with inefficiently separated services. This created unnecessary network overhead, complex deployments, and difficult-to-maintain codebases.',
-    solution: 'Led the initiative to analyze service boundaries and consolidate inefficiently separated microservices. Identified services with tight coupling, merged them strategically, and redesigned APIs for better service boundaries. Implemented domain-driven design principles for clearer service definitions.',
+    id: 'agent-evals',
+    article: 'writing-rubrics-for-ai-output',
+    title: 'Agent evals for OKTAI',
+    company: 'Alien Intellect',
+    challenge: 'Changing a prompt or switching models could break a task that already worked. We ran evaluations before releasing changes to agent behavior.',
+    solution: 'I coded the eval suite and tests, then set the release criteria. The suite ran regression cases and used a language model to score the agent\'s answers.',
     results: [
-      'Reduced total number of services by 40% without losing functionality',
-      'Decreased inter-service network calls by 60%',
-      'Simplified deployment processes and reduced CI/CD time by 50%',
-      'Improved system maintainability and developer productivity',
-      'Reduced infrastructure costs by 30%',
+      'While testing a model change, we found that one provider rejected a tool setting before its model could answer. We enabled that setting only for tiers where every model supported it. Each tier then answered a test request on the release build.',
     ],
-    technologies: ['Golang', 'Kubernetes', 'gRPC', 'REST APIs', 'Docker', 'Helm'],
-    icon: RocketLaunchIcon,
-    color: 'primary',
-  },
-  {
-    id: 'documentation-system',
-    title: 'Documentation Generation System',
-    company: 'Cafe Bazaar',
-    role: 'Software Engineer',
-    duration: '2017-2020',
-    challenge: 'With rapid team growth and increasing system complexity, maintaining up-to-date documentation became a major challenge. Manual documentation was often outdated and developers spent significant time searching for information.',
-    solution: 'Developed an automated documentation generation system that extracted API documentation from code comments, generated interactive API references, and created system architecture diagrams. Integrated with CI/CD pipeline to ensure documentation was always current.',
-    results: [
-      'Automated 80% of documentation workflow',
-      'Reduced onboarding time for new developers by 60%',
-      'Created single source of truth for API documentation',
-      'Improved cross-team communication and knowledge sharing',
-      'System adopted organization-wide at Cafe Bazaar',
-    ],
-    technologies: ['Golang', 'Markdown', 'GitLab CI/CD', 'Swagger/OpenAPI', 'Static Site Generators'],
+    technologies: ['Agent evals', 'Regression testing', 'Prompt and context engineering'],
     icon: DocumentTextIcon,
     color: 'accent',
   },
   {
-    id: 'complete-ownership',
-    title: 'Complete Ownership Philosophy Implementation',
-    company: 'Cafe Bazaar',
-    role: 'Software Engineer → Senior Software Engineer',
-    duration: '2017-2022',
-    challenge: 'Build a culture where engineers take complete ownership of their services from development to production, including deployment, monitoring, and data-driven decision making.',
-    solution: 'Implemented "zero to 100" ownership model where engineers owned their entire stack: wrote services, managed CI/CD pipelines, self-managed Kubernetes deployments, dockerized applications, monitored with Prometheus/Grafana, and ran A/B tests for data-driven decisions.',
+    id: 'engineering-team',
+    article: 'growing-a-team-and-reviewing-code',
+    title: 'Growing the engineering team',
+    company: 'Alien Intellect',
+    challenge: 'As the OKTAI team grew, I needed a consistent way to interview engineers and help them get started.',
+    solution: 'I wrote the hiring rubric and designed the interview process. I set up a first-week plan and paired new engineers with a buddy. I wrote the code review rules and set up an AI first pass before the human review. I used code reviews to train junior engineers.',
     results: [
-      'Increased deployment frequency from monthly to daily',
-      'Reduced mean time to recovery (MTTR) by 70%',
-      'Improved system reliability and uptime to 99.9%',
-      'Enhanced developer autonomy and job satisfaction',
-      'Created culture of accountability and continuous improvement',
-      'Data-driven decision making became standard practice',
+      'I grew the engineering team from 2 to 11 people.',
+      'New engineers had a clear first task and someone to pair with.',
     ],
-    technologies: ['Kubernetes', 'Docker', 'GitLab CI/CD', 'Prometheus', 'Grafana', 'A/B Testing Tools'],
     icon: UserGroupIcon,
     color: 'primary',
   },
   {
-    id: 'payment-wallet-platform',
-    title: 'Payment & Wallet Platform at Scale',
+    id: 'rps-architecture',
+    article: 'cafe-bazaar-update-service-at-10000-rps',
+    title: 'Cafe Bazaar update service',
     company: 'Cafe Bazaar',
-    role: 'Software Engineer',
-    duration: '2017-2020',
-    challenge: 'Build and maintain a payment and wallet system serving 51+ million Persian-speaking users globally with high reliability, security, and performance requirements.',
-    solution: 'Developed robust payment processing services with comprehensive error handling, implemented secure wallet management with audit trails, designed idempotent APIs to handle network issues, and created real-time monitoring dashboards for transaction tracking.',
+    challenge: 'I designed the app update service for Cafe Bazaar, a platform with 51M+ users.',
+    solution: 'I designed the main endpoint to check for updates and device compatibility in one call. Pages across the store used it to show the same compatible version. We used Redis, gRPC and Kubernetes to handle peak traffic.',
     results: [
-      'Successfully served 51+ million users globally',
-      'Processed millions of transactions with 99.99% success rate',
-      'Achieved zero critical security incidents',
-      'Implemented comprehensive fraud detection mechanisms',
-      'Built scalable infrastructure handling peak loads during promotions',
+      'The update service handled 10,000+ requests per second at peak.',
+      'On the main endpoint, the 99th percentile response time was under 70 ms and uptime was 99.9 percent.',
     ],
-    technologies: ['Golang', 'PostgreSQL', 'Redis', 'Kafka', 'Elasticsearch', 'Kubernetes'],
+    technologies: ['Kubernetes', 'Redis', 'gRPC'],
+    icon: CpuChipIcon,
+    color: 'accent',
+  },
+  {
+    id: 'service-consolidation',
+    article: 'cafe-bazaar-service-consolidation',
+    title: 'Service consolidation and rewrites',
+    company: 'Cafe Bazaar',
+    challenge: 'The team had separate services to deploy and maintain.',
+    solution: 'I consolidated and rewrote 15+ services, leaving about 40 percent fewer services to run. Most of the work merged services, including Go services into other Go services. Some rewrites moved Python services to Go.',
+    results: [
+      'We compared the week before release with the week after in Grafana and Metabase. Average memory use fell by 75 percent and average response time fell by 80 percent.',
+    ],
+    technologies: ['Go', 'Python', 'Grafana', 'Metabase'],
+    icon: CodeBracketIcon,
+    color: 'primary',
+  },
+  {
+    id: 'payment-wallet-platform',
+    article: 'wallet-transaction-success-at-cafe-bazaar',
+    title: 'Payment and wallet reliability',
+    company: 'Cafe Bazaar',
+    solution: 'I owned the architecture and reliability of the payment and wallet platform.',
+    results: ['Grafana showed that 99.99 percent of wallet API responses returned without a 5xx server error.'],
     icon: ChartBarIcon,
     color: 'accent',
   },
@@ -171,11 +125,16 @@ export default function PortfolioPage() {
         <div className="container-custom">
           <div className="max-w-4xl mx-auto text-center space-y-6">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-neutral-900">
-              Portfolio & Case Studies
+              Engineering case studies
             </h1>
             <p className="text-xl md:text-2xl text-neutral-600">
-              Real-world impact: From 10K RPS architectures to products serving 51M+ users at Cafe Bazaar
+              I led the OKTAI agent platform at Alien Intellect and built backend systems at Cafe Bazaar.
             </p>
+            <nav aria-label="Case studies">
+              <ul className="flex flex-wrap justify-center gap-x-5 gap-y-3 text-sm font-medium text-primary-700 underline underline-offset-4">
+                {caseStudies.map((study) => <li key={study.id}><a href={`#${study.id}`}>{study.title}</a></li>)}
+              </ul>
+            </nav>
           </div>
         </div>
       </section>
@@ -187,8 +146,8 @@ export default function PortfolioPage() {
             {caseStudies.map((study, index) => {
               const Icon = study.icon;
               return (
-                <div key={study.id} className="max-w-5xl mx-auto">
-                  <div className="glass rounded-3xl p-8 md:p-12">
+                <div key={study.id} id={study.id} className="max-w-5xl mx-auto scroll-mt-24">
+                  <div className="glass rounded-3xl p-5 sm:p-8 md:p-12">
                     {/* Header */}
                     <div className="flex items-start gap-6 mb-8">
                       <div className={`w-16 h-16 rounded-2xl flex items-center justify-center flex-shrink-0 ${
@@ -208,31 +167,22 @@ export default function PortfolioPage() {
                         </h2>
                         <div className="flex flex-wrap gap-4 text-sm md:text-base text-neutral-600">
                           <span className="font-medium">{study.company}</span>
-                          <span>•</span>
-                          <span>{study.role}</span>
-                          <span>•</span>
-                          <span>{study.duration}</span>
                         </div>
                       </div>
                     </div>
 
                     {/* Content */}
                     <div className="space-y-6">
-                      {/* Challenge */}
-                      <div>
-                        <h3 className="text-lg font-bold text-neutral-900 mb-3">
-                          Challenge
-                        </h3>
-                        <p className="text-neutral-600 leading-relaxed">
-                          {study.challenge}
-                        </p>
-                      </div>
+                      {study.challenge && (
+                        <div>
+                          <p className="text-neutral-600 leading-relaxed">
+                            {study.challenge}
+                          </p>
+                        </div>
+                      )}
 
                       {/* Solution */}
                       <div>
-                        <h3 className="text-lg font-bold text-neutral-900 mb-3">
-                          Solution
-                        </h3>
                         <p className="text-neutral-600 leading-relaxed">
                           {study.solution}
                         </p>
@@ -240,9 +190,6 @@ export default function PortfolioPage() {
 
                       {/* Results */}
                       <div>
-                        <h3 className="text-lg font-bold text-neutral-900 mb-3">
-                          Results & Impact
-                        </h3>
                         <ul className="space-y-2">
                           {study.results.map((result, idx) => (
                             <li key={idx} className="flex items-start gap-3">
@@ -257,22 +204,23 @@ export default function PortfolioPage() {
                         </ul>
                       </div>
 
-                      {/* Technologies */}
-                      <div>
-                        <h3 className="text-lg font-bold text-neutral-900 mb-3">
-                          Technologies Used
-                        </h3>
-                        <div className="flex flex-wrap gap-2">
-                          {study.technologies.map((tech) => (
-                            <span
-                              key={tech}
-                              className="px-3 py-1 text-sm font-medium rounded-lg bg-neutral-100 text-neutral-700"
-                            >
-                              {tech}
-                            </span>
-                          ))}
+                      {study.technologies && (
+                        <div>
+                          <div className="flex flex-wrap gap-2">
+                            {study.technologies.map((tech) => (
+                              <span
+                                key={tech}
+                                className="px-3 py-1 text-sm font-medium rounded-lg bg-neutral-100 text-neutral-700"
+                              >
+                                {tech}
+                              </span>
+                            ))}
+                          </div>
                         </div>
-                      </div>
+                      )}
+                      <Link prefetch={false} href={`/blog/${study.article}/`} className="inline-block font-medium text-primary-700 underline underline-offset-4">
+                        Read the article<span className="sr-only"> about {study.title}</span>
+                      </Link>
                     </div>
                   </div>
 
@@ -292,16 +240,17 @@ export default function PortfolioPage() {
         <div className="container-custom">
           <div className="max-w-4xl mx-auto text-center space-y-8">
             <h2 className="text-3xl md:text-4xl font-bold text-neutral-900">
-              Ready to Build Something Great?
+              Work with me
             </h2>
             <p className="text-xl text-neutral-600">
-              Let&apos;s discuss how we can architect scalable systems and build high-performing teams together.
+              I&apos;m looking for a Tech Lead role on a backend or AI product team.
+              I&apos;m also open to Senior Software Engineer roles in Go backend development.
             </p>
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 px-8 py-4 bg-primary-600 hover:bg-primary-700 text-white font-semibold rounded-xl transition-colors"
             >
-              Get in Touch
+              Contact me
               <ArrowRightIcon className="w-5 h-5" />
             </Link>
           </div>

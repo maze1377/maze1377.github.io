@@ -1,6 +1,11 @@
 import Link from 'next/link';
 import { NAVIGATION_ITEMS } from '@/lib/constants';
 
+export const metadata = {
+  title: 'Page not found | Mahdi Akbari Zarkesh',
+  description: 'Find the home page, engineering case studies or articles.',
+};
+
 export default function NotFound() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-neutral-50">

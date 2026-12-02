@@ -1,9 +1,11 @@
-'use client';
-
-import { useState } from 'react';
 import { EnvelopeIcon, MapPinIcon, PhoneIcon } from '@heroicons/react/24/outline';
-import { SITE_CONFIG, SOCIAL_LINKS } from '@/lib/constants';
+import { SITE_CONFIG, SOCIAL_LINKS, CONTACT_LINKS } from '@/lib/constants';
+import { pageMetadata } from '@/lib/metadata';
+import { ContactForm } from './sections/contact-form';
 
+const title = 'Contact Mahdi Akbari Zarkesh';
+const description = 'Contact me about Tech Lead roles on backend or AI product teams, senior Go backend roles, or short consulting engagements.';
+export const metadata = pageMetadata('/contact', title, description);
 const contactMethods = [
   {
     id: 'email',
@@ -23,68 +25,12 @@ const contactMethods = [
     id: 'telegram',
     icon: PhoneIcon,
     title: 'Telegram',
-    value: '@M_A_Z_1377',
-    href: 'https://t.me/M_A_Z_1377',
+    value: CONTACT_LINKS.telegram.personal.username,
+    href: CONTACT_LINKS.telegram.personal.url,
   },
 ] as const;
 
 export default function ContactPage() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    company: '',
-    message: '',
-    budget: '',
-  });
-  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
-  const [errorMessage, setErrorMessage] = useState('');
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setStatus('submitting');
-    setErrorMessage('');
-
-    // Basic validation
-    if (!formData.name || !formData.email || !formData.message) {
-      setStatus('error');
-      setErrorMessage('Please fill in all required fields.');
-      return;
-    }
-
-    // Email validation
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(formData.email)) {
-      setStatus('error');
-      setErrorMessage('Please enter a valid email address.');
-      return;
-    }
-
-    // Simulate form submission (replace with actual API call)
-    try {
-      // In a real application, you would send this to your backend API
-      // await fetch('/api/contact', { method: 'POST', body: JSON.stringify(formData) });
-
-      // Simulate API delay
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-
-      setStatus('success');
-      setFormData({ name: '', email: '', company: '', message: '', budget: '' });
-
-      // Reset success message after 5 seconds
-      setTimeout(() => setStatus('idle'), 5000);
-    } catch {
-      setStatus('error');
-      setErrorMessage('Something went wrong. Please try again or contact me directly via email.');
-    }
-  };
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    setFormData((prev) => ({
-      ...prev,
-      [e.target.name]: e.target.value,
-    }));
-  };
-
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
@@ -92,10 +38,11 @@ export default function ContactPage() {
         <div className="container-custom">
           <div className="max-w-4xl mx-auto text-center space-y-6">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-neutral-900">
-              Let&apos;s Work Together
+              Contact me
             </h1>
             <p className="text-xl md:text-2xl text-neutral-600">
-              Ready to scale your systems, optimize your infrastructure, or build a high-performing team?
+              I&apos;m looking for a Tech Lead role on a backend or AI product team. You can also
+              reach me about Senior Software Engineer roles in Go or short consulting engagements.
             </p>
           </div>
         </div>
@@ -133,127 +80,13 @@ export default function ContactPage() {
           <div className="max-w-3xl mx-auto">
             <div className="glass rounded-3xl p-8 md:p-12">
               <h2 className="text-3xl font-bold text-neutral-900 mb-2">
-                Send a Message
+                Write to me
               </h2>
               <p className="text-neutral-600 mb-8">
-                Fill out the form below and I&apos;ll get back to you within 24-48 hours.
+                Share a link to the role or describe the work you have in mind.
               </p>
 
-              <form onSubmit={handleSubmit} className="space-y-6">
-                {/* Name */}
-                <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-neutral-900 mb-2">
-                    Name <span className="text-red-500">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-3 rounded-xl border border-neutral-300 bg-white text-neutral-900 focus:outline-none focus:ring-2 focus:ring-primary-500"
-                    placeholder="Your full name"
-                  />
-                </div>
-
-                {/* Email */}
-                <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-neutral-900 mb-2">
-                    Email <span className="text-red-500">*</span>
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-3 rounded-xl border border-neutral-300 bg-white text-neutral-900 focus:outline-none focus:ring-2 focus:ring-primary-500"
-                    placeholder="your@email.com"
-                  />
-                </div>
-
-                {/* Company */}
-                <div>
-                  <label htmlFor="company" className="block text-sm font-medium text-neutral-900 mb-2">
-                    Company / Organization
-                  </label>
-                  <input
-                    type="text"
-                    id="company"
-                    name="company"
-                    value={formData.company}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl border border-neutral-300 bg-white text-neutral-900 focus:outline-none focus:ring-2 focus:ring-primary-500"
-                    placeholder="Your company name (optional)"
-                  />
-                </div>
-
-                {/* Budget/Timeline */}
-                <div>
-                  <label htmlFor="budget" className="block text-sm font-medium text-neutral-900 mb-2">
-                    Project Budget / Timeline
-                  </label>
-                  <select
-                    id="budget"
-                    name="budget"
-                    value={formData.budget}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl border border-neutral-300 bg-white text-neutral-900 focus:outline-none focus:ring-2 focus:ring-primary-500"
-                  >
-                    <option value="">Select an option (optional)</option>
-                    <option value="consultation">Free Consultation</option>
-                    <option value="small">Small Project (1-2 months)</option>
-                    <option value="medium">Medium Project (3-6 months)</option>
-                    <option value="large">Large Project (6+ months)</option>
-                    <option value="retainer">Ongoing Retainer</option>
-                  </select>
-                </div>
-
-                {/* Message */}
-                <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-neutral-900 mb-2">
-                    Message <span className="text-red-500">*</span>
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    required
-                    rows={6}
-                    className="w-full px-4 py-3 rounded-xl border border-neutral-300 bg-white text-neutral-900 focus:outline-none focus:ring-2 focus:ring-primary-500 resize-none"
-                    placeholder="Tell me about your project, challenges, or how I can help..."
-                  />
-                </div>
-
-                {/* Status Messages */}
-                {status === 'success' && (
-                  <div className="p-4 rounded-xl bg-green-100 text-green-800">
-                    Thank you for your message! I&apos;ll get back to you within 24-48 hours.
-                  </div>
-                )}
-
-                {status === 'error' && (
-                  <div className="p-4 rounded-xl bg-red-100 text-red-800">
-                    {errorMessage}
-                  </div>
-                )}
-
-                {/* Submit Button */}
-                <button
-                  type="submit"
-                  disabled={status === 'submitting'}
-                  className="w-full px-8 py-4 bg-primary-600 hover:bg-primary-700 disabled:bg-neutral-400 disabled:cursor-not-allowed text-white font-semibold rounded-xl transition-colors"
-                >
-                  {status === 'submitting' ? 'Sending...' : 'Send Message'}
-                </button>
-
-                <p className="text-sm text-neutral-600 text-center">
-                  By submitting this form, you agree to be contacted about your inquiry.
-                </p>
-              </form>
+              <ContactForm />
             </div>
           </div>
         </div>
@@ -264,7 +97,7 @@ export default function ContactPage() {
         <div className="container-custom">
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-bold mb-8 text-neutral-900">
-              Connect on Social Media
+              Find me online
             </h2>
             <div className="flex justify-center gap-6">
               {SOCIAL_LINKS.map((link) => (

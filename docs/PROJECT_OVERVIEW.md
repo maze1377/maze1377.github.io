@@ -10,55 +10,21 @@ A production-ready, modern personal landing page showcasing professional experti
 
 ### Personal Details
 - **Name**: Mahdi Akbari Zarkesh (also known as Mahdi Akbari)
-- **Current Role**: Technical Product Manager at **alienintellect.ai**
+- **Most recent role**: Technical Product Manager, AI at Alien Intellect (July 2025 to December 2026)
 - **LinkedIn**: https://www.linkedin.com/in/mahdiakbarizarkesh/
 - **GitHub**: https://github.com/maze1377
 - **Telegram**: https://t.me/mahdi_akbari_zarkesh
 - **Email**: m_akbarizarkesh@yahoo.com
 - **Location**: Tehran, Iran
 
-### Professional Positioning
+### Professional background
 
-**Primary Title**: Technical Product Manager, AI | Solutions Architect
-
-**Core Value Propositions**:
-1. **Product Manager Who Codes** - Writes production **Python code (with some Golang)**
-2. **Converting Ideas to Scalable Products** - 0→1 to product-market fit specialist
-3. **AI Product Stack Expertise** - Multi-agent systems, RAG, prompt engineering
-4. **Proven at Scale** - 10K+ RPS architectures, 51M+ user platforms
-
----
-
-## Critical Accuracy Requirements
-
-### Experience
-✅ **"+7 Years"** - Emphasizes ongoing growth
-- Started 2018, spanning multiple roles
-- Ongoing professional development
-
-### 51M+ Users
-✅ **"worked on products with 51M+ users at Cafe Bazaar"**
-- Platform scale, not personal claim
-- Proper attribution to Cafe Bazaar
-
-### Current Work
-✅ **alienintellect.ai** (not Co-Planet/Ctex)
-- Building multi-agent systems
-- AI product stack development
-
-### Language Stack
-✅ **Python (with some Golang)** - Primary emphasis on Python
-- Python for AI/ML work
-- Golang for performance-critical systems
-
----
+The [content guide](./CONTENT_GUIDE.md) records Mahdi's confirmed career facts. The About page holds the employment timeline. The Portfolio page describes the Cafe Bazaar services and his work on OKTAI at Alien Intellect. The Research page lists the publications and degrees.
 
 ## Educational Background
 
 ### Master's Degree
 - **University**: Sharif University of Technology
-- **Distinction**: **Iran's #1 Technical University**
-- **Achievement**: Top-ranked in program
 - **Thesis**: Blockchain and Healthcare (IoT)
 - **Focus**: Distributed Systems & Cloud Computing
 
@@ -66,55 +32,8 @@ A production-ready, modern personal landing page showcasing professional experti
 - **University**: Ferdowsi University of Mashhad
 - **Achievement**: **#1 out of 200 students** in Computer Engineering
 - **Thesis**: Cost-Efficient Kubernetes Autoscaling
-- **Recognition**: National Elite Foundation member (2-year scholarship)
+- **Recognition**: National Elite Foundation member
 - **Activities**: Teaching Assistant & Ferdowsi LUG Community Organizer
-
----
-
-## Career Timeline
-
-### 1. Technical Product Manager (2024-Present)
-**Company**: alienintellect.ai
-
-**Responsibilities**:
-- Building multi-agent AI systems
-- 0→1 MVP development
-- Cross-functional team leadership
-- Product strategy and roadmap
-- KPI and OKR-driven management
-
-### 2. Senior Software Engineer (2022-2024)
-**Company**: Cafe Bazaar
-
-**Achievements**:
-- Designed 10K+ RPS architecture
-- Led Python to Go migration (103% memory reduction, 6+ services)
-- Microservices consolidation (5 services reduced, 78% fewer network calls)
-- Cross-functional team leadership
-
-### 3. Software Engineer (2019-2022)
-**Company**: Cafe Bazaar
-
-**Achievements**:
-- Payment & wallet platform (51M+ users)
-- Complete ownership philosophy implementation
-- Self-managed Kubernetes, CI/CD, monitoring
-- Documentation automation (99%)
-
-### 4. Business Consultant (2022-2025)
-**Company**: Independent
-
-**Focus**:
-- Helping businesses scale with technology
-- System architecture consulting
-- Process optimization
-
-### 5. Cloud Developer (2018-2019)
-**Company**: Abre Ferdowsi
-
-**Experience**:
-- Early cloud adoption
-- Infrastructure development
 
 ---
 
@@ -122,18 +41,17 @@ A production-ready, modern personal landing page showcasing professional experti
 
 ### AI & Modern Stack
 - Multi-Agent Systems Architecture
-- Prompt Engineering & Model Optimization
+- Prompt and Context Engineering
 - RAG (Retrieval Augmented Generation)
-- Vector Databases (Pinecone, Chroma)
 - Agentic AI Workflows & MCP
 - Function Calling & Structured Outputs
-- AI Observability & LLM Evaluation
-- Langchain, LangGraph, LlamaIndex
+- AI Agent Evaluation
+- LangGraph and Claude Agent SDK
 
 ### Software Engineering
-- **Python** (Expert - Primary language for AI/ML)
-- **Golang** (Proficient - Performance-critical systems)
-- Django, FastAPI
+- Python
+- Go
+- Django
 - Microservices & Distributed Systems
 - gRPC & REST APIs
 - System Design & Architecture
@@ -143,21 +61,17 @@ A production-ready, modern personal landing page showcasing professional experti
 - Docker Containerization
 - GitLab CI/CD / GitHub Actions
 - Prometheus & Grafana
-- ELK Stack
 - Google Cloud Platform
 - AWS Services
 
 ### Databases
 - PostgreSQL
 - Redis
-- MongoDB
-- Elasticsearch
-- Vector Databases (Pinecone, ChromaDB)
 
 ### Product Management
 - Technical Product Management
 - 0→1 Product Development
-- Product-Market Fit Discovery
+- Private beta releases and user feedback
 - Cross-Functional Team Leadership
 - Team Building & Mentorship
 - Process Standardization
@@ -170,7 +84,7 @@ A production-ready, modern personal landing page showcasing professional experti
 
 This landing page serves as:
 1. **Professional Portfolio** - Showcasing real-world impact with measurable results
-2. **Personal Brand** - AI Product Manager who codes
+2. **Personal Brand** - Backend engineer and technical lead
 3. **Lead Generation** - Consulting and full-time opportunities
 4. **Expertise Demonstration** - Technical and product leadership capabilities
 5. **Academic Credentials** - Published research and top-tier education
@@ -182,7 +96,7 @@ This landing page serves as:
 1. **Startups** seeking 0→1 product leadership
 2. **Growth-stage companies** needing scalability expertise
 3. **AI companies** building multi-agent systems
-4. **Recruiters** for Technical Product Manager roles
+4. **Recruiters** for technical lead and senior engineering roles
 5. **Search engines** for professional discovery and SEO
 
 ---
@@ -191,12 +105,12 @@ This landing page serves as:
 
 ### 1. Home (`/`)
 - Hero with professional introduction
-- Proven track record (4 key metrics)
+- Selected work at Cafe Bazaar and Alien Intellect
 - Technical expertise (6 categories)
 - Call-to-actions
 
 ### 2. About (`/about`)
-- Career timeline (5 roles)
+- Employment timeline
 - Academic background
 - Key achievements
 - Philosophy & approach
@@ -209,14 +123,11 @@ This landing page serves as:
 - From alienintellect.ai and Cafe Bazaar
 
 ### 4. Services (`/services`)
-- 6 consulting service offerings
-- Updated durations (all divided by 2)
-- Why work with me
-- Process and approach
-- Pricing guidance
+- Full-time engineering roles
+- Short reviews of backend architecture and agent evaluations
 
 ### 5. Research (`/research`)
-- 4 academic publications
+- Three academic publications
 - Springer, Scientia Iranica, IEEE
 - Research focus areas
 - Academic background details
@@ -249,7 +160,6 @@ This landing page serves as:
 
 ### Styling & UI
 - **Tailwind CSS**: 3.4.1
-- **Framer Motion**: 12.23.22 (animations)
 - **Heroicons**: 2.2.0 (icons)
 
 ### Tools & Schema
@@ -269,7 +179,6 @@ This landing page serves as:
 ### Design & UX
 - ✅ Modern glassmorphism UI with clean light theme
 - ✅ Fully responsive (mobile-first)
-- ✅ Smooth animations (Framer Motion)
 - ✅ Accessibility (WCAG 2.2 AA)
 
 ### Performance
@@ -321,7 +230,6 @@ This landing page serves as:
 │   │   └── sections/
 │   │       └── contact-form.tsx
 │   ├── privacy/page.tsx          # Privacy policy
-│   ├── loading.tsx               # Loading state
 │   ├── error.tsx                 # Error page
 │   ├── not-found.tsx             # 404 page
 │   └── sitemap.ts                # Dynamic sitemap
@@ -331,7 +239,6 @@ This landing page serves as:
 ├── lib/                          # Utilities & data
 │   ├── constants.ts              # Site config
 │   ├── schema.ts                 # Schema.org structured data
-│   ├── animations.ts             # Framer Motion configs
 │   └── data/
 │       ├── homepage.ts           # Homepage content
 │       └── blog.ts               # Blog posts

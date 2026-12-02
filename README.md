@@ -23,7 +23,6 @@ Open [http://localhost:3000](http://localhost:3000)
 ### Design & UX
 - ✨ Modern glassmorphism UI with clean light theme
 - 📱 Fully responsive (mobile-first design)
-- 🎭 Smooth Framer Motion animations
 - ♿ WCAG 2.2 AA accessible
 - 🎨 Professional color scheme with primary (blue) and accent (cyan) tones
 
@@ -42,7 +41,7 @@ Open [http://localhost:3000](http://localhost:3000)
 
 ### Content Sections
 - 🏠 Hero with professional introduction
-- 📊 Proven track record highlights (10K+ RPS, 51M+ users, +7 years)
+- 📊 Selected work at Cafe Bazaar and Alien Intellect
 - 💼 Technical expertise (6 optimized categories)
 - 🔗 "Learn & Connect" section (Telegram channel, Blog)
 - 📁 Portfolio with case studies
@@ -57,7 +56,6 @@ Open [http://localhost:3000](http://localhost:3000)
 - **Language**: TypeScript 5+ (strict mode)
 - **UI**: React 19.1.0
 - **Styling**: Tailwind CSS 3.4
-- **Animations**: Framer Motion 12.23.22
 - **Icons**: Heroicons 2.2.0
 - **Structured Data**: schema-dts 1.1.5
 - **Deployment**: GitHub Pages + GitHub Actions
@@ -78,7 +76,6 @@ Open [http://localhost:3000](http://localhost:3000)
 │   ├── layout.tsx           # Root layout with SEO
 │   ├── sitemap.ts           # Dynamic sitemap
 │   ├── error.tsx            # Error boundary
-│   ├── loading.tsx          # Loading state
 │   ├── not-found.tsx        # 404 page
 │   └── globals.css          # Global styles + dark mode
 ├── components/              # React components
@@ -90,7 +87,6 @@ Open [http://localhost:3000](http://localhost:3000)
 │   │   └── blog.ts          # Blog posts
 │   ├── constants.ts         # Site constants
 │   ├── schema.ts            # Schema.org markup
-│   └── animations.ts        # Framer Motion configs
 ├── public/                  # Static assets
 │   ├── images/              # Images
 │   ├── robots.txt           # Robots.txt
@@ -125,10 +121,10 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     excerpt: 'Brief description...',
     content: `Full markdown content...`,
     publishedAt: '2024-01-01',
-    readTime: '5 min read',
+
     tags: ['AI', 'Product Management'],
     externalLink: 'https://linkedin.com/...',  // Optional
-    platform: 'LinkedIn',  // Optional: 'LinkedIn' | 'Medium' | 'Blog'
+
   },
 ];
 ```
@@ -195,10 +191,6 @@ Edit `tailwind.config.ts` to customize the color palette:
 - **Neutral**: Grays for text and borders
 - **Background**: White with subtle neutral tones
 
-### Animations
-
-Edit `lib/animations.ts` to customize Framer Motion animations.
-
 ### Layout
 
 Edit `app/globals.css` to modify the gradient background or global styles.
@@ -224,7 +216,7 @@ npm run lint
 # Build for production
 npm run build
 
-# Start production server (after build)
+# Preview the static export locally (requires Python 3)
 npm start
 ```
 
@@ -278,7 +270,7 @@ npm start
 - 🐳 **Docker Support**: Multi-stage containerized builds
 
 ### Professional Bio Rewrite
-Achievement-first structure emphasizing proven track record, 51M+ users impact, and consistent delivery for startups and growth-stage companies.
+The case studies describe Mahdi’s work on Cafe Bazaar services and the OKTAI agent platform at Alien Intellect.
 
 ## 🤝 Contributing
 

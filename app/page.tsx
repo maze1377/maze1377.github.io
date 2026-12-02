@@ -1,330 +1,104 @@
-'use client';
-
-import Link from 'next/link';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
-import { RocketLaunchIcon, CpuChipIcon, ArrowRightIcon } from '@heroicons/react/24/outline';
+import { pageMetadata } from '@/lib/metadata';
+import Link from 'next/link';
+import { ArrowRightIcon } from '@heroicons/react/24/outline';
+import { SITE_CONFIG } from '@/lib/constants';
 import { HIGHLIGHTS, SKILL_CATEGORIES } from '@/lib/data/homepage';
-import { fadeInUp, stagger, floatingAnimation, floatingTransition } from '@/lib/animations';
+
+export const metadata = pageMetadata('/', `${SITE_CONFIG.name} | ${SITE_CONFIG.title}`, SITE_CONFIG.description, 'profile');
 
 export default function Home() {
   return (
     <div className="flex flex-col">
-      {/* Hero Section */}
       <section className="section bg-gradient-to-b from-neutral-50 to-white">
         <div className="container-custom">
-          <motion.div
-            className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
-            initial="initial"
-            animate="animate"
-            variants={stagger}
-          >
-            {/* Left: Text content */}
-            <motion.div variants={fadeInUp} className="space-y-6">
-              <div className="space-y-4">
-                <p className="text-lg font-medium text-primary-600">
-                  Hi, I&apos;m
-                </p>
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-neutral-900">
-                  Mahdi Akbari Zarkesh
-                </h1>
-                <p className="text-2xl md:text-3xl font-semibold gradient-text">
-                  AI <strong className="font-bold">Technical</strong> Product Manager & System Architect
-                </p>
-                <p className="text-lg md:text-xl text-neutral-600 max-w-2xl">
-                  Transform your ideas into scalable AI-powered products. <strong>Technical Product Manager who codes</strong> — building <strong className="text-primary-600">multi-agent systems</strong> at alienintellect.ai with hands-on Python and cloud services expertise.
-                  Proven track record: architected <strong className="text-primary-600">10K+ RPS systems</strong>,
-                  scaled products to <strong className="text-primary-600">51M+ users</strong> at Cafe Bazaar,
-                  and delivered <strong className="text-primary-600">0→1 product-market fit</strong> for startups.
-                </p>
-              </div>
-
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="space-y-6">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-neutral-900">{SITE_CONFIG.name}</h1>
+              <p className="text-2xl md:text-3xl font-semibold gradient-text">{SITE_CONFIG.title}</p>
+              <p className="text-lg md:text-xl text-neutral-600 max-w-2xl">
+                I grew the OKTAI engineering team from 2 to 11 at Alien Intellect. I wrote its agent memory,
+                document retrieval with citations, and evaluation tests. At Cafe Bazaar,
+                I designed an update service that handled 10,000+ requests per second at peak.
+              </p>
               <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-green-50 border border-green-200">
-                <span className="w-2.5 h-2.5 rounded-full bg-green-500" aria-hidden="true"></span>
-                <span className="text-sm font-medium text-green-700">
-                  Available for consulting and full-time opportunities
-                </span>
+                <span className="w-2.5 h-2.5 rounded-full bg-green-500" aria-hidden="true" />
+                <span className="text-sm font-medium text-green-700">Open to remote work from Tehran</span>
               </div>
-
-              {/* CTA Buttons */}
-              <div className="flex flex-col sm:flex-row gap-4 pt-4">
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center justify-center px-8 py-4 bg-primary-600 text-white font-semibold rounded-xl hover:bg-primary-700 transition-all duration-200 shadow-lg shadow-primary-600/20 hover:shadow-xl hover:shadow-primary-600/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 min-h-[52px]"
-                >
-                  <span>Get in Touch</span>
-                  <ArrowRightIcon className="w-5 h-5 ml-2" aria-hidden="true" />
+              <div className="flex flex-col sm:flex-row gap-4 pt-2">
+                <Link prefetch={false} href="/portfolio" className="inline-flex items-center justify-center px-8 py-4 bg-primary-600 text-white font-semibold rounded-xl hover:bg-primary-700 shadow-lg shadow-primary-600/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 min-h-[52px]">
+                  Read case studies <ArrowRightIcon className="w-5 h-5 ml-2" aria-hidden="true" />
                 </Link>
-                <Link
-                  href="/portfolio"
-                  className="inline-flex items-center justify-center px-6 py-3 bg-white text-neutral-900 font-medium rounded-xl border-2 border-neutral-300 hover:border-primary-500 hover:bg-neutral-50 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 min-h-[48px]"
-                >
-                  View Portfolio
+                <Link prefetch={false} href="/contact" className="inline-flex items-center justify-center px-6 py-3 bg-white text-neutral-900 font-medium rounded-xl border-2 border-neutral-300 hover:border-primary-500 hover:bg-neutral-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 min-h-[48px]">
+                  Contact me
                 </Link>
               </div>
-            </motion.div>
-
-            {/* Right: Visual Element */}
-            <motion.div
-              variants={fadeInUp}
-              className="relative flex justify-center lg:justify-end"
-            >
-              <div className="relative w-full max-w-md aspect-square">
-                <div className="glass rounded-3xl overflow-hidden h-full">
-                  <div className="relative w-full h-full">
-                    <Image
-                      src="/images/profile.jpg"
-                      alt="Mahdi Akbari Zarkesh"
-                      fill
-                      className="object-cover"
-                      priority
-                    />
-                  </div>
-                </div>
-
-                <motion.div
-                  className="absolute -top-4 -right-4 glass rounded-2xl p-4"
-                  animate={floatingAnimation}
-                  transition={floatingTransition}
-                  aria-hidden="true"
-                  role="presentation"
-                >
-                  <RocketLaunchIcon className="w-8 h-8 text-primary-600" />
-                </motion.div>
-                <motion.div
-                  className="absolute -bottom-4 -left-4 glass rounded-2xl p-4"
-                  animate={floatingAnimation}
-                  transition={{ ...floatingTransition, delay: 1 }}
-                  aria-hidden="true"
-                  role="presentation"
-                >
-                  <CpuChipIcon className="w-8 h-8 text-accent-500" />
-                </motion.div>
+            </div>
+            <div className="relative flex justify-center lg:justify-end">
+              <div className="relative w-full max-w-xs aspect-square glass rounded-3xl overflow-hidden">
+                <Image src="/images/profile.webp" alt="Mahdi Akbari Zarkesh" width={640} height={640} priority sizes="(max-width: 1024px) 80vw, 320px" className="h-full w-full object-cover" />
               </div>
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Highlights */}
-      <section className="section-sm bg-white">
-        <div className="container-custom">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-neutral-900">
-            Proven Track Record
-          </h2>
-
-          <motion.div
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8"
-            initial="initial"
-            whileInView="animate"
-            viewport={{ once: true }}
-            variants={stagger}
-          >
-            {HIGHLIGHTS.map((item) => (
-              <motion.div
-                key={item.id}
-                variants={fadeInUp}
-                className="glass rounded-2xl p-6 text-center hover:shadow-lg transition-all group"
-              >
-                <item.icon
-                  className="w-10 h-10 mx-auto mb-3 text-primary-600 group-hover:scale-110 transition-transform"
-                  aria-hidden="true"
-                />
-                <div className="text-4xl font-bold text-primary-600 mb-3">{item.metric}</div>
-                <div className="text-sm font-semibold text-neutral-900 mb-1">
-                  {item.label}
-                </div>
-                <div className="text-sm text-neutral-600">
-                  {item.description}
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Skills */}
-      <section className="section bg-neutral-50">
-        <div className="container-custom">
-          <motion.div
-            className="text-center mb-16"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-neutral-900">
-              Technical Expertise
-            </h2>
-            <p className="text-xl text-neutral-600 max-w-3xl mx-auto">
-              Converting ideas into scalable running products. AI product stack expertise, production-ready
-              Python code (with some Golang), cloud orchestration, and strategic product leadership for 0→1 product-market fit
-            </p>
-          </motion.div>
-
-          <motion.div
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-            initial="initial"
-            whileInView="animate"
-            viewport={{ once: true }}
-            variants={stagger}
-          >
-            {SKILL_CATEGORIES.map((category) => (
-              <motion.div
-                key={category.id}
-                variants={fadeInUp}
-                className="glass rounded-2xl p-6 hover:shadow-xl transition-all group"
-              >
-                <h3 className="text-xl font-semibold mb-4 text-primary-600 group-hover:text-accent-500 transition-colors">
-                  {category.category}
-                </h3>
-                <ul className="space-y-2">
-                  {category.skills.map((skill) => (
-                    <li key={skill} className="flex items-start">
-                      <svg
-                        className="w-5 h-5 text-accent-500 mr-2 mt-0.5 flex-shrink-0"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                      >
-                        <title>Checkmark</title>
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M5 13l4 4L19 7"
-                        />
-                      </svg>
-                      <span className="text-neutral-700">{skill}</span>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Blog & Content */}
-      <section className="section bg-neutral-50">
-        <div className="container-custom">
-          <motion.div
-            className="text-center mb-12"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="text-3xl md:text-4xl font-bold text-neutral-900 mb-4">
-              Learn & Connect
-            </h2>
-            <p className="text-xl text-neutral-600">
-              Technical insights, tutorials, and engineering discussions
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            <motion.a
-              href="https://t.me/mahdi_akbari_zarkesh"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="glass rounded-2xl p-8 hover:shadow-xl transition-all group"
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
-              <div className="flex items-center gap-4 mb-4">
-                <div className="w-12 h-12 rounded-full bg-blue-500 flex items-center justify-center">
-                  <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.461-1.901-.903-1.056-.692-1.653-1.123-2.678-1.799-1.185-.781-.417-1.21.258-1.911.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.248-.024c-.106.024-1.793 1.139-5.062 3.345-.479.329-.913.489-1.302.481-.428-.008-1.252-.241-1.865-.44-.752-.244-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.831-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635.099-.002.321.023.465.142.121.1.155.232.171.326.016.095.038.312.022.481z"/>
-                  </svg>
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold text-neutral-900 group-hover:text-primary-600 transition-colors">
-                    Telegram Channel
-                  </h3>
-                  <p className="text-sm text-neutral-500">
-                    @mahdi_akbari_zarkesh
-                  </p>
-                </div>
-              </div>
-              <p className="text-neutral-600">
-                Technical notes, system design insights, and engineering best practices in Persian and English.
-              </p>
-            </motion.a>
-
-            <motion.div
-              className="glass rounded-2xl p-8"
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
-              <div className="flex items-center gap-4 mb-4">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-r from-primary-600 to-accent-500 flex items-center justify-center">
-                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-                  </svg>
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold text-neutral-900">
-                    Blog & Articles
-                  </h3>
-                  <p className="text-sm text-neutral-500">
-                    Coming Soon
-                  </p>
-                </div>
-              </div>
-              <p className="text-neutral-600 mb-4">
-                In-depth articles on distributed systems, product management, and engineering leadership.
-              </p>
-              <p className="text-sm text-primary-600 font-medium">
-                Subscribe to be notified when new content is published
-              </p>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="section bg-gradient-to-r from-primary-600 to-accent-500 text-white">
+      <section className="section-sm bg-white" aria-labelledby="selected-work-title">
         <div className="container-custom">
-          <motion.div
-            className="text-center max-w-3xl mx-auto space-y-8"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="text-4xl md:text-5xl font-bold">
-              Ready to Scale Your Product?
-            </h2>
-            <p className="text-xl opacity-90 leading-relaxed">
-              Struggling with <strong>scalability bottlenecks</strong>? Need to <strong>integrate AI capabilities</strong>?
-              Building a <strong>high-performing engineering team</strong>?
-              With +7 years architecting systems from 0→1 to 51M+ users,
-              I deliver <strong>hands-on solutions</strong> — not just recommendations.
-            </p>
+          <h2 id="selected-work-title" className="text-3xl md:text-4xl font-bold text-center mb-12 text-neutral-900">Selected work</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+            {HIGHLIGHTS.map((item) => (
+              <article key={item.id} className="glass rounded-2xl p-6 text-center">
+                <item.icon className="w-10 h-10 mx-auto mb-3 text-primary-600" aria-hidden="true" />
+                <p className="text-4xl font-bold text-primary-600 mb-3">{item.metric}</p>
+                <h3 className="text-sm font-semibold text-neutral-900 mb-1">{item.label}</h3>
+                <p className="text-sm text-neutral-600">{item.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
-            {/* Social Proof */}
-            <div className="flex flex-wrap items-center justify-center gap-6 text-sm opacity-80">
-              <span>✓ 10K+ RPS Systems</span>
-              <span>✓ 51M+ Users at Cafe Bazaar</span>
-              <span>✓ Top 1% Academic Excellence</span>
-            </div>
+      <section className="section bg-neutral-50" aria-labelledby="skills-title">
+        <div className="container-custom">
+          <h2 id="skills-title" className="text-4xl md:text-5xl font-bold mb-12 text-neutral-900 text-center">Engineering experience</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {SKILL_CATEGORIES.map((category) => (
+              <section key={category.id} className="glass rounded-2xl p-6">
+                <h3 className="text-xl font-semibold mb-4 text-primary-600">{category.category}</h3>
+                <ul className="space-y-2">
+                  {category.skills.map((skill) => <li key={skill} className="flex items-start gap-2 text-neutral-700"><span aria-hidden="true" className="text-accent-500">✓</span>{skill}</li>)}
+                </ul>
+              </section>
+            ))}
+          </div>
+        </div>
+      </section>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center px-8 py-4 bg-white text-primary-600 font-semibold rounded-xl hover:bg-neutral-100 transition-all shadow-lg hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white min-h-[52px]"
-              >
-                Schedule a Call
-              </Link>
-              <Link
-                href="/services"
-                className="inline-flex items-center justify-center px-8 py-4 bg-transparent border-2 border-white text-white font-semibold rounded-xl hover:bg-white hover:text-primary-600 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white min-h-[52px]"
-              >
-                View Services
-              </Link>
+      <section className="section bg-white" aria-labelledby="writing-title">
+        <div className="container-custom">
+          <h2 id="writing-title" className="text-3xl md:text-4xl font-bold text-center mb-10 text-neutral-900">Engineering writing</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <Link prefetch={false} href="/blog/one-ab-test-standard-across-services/" className="glass rounded-2xl p-8 hover:border-primary-600">
+              <h3 className="text-xl font-bold text-primary-700">One A/B test standard across services</h3>
+              <p className="mt-3 text-neutral-700">How several teams used the same hashing library to keep a user in the same experiment group.</p>
+            </Link>
+            <div className="glass rounded-2xl p-8">
+              <h3 className="text-xl font-bold">More engineering notes</h3>
+              <div className="mt-3 flex flex-wrap gap-4 text-primary-700 underline underline-offset-4">
+                <Link prefetch={false} href="/blog">Browse the blog</Link>
+                <a href="https://t.me/mahdi_akbari_zarkesh">Telegram channel</a>
+              </div>
             </div>
-          </motion.div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section bg-primary-800 text-white">
+        <div className="px-4 text-center max-w-3xl mx-auto space-y-6">
+          <h2 className="text-4xl md:text-5xl font-bold">Looking for a Tech Lead?</h2>
+          <p className="text-xl opacity-90 leading-relaxed">I build backend systems and AI products with teams. I&apos;m also open to senior Go backend roles.</p>
+          <Link prefetch={false} href="/contact" className="inline-flex items-center justify-center px-8 py-4 bg-white text-primary-600 font-semibold rounded-xl hover:bg-neutral-100 min-h-[52px]">Contact me</Link>
         </div>
       </section>
     </div>

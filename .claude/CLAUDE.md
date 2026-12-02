@@ -8,35 +8,9 @@
 - **Theme**: Light mode only (dark mode removed)
 - **Deployment**: GitHub Pages (mahdiakbarizarkesh.ir)
 
-## Critical Rules (NEVER FORGET)
+## Career copy
 
-### 1. Company & Role
-- **Current Company**: alienintellect.ai (NOT Co-Planet, NOT Ctex)
-- **Role**: Technical Product Manager, AI | Solutions Architect
-- **Product**: Multi-agent AI systems, AI product stack
-
-### 2. Language Stack
-- **Primary**: Python (for AI/ML work)
-- **Secondary**: Golang (for performance-critical systems)
-- **Always say**: "production Python (with some Golang)"
-- **Never say**: "production Golang" as primary
-
-### 3. Experience Duration
-- **Always**: "+7 Years" (emphasizes ongoing growth)
-- **Never**: "7 years", "9+ years", or exact numbers
-
-### 4. User Scale Attribution
-- **Correct**: "worked on products with 51M+ users at Cafe Bazaar"
-- **Correct**: "Cafe Bazaar platform serving 51M+ users"
-- **Wrong**: "served 51M+ users" (implies personal project)
-- **Always**: Attribute scale to Cafe Bazaar platform
-
-### 5. Academic Positioning
-- **Bachelor's**: Ferdowsi University of Mashhad (#1 out of 200 students)
-- **Master's**: Sharif University of Technology (Iran's #1, top distinction)
-- **Summary**: "Top 1% academic excellence"
-- **Summary**: "Rank #1 at Ferdowsi University • Top rank at Sharif University"
-- **Never**: "Perfect GPA" or "3.8+ GPA"
+Read `docs/CONTENT_GUIDE.md` before editing public claims. The About page holds the employment dates, the Portfolio page the service-level results, and the Research page the paper titles and author order.
 
 ## Recent Changes (v2.2.0 - October 12, 2025)
 
@@ -104,34 +78,9 @@
 - **Lighthouse**: 90+ (all categories)
 - **Vulnerabilities**: 0
 
-## Content Rules
+## Content sources
 
-### Services Durations (All divided by 2)
-1. Solutions Architecture & Scalability: **2-4 weeks**
-2. Cloud & Technology Migration: **3-8 weeks**
-3. Team Building & Process Optimization: **4-8 weeks**
-4. AI Product Stack & Multi-Agent Systems: **3-5 weeks**
-5. 0→1 Ventures & Growth-Stage Startups: **6-12 weeks** (retainer)
-6. Business & Technology Consulting: **2-6 weeks**
-
-### Career Timeline (Correct Dates)
-1. **Technical Product Manager** (2024-Present) - alienintellect.ai
-2. **Senior Software Engineer** (2022-2024) - Cafe Bazaar
-3. **Software Engineer** (2019-2022) - Cafe Bazaar
-4. **Business Consultant** (2022-2025) - Independent
-5. **Cloud Developer** (2018-2019) - Abre Ferdowsi
-
-### Key Metrics
-- **10K+ RPS**: Architected high-throughput systems
-- **51M+ users**: At Cafe Bazaar (platform scale)
-- **+7 years**: Experience across roles
-- **Top 1%**: Academic excellence
-
-### Publications (4 total)
-1. EdgeLinker - Blockchain & Healthcare IoT (Scientia Iranica, 2025)
-2. Fog Computing Workflow Scheduling (Springer, 2023)
-3. FaaS Edge Environment (FGCS, 2023)
-4. Cost-Efficient Kubernetes Autoscaling (Bachelor's Thesis, 2020)
+Use the current page data for career claims and consulting offers. Preserve the distinction between the Cafe Bazaar service consolidation and the update service. Each has its own measurements.
 
 ## File Structure
 
@@ -195,7 +144,7 @@ Required in `.env.local`:
 Used in code:
 ```typescript
 // lib/constants.ts
-url: process.env.NEXT_PUBLIC_SITE_URL || 'https://mahdiakbari.dev'
+url: process.env.NEXT_PUBLIC_SITE_URL || 'https://mahdiakbarizarkesh.ir'
 ```
 
 ## Light Theme Colors
@@ -233,10 +182,10 @@ Edit `lib/data/blog.ts`:
   excerpt: 'Description...',
   content: `Full content...`,
   publishedAt: '2025-01-01',
-  readTime: '5 min read',
+
   tags: ['AI', 'Product'],
   externalLink: 'https://...',  // Optional
-  platform: 'LinkedIn',          // Optional
+
 }
 ```
 
@@ -326,13 +275,9 @@ All pages have:
 
 ## When Making Changes
 
-### Always Check
-1. Company name: alienintellect.ai ✅
-2. Language stack: Python (with some Golang) ✅
-3. Experience: +7 Years ✅
-4. User attribution: "at Cafe Bazaar" ✅
-5. Academic: Top 1% ✅
-6. Service durations: All divided by 2 ✅
+### Career edits
+
+Check the affected pages, article summaries and structured data against the current content guide.
 
 ### Always Run
 ```bash
@@ -345,7 +290,6 @@ npm run lint    # Must pass with 0 errors
 - ❌ Create unnecessary files
 - ❌ Duplicate code
 - ❌ Change company name back to Co-Planet/Ctex
-- ❌ Say "production Golang" as primary language
 - ❌ Remove Cafe Bazaar attribution from 51M+ users
 - ❌ Re-add dark mode (light theme only)
 

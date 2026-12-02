@@ -3,13 +3,12 @@
 import { useState } from 'react';
 import { SITE_CONFIG } from '@/lib/constants';
 
-const budgetOptions = [
-  { value: '', label: 'Select an option (optional)' },
-  { value: 'consultation', label: 'Free Consultation' },
-  { value: 'small', label: 'Small Project (1-2 months)' },
-  { value: 'medium', label: 'Medium Project (3-6 months)' },
-  { value: 'large', label: 'Large Project (6+ months)' },
-  { value: 'retainer', label: 'Ongoing Retainer' },
+const topics = [
+  { value: '', label: 'Choose a topic (optional)' },
+  { value: 'tech-lead', label: 'Tech Lead role' },
+  { value: 'senior-engineer', label: 'Senior Software Engineer role (Go)' },
+  { value: 'consulting', label: 'Short consulting engagement' },
+  { value: 'other', label: 'Other' },
 ] as const;
 
 export function ContactForm() {
@@ -17,7 +16,7 @@ export function ContactForm() {
     name: '',
     email: '',
     company: '',
-    budget: '',
+    topic: '',
     message: '',
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -50,36 +49,19 @@ export function ContactForm() {
     // Clear errors
     setErrors({});
 
-    // Build mailto link
+    const topic = topics.find((option) => option.value && option.value === formData.topic);
     const subject = encodeURIComponent(
-      `Contact Form: ${formData.name}${formData.company ? ` - ${formData.company}` : ''}`
+      `${topic?.label || 'Website inquiry'} from ${formData.name}`
     );
-
-    const budgetLabel = budgetOptions.find(opt => opt.value === formData.budget)?.label || 'Not specified';
 
     const body = encodeURIComponent(
       `Name: ${formData.name}\n` +
       `Email: ${formData.email}\n` +
-      `Company: ${formData.company || 'Not provided'}\n` +
-      `Project Budget/Timeline: ${budgetLabel}\n\n` +
-      `Message:\n${formData.message}`
+      `Company: ${formData.company || 'Not provided'}\n\n` +
+      formData.message
     );
 
-    const mailtoLink = `mailto:${SITE_CONFIG.email}?subject=${subject}&body=${body}`;
-
-    // Open email client
-    window.location.href = mailtoLink;
-
-    // Optional: Show success message and reset form
-    setTimeout(() => {
-      setFormData({
-        name: '',
-        email: '',
-        company: '',
-        budget: '',
-        message: '',
-      });
-    }, 500);
+    window.location.href = `mailto:${SITE_CONFIG.email}?subject=${subject}&body=${body}`;
   };
 
   const handleChange = (
@@ -98,7 +80,7 @@ export function ContactForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form action={`mailto:${SITE_CONFIG.email}`} method="post" encType="text/plain" onSubmit={handleSubmit} className="space-y-6">
       <div>
         <label htmlFor="name" className="block text-sm font-medium text-neutral-900 mb-2">
           Name <span className="text-red-500">*</span>
@@ -110,6 +92,7 @@ export function ContactForm() {
           value={formData.name}
           onChange={handleChange}
           autoComplete="name"
+          required
           className="w-full px-4 py-3 rounded-xl border border-neutral-300 bg-white text-neutral-900 focus:outline-none focus:ring-2 focus:ring-primary-500 text-base"
           placeholder="Your full name"
           aria-invalid={errors.name ? 'true' : 'false'}
@@ -134,6 +117,7 @@ export function ContactForm() {
           onChange={handleChange}
           autoComplete="email"
           inputMode="email"
+          required
           className="w-full px-4 py-3 rounded-xl border border-neutral-300 bg-white text-neutral-900 focus:outline-none focus:ring-2 focus:ring-primary-500 text-base"
           placeholder="your@email.com"
           aria-invalid={errors.email ? 'true' : 'false'}
@@ -148,7 +132,7 @@ export function ContactForm() {
 
       <div>
         <label htmlFor="company" className="block text-sm font-medium text-neutral-900 mb-2">
-          Company / Organization
+          Company or organization
         </label>
         <input
           type="text"
@@ -163,17 +147,17 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="budget" className="block text-sm font-medium text-neutral-900 mb-2">
-          Project Budget / Timeline
+        <label htmlFor="topic" className="block text-sm font-medium text-neutral-900 mb-2">
+          Topic
         </label>
         <select
-          id="budget"
-          name="budget"
-          value={formData.budget}
+          id="topic"
+          name="topic"
+          value={formData.topic}
           onChange={handleChange}
           className="w-full px-4 py-3 rounded-xl border border-neutral-300 bg-white text-neutral-900 focus:outline-none focus:ring-2 focus:ring-primary-500 text-base min-h-[52px]"
         >
-          {budgetOptions.map((option) => (
+          {topics.map((option) => (
             <option key={option.value} value={option.value}>
               {option.label}
             </option>
@@ -191,8 +175,9 @@ export function ContactForm() {
           value={formData.message}
           onChange={handleChange}
           rows={6}
+          required
           className="w-full px-4 py-3 rounded-xl border border-neutral-300 bg-white text-neutral-900 focus:outline-none focus:ring-2 focus:ring-primary-500 resize-none text-base"
-          placeholder="Tell me about your project, challenges, or how I can help..."
+          placeholder="Tell me about the role or project"
           aria-invalid={errors.message ? 'true' : 'false'}
           aria-describedby={errors.message ? 'message-error' : undefined}
         />
@@ -207,11 +192,11 @@ export function ContactForm() {
         type="submit"
         className="w-full px-8 py-4 bg-primary-600 hover:bg-primary-700 text-white font-semibold rounded-xl transition-colors min-h-[52px] focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
       >
-        Send Email
+        Open email draft
       </button>
 
       <p className="text-sm text-neutral-600 text-center">
-        Clicking &quot;Send Email&quot; will open your email client with the pre-filled message
+        Your email app opens a draft for you to review and send.
       </p>
     </form>
   );

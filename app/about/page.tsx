@@ -1,64 +1,36 @@
-import type { Metadata } from 'next';
-import { AcademicCapIcon, BriefcaseIcon, LightBulbIcon, RocketLaunchIcon, TrophyIcon, UserGroupIcon } from '@heroicons/react/24/outline';
-import { SITE_CONFIG } from '@/lib/constants';
+import { AcademicCapIcon, BriefcaseIcon, RocketLaunchIcon, UserGroupIcon } from '@heroicons/react/24/outline';
+import Link from 'next/link';
+import { pageMetadata } from '@/lib/metadata';
 
-export const metadata: Metadata = {
-  title: 'About Mahdi | Technical Product Manager Who Codes Python & Cloud',
-  description: 'From Backend Engineer to AI Technical Product Manager. #1 at Ferdowsi, top rank at Sharif. Architected 10K+ RPS systems, scaled products to 51M+ users at Cafe Bazaar. Complete ownership philosophy: hands-on coding + strategic product vision.',
-  alternates: {
-    canonical: `${SITE_CONFIG.url}/about`,
-  },
-  openGraph: {
-    type: 'profile',
-    title: 'About Mahdi Akbari Zarkesh - Product Manager Who Codes',
-    description: 'Technical Product Manager combining hands-on engineering with strategic product vision. Top 1% academic excellence, 10K+ RPS systems, 51M+ users. Real results, not just theory.',
-    url: `${SITE_CONFIG.url}/about`,
-  },
-};
+const title = 'About Mahdi Akbari Zarkesh | Tech Lead and Go Backend Engineer';
+const description = 'I built Go services at Cafe Bazaar and led the OKTAI agent platform and engineering team at Alien Intellect.';
 
+export const metadata = pageMetadata('/about', title, description, 'profile');
 const timeline = [
   {
-    id: 'tpm',
-    year: '2024 - Present',
-    role: 'Technical Product Manager, AI',
-    company: 'alienintellect.ai',
-    description: 'Leading multi-agent AI system development from concept to closed beta. Managing cross-functional teams (engineering, design, product) using Scrum and Agile. Building MVP with integrated AI models for creative content generation. KPI and OKR-driven product management.',
+    id: 'alien-intellect',
+    year: 'Jul 2025 to Dec 2026',
+    role: 'Technical Product Manager, AI (Technical Lead, Agent Platform)',
+    company: 'Alien Intellect',
+    description: 'I joined Alien Intellect in July 2025, during my handover at Cafe Bazaar. I led architecture and product direction for OKTAI and grew the engineering team from 2 to 11.',
     icon: RocketLaunchIcon,
     color: 'primary',
   },
   {
-    id: 'senior',
-    year: '2022 - 2024',
-    role: 'Senior Software Engineer',
-    company: 'Cafe Bazaar',
-    description: 'Led cross-functional teams through Python to Go migration, designed 10K+ RPS architecture, developed documentation system, and consolidated microservices. Hands-on coding with team mentorship and technical leadership.',
-    icon: BriefcaseIcon,
-    color: 'accent',
-  },
-  {
-    id: 'engineer',
-    year: '2019 - 2022',
+    id: 'cafe-bazaar',
+    year: 'Sep 2020 to Aug 2025',
     role: 'Software Engineer',
     company: 'Cafe Bazaar',
-    description: 'Complete ownership of systems. Worked on products scaled to 51M+ users at Cafe Bazaar. Managed CI/CD, Kubernetes deployments, and Prometheus monitoring with hands-on infrastructure work.',
+    description: 'I designed the app update service and owned architecture and reliability for the payment and wallet platform. I consolidated and rewrote 15+ services, leaving about 40 percent fewer services to run. I used Kafka in production for service events.',
     icon: BriefcaseIcon,
     color: 'accent',
   },
   {
-    id: 'consultant',
-    year: '2022 - 2025',
-    role: 'Business Consultant',
-    company: 'Independent',
-    description: 'Strategic consulting for businesses at the intersection of technology and growth. Help companies develop scalable systems, establish robust processes, and make sound architectural decisions.',
-    icon: LightBulbIcon,
-    color: 'primary',
-  },
-  {
-    id: 'cloud',
-    year: '2018 - 2019',
-    role: 'Cloud Developer',
-    company: 'Abre Ferdowsi',
-    description: 'Gained hands-on experience with cloud infrastructure, early cloud adoption strategies, and distributed systems fundamentals.',
+    id: 'ferdowsi-cloud',
+    year: 'Oct 2019 to Sep 2020',
+    role: 'Software Engineer',
+    company: 'Ferdowsi Cloud',
+    description: 'I built REST APIs in Django for a cloud product that used OpenStack. I also wrote Python services to monitor cloud infrastructure.',
     icon: BriefcaseIcon,
     color: 'accent',
   },
@@ -66,40 +38,22 @@ const timeline = [
 
 const achievements = [
   {
-    id: 'ferdowsi',
-    icon: AcademicCapIcon,
-    title: 'Rank #1 at Ferdowsi University',
-    description: 'Ranked first out of 200 students in Computer Engineering (20/20 GPA)',
-  },
-  {
-    id: 'sharif',
-    icon: TrophyIcon,
-    title: 'Top Rank at Sharif University',
-    description: "Master's degree with top distinction at Iran's #1 technical university",
-  },
-  {
-    id: 'elite',
-    icon: TrophyIcon,
-    title: 'National Elite Foundation',
-    description: '2-year membership in Iran\'s National Elite Foundation',
-  },
-  {
     id: 'scale',
     icon: RocketLaunchIcon,
-    title: '10K+ RPS Architecture',
-    description: 'Architected and scaled distributed systems handling 10,000+ requests per second',
+    title: '10,000+ requests per second',
+    description: 'The Cafe Bazaar update service I designed handled that load at peak.',
   },
   {
-    id: 'users',
+    id: 'teaching',
     icon: UserGroupIcon,
-    title: '51M+ User Platform',
-    description: 'Worked on products scaled to 51+ million users at Cafe Bazaar',
+    title: 'Teaching Go and Python',
+    description: 'I taught working engineers at Quera while I was at Cafe Bazaar.',
   },
   {
-    id: 'research',
+    id: 'education',
     icon: AcademicCapIcon,
-    title: '3 Published Papers',
-    description: 'Academic research in Blockchain, Healthcare, and Fog Computing (Springer)',
+    title: 'Computer engineering',
+    description: "I ranked first of 200 in my bachelor's class at Ferdowsi University of Mashhad. I earned my master's degree at Sharif University of Technology.",
   },
 ] as const;
 
@@ -111,30 +65,36 @@ export default function AboutPage() {
         <div className="container-custom">
           <div className="max-w-4xl mx-auto text-center space-y-6">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-neutral-900">
-              My Journey in Technology
+              About me
             </h1>
             <p className="text-xl md:text-2xl text-neutral-600">
-              From the foundational logic of code to the strategic vision of product leadership
+              I lead engineering teams and build backend systems in Go.
             </p>
-            <div className="prose prose-lg mx-auto text-left">
-              <p className="lead">
-                My career has been a journey of converting ideas into running products at scale. As a Technical
-                Product Manager who still codes, I combine software engineering expertise with product vision to
-                build scalable systems that achieve product-market fit. From perfect academic records to 10K RPS
-                architectures, from backend engineering to leading AI product development - I bring complete
-                ownership from concept to production.
+            <div className="prose prose-lg mx-auto text-left space-y-4">
+              <p>
+                I started out building APIs for cloud infrastructure. At Cafe Bazaar, I designed the app
+                update service for a platform with 51M+ users. I also built a{' '}
+                <Link href="/portfolio#experiment-assignment" className="text-primary-700 underline">
+                  shared A/B testing library
+                </Link>.
+                Several teams used it in more than five services. Each service assigned users to the same test group without a network call.
+              </p>
+              <p>
+                At Alien Intellect, I took the OKTAI agent platform to private beta. I coded memory
+                that let the agent remember users across sessions, document retrieval that cited its sources,
+                and the evaluation suites and tests used to check agent changes.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Career Timeline */}
+      {/* Experience */}
       <section className="section">
         <div className="container-custom">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-neutral-900">
-              Career Timeline
+              Experience
             </h2>
             <div className="space-y-8">
               {timeline.map((item, index) => {
@@ -181,11 +141,11 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Key Achievements */}
+      {/* Selected work and education */}
       <section className="section bg-neutral-50">
         <div className="container-custom">
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-neutral-900">
-            Key Achievements
+            Selected work and education
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {achievements.map((item) => {
@@ -204,48 +164,32 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Philosophy */}
+      {/* How I work */}
       <section className="section">
         <div className="container-custom">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-neutral-900">
-              Philosophy on Product & Engineering
+              How I lead engineering
             </h2>
             <div className="space-y-8">
               <div className="glass rounded-2xl p-8">
                 <h3 className="text-2xl font-bold text-primary-600 mb-4">
-                  Complete Ownership: From Code to Product
+                  Production checks
                 </h3>
                 <p className="text-neutral-600 leading-relaxed">
-                  I believe in the &quot;zero to 100&quot; philosophy - complete ownership of the entire product lifecycle.
-                  As a Technical Product Manager who still codes, I write production Python (with some Golang), manage CI/CD pipelines,
-                  self-manage Kubernetes deployments, monitor with Prometheus and Grafana, lead cross-functional teams,
-                  and make strategic decisions based on KPIs, OKRs, and A/B tests. This engineering background enables
-                  effective technical communication and builds teams that truly understand and own their systems.
+                  I check that a change works in production before I call it done. At Cafe Bazaar,
+                  I added metrics, dashboards, and alerts for my services with Prometheus and Grafana.
+                  I used them on call. For the service consolidation, I compared measurements in Grafana and Metabase before and after the work.
                 </p>
               </div>
 
               <div className="glass rounded-2xl p-8">
                 <h3 className="text-2xl font-bold text-accent-600 mb-4">
-                  Technical Excellence in AI & Systems
+                  Teach through code review
                 </h3>
                 <p className="text-neutral-600 leading-relaxed">
-                  Deep optimization and performance are fundamental to both AI systems and traditional infrastructure.
-                  From architecting multi-agent AI workflows with RAG and prompt engineering to migrating Python to Go
-                  for 10,000 RPS scalability - technical excellence drives business success. AI observability, LLM
-                  evaluation, benchmarking, and traditional system profiling ensure every decision is backed by metrics
-                  and continuous improvement.
-                </p>
-              </div>
-
-              <div className="glass rounded-2xl p-8">
-                <h3 className="text-2xl font-bold text-primary-600 mb-4">
-                  Knowledge Sharing
-                </h3>
-                <p className="text-neutral-600 leading-relaxed">
-                  With several years of teaching experience and community organizing (Ferdowsi LUG), I&apos;ve learned
-                  that the best engineers are also great teachers. Developing documentation systems, mentoring teams,
-                  and contributing to open-source creates a culture of learning that elevates everyone.
+                  At Alien Intellect, I wrote the team&apos;s code review rules and set up an AI review
+                  before the human review. I used code reviews to train junior engineers.
                 </p>
               </div>
             </div>
@@ -253,26 +197,17 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Personal Interests */}
       <section className="section bg-neutral-50">
         <div className="container-custom">
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-bold mb-8 text-neutral-900">
-              Beyond Technology
+              My next role
             </h2>
-            <div className="prose prose-lg mx-auto">
-              <p>
-                When I&apos;m not architecting systems or leading teams, I&apos;m an <strong>avid sports enthusiast</strong> who
-                believes in staying active and maintaining balance. I&apos;ve spent years <strong>organizing the Ferdowsi
-                Linux User Group</strong> and actively volunteering in university and Linux associations, giving back
-                to the community that helped shape my career.
-              </p>
-              <p>
-                My passion for <strong>robotics</strong> (where I won multiple awards) continues to inspire my approach
-                to systems thinking, and my teaching experience has sharpened my communication and storytelling skills -
-                essential for product leadership.
-              </p>
-            </div>
+            <p className="text-xl text-neutral-600">
+              My role at Alien Intellect ended in December 2026. I&apos;m looking for a Tech Lead role
+              on a backend or AI product team. I&apos;m also open to Senior Software Engineer roles
+              building backend services in Go.
+            </p>
           </div>
         </div>
       </section>

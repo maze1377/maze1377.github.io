@@ -1,87 +1,44 @@
-import type { Metadata } from 'next';
-import { AcademicCapIcon, ArrowTopRightOnSquareIcon, DocumentTextIcon } from '@heroicons/react/24/outline';
+import { AcademicCapIcon, ArrowTopRightOnSquareIcon } from '@heroicons/react/24/outline';
+import { pageMetadata } from '@/lib/metadata';
 
-export const metadata: Metadata = {
-  title: 'Research & Publications | Mahdi Akbari Zarkesh',
-  description: 'Published academic research in Blockchain & Healthcare, Fog Computing, and Workflow Scheduling. Papers published in Springer and other prestigious journals.',
-  openGraph: {
-    title: 'Research & Publications - Mahdi Akbari Zarkesh',
-    description: 'Published academic research in Blockchain, Healthcare, Fog Computing, and distributed systems.',
-  },
-};
-
-interface Publication {
-  id: string;
-  title: string;
-  authors: string;
-  venue: string;
-  year: string;
-  doi?: string;
-  url?: string;
-  abstract: string;
-  keywords: string[];
-  citations?: string;
-}
-
-const publications: Publication[] = [
+const title = 'Research and publications | Mahdi Akbari Zarkesh';
+const description = 'My three publications cover blockchain for healthcare data and energy-aware scheduling in fog computing.';
+export const metadata = pageMetadata('/research', title, description);
+const publications = [
   {
-    id: 'fog-computing',
-    title: 'Energy-aware workflow scheduling in fog computing using a hybrid chaotic algorithm',
-    authors: 'Mohammadzadeh, A., Akbari Zarkesh, M., Haji Shahmohamd, P. et al.',
-    venue: 'The Journal of Supercomputing (Springer)',
-    year: '2023',
+    doi: '10.24200/sci.2025.66018.9798',
+    url: 'https://doi.org/10.24200/sci.2025.66018.9798',
+    linkLabel: 'Publisher page',
+    title: 'Blockchain-Based IoT Framework with In-Depth Security Analysis and Performance Benchmarks for Real-World Healthcare Fog Applications',
+    contribution: 'Second author',
+    venue: 'Scientia Iranica, Transactions D',
+    year: '2025',
+    summary: 'We tested EdgeLinker on a healthcare fog-computing testbed and analyzed attacks on its blockchain and device communications.',
+    keywords: ['Blockchain', 'Healthcare IoT', 'Security'],
+  },
+  {
+    doi: '10.1109/CPSAT64082.2024.10745419',
+    url: 'https://arxiv.org/abs/2408.15838',
+    linkLabel: 'Read the preprint on arXiv',
+    title: 'EdgeLinker: Practical Blockchain-Based Framework for Healthcare Fog Applications to Enhance Security in Edge-IoT Data Communications',
+    contribution: 'First author',
+    venue: 'IEEE CPSAT',
+    year: '2024',
+    summary: 'We introduced EdgeLinker to protect healthcare data exchanged between edge devices and fog nodes.',
+    keywords: ['Blockchain', 'Healthcare IoT', 'Edge computing'],
+  },
+  {
     doi: '10.1007/s11227-023-05330-z',
     url: 'https://link.springer.com/article/10.1007/s11227-023-05330-z',
-    abstract: 'This paper proposes a hybrid discrete optimization method called HDSOS-GOA using Dynamic Voltage and Frequency Scaling (DVFS) for scientific workflow scheduling in fog computing environments. The method combines Symbiotic Organisms Search (SOS) and Grasshopper Optimization Algorithm (GOA) with learning automata to reduce energy usage and makespan while improving performance compared to PSO and GWO algorithms.',
-    keywords: ['Fog Computing', 'Workflow Scheduling', 'Energy Optimization', 'IoT Applications', 'Hybrid Algorithm'],
-    citations: 'Cited in multiple publications (2024-2025) including Computing, Cluster Computing, and Software: Practice and Experience journals',
-  },
-  {
-    id: 'faas-workflow',
-    title: 'An assignment mechanism for workflow scheduling in Function as a Service edge environment',
-    authors: 'Akbari Zarkesh, M. et al.',
-    venue: 'Future Generation Computer Systems (FGCS)',
+    linkLabel: 'Publisher page',
+    title: 'Energy-Aware Workflow Scheduling in Fog Computing Using a Hybrid Chaotic Algorithm',
+    contribution: 'Second author',
+    venue: 'The Journal of Supercomputing (Springer)',
     year: '2023',
-    abstract: 'This research presents a novel assignment mechanism for efficient workflow scheduling in Function as a Service (FaaS) edge computing environments. The proposed approach addresses the challenges of resource allocation, task scheduling, and performance optimization in serverless edge computing architectures.',
-    keywords: ['FaaS', 'Edge Computing', 'Workflow Scheduling', 'Serverless', 'Resource Allocation'],
+    summary: 'We studied how a scheduling algorithm can reduce energy use when assigning a workflow to fog computing resources.',
+    keywords: ['Fog computing', 'Workflow scheduling', 'Energy use'],
   },
-  {
-    id: 'blockchain-healthcare',
-    title: 'Blockchain Applications in Healthcare Systems',
-    authors: 'Akbari Zarkesh, M. et al.',
-    venue: 'Academic Journal (Master&apos;s Thesis Research)',
-    year: '2022',
-    abstract: 'This research explores the intersection of Blockchain technology and Healthcare systems, investigating how distributed ledger technology can enhance data security, patient privacy, interoperability, and trust in healthcare data management. The study presents practical implementations and analyzes the challenges and opportunities of blockchain adoption in healthcare.',
-    keywords: ['Blockchain', 'Healthcare', 'Data Security', 'Privacy', 'Distributed Systems'],
-  },
-];
-
-const researchAreas = [
-  {
-    id: 'blockchain',
-    title: 'Blockchain & Healthcare',
-    description: 'Investigating distributed ledger technology applications in healthcare systems for enhanced security and privacy.',
-    icon: AcademicCapIcon,
-  },
-  {
-    id: 'fog-edge',
-    title: 'Fog & Edge Computing',
-    description: 'Optimizing resource allocation and workflow scheduling in distributed edge computing environments.',
-    icon: DocumentTextIcon,
-  },
-  {
-    id: 'workflow',
-    title: 'Workflow Optimization',
-    description: 'Energy-efficient scheduling algorithms and performance optimization in distributed systems.',
-    icon: AcademicCapIcon,
-  },
-  {
-    id: 'kubernetes',
-    title: 'Kubernetes & Scalability',
-    description: 'Node autoscaling and application-level fault tolerance strategies for container orchestration.',
-    icon: DocumentTextIcon,
-  },
-];
+] as const;
 
 export default function ResearchPage() {
   return (
@@ -91,50 +48,11 @@ export default function ResearchPage() {
         <div className="container-custom">
           <div className="max-w-4xl mx-auto text-center space-y-6">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-neutral-900">
-              Research & Publications
+              Research and publications
             </h1>
             <p className="text-xl md:text-2xl text-neutral-600">
-              Bridging academic research with real-world engineering impact
+              I studied how to protect healthcare data and reduce energy use in fog computing.
             </p>
-            <div className="flex flex-wrap justify-center gap-4 text-sm">
-              <div className="px-4 py-2 glass rounded-lg">
-                <span className="font-bold text-primary-600">3</span>
-                <span className="ml-2 text-neutral-600">Published Papers</span>
-              </div>
-              <div className="px-4 py-2 glass rounded-lg">
-                <span className="font-bold text-primary-600">Springer</span>
-                <span className="ml-2 text-neutral-600">Journal Publication</span>
-              </div>
-              <div className="px-4 py-2 glass rounded-lg">
-                <span className="font-bold text-primary-600">2024-2025</span>
-                <span className="ml-2 text-neutral-600">Citations</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Research Areas */}
-      <section className="section">
-        <div className="container-custom">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-neutral-900">
-            Research Focus Areas
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
-            {researchAreas.map((area) => {
-              const Icon = area.icon;
-              return (
-                <div key={area.id} className="glass rounded-2xl p-6 text-center">
-                  <Icon className="w-12 h-12 text-primary-600 mx-auto mb-4" />
-                  <h3 className="text-lg font-bold text-neutral-900 mb-2">
-                    {area.title}
-                  </h3>
-                  <p className="text-sm text-neutral-600">
-                    {area.description}
-                  </p>
-                </div>
-              );
-            })}
           </div>
         </div>
       </section>
@@ -143,11 +61,11 @@ export default function ResearchPage() {
       <section className="section bg-neutral-50">
         <div className="container-custom">
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-neutral-900">
-            Published Papers
+            Published papers
           </h2>
           <div className="max-w-5xl mx-auto space-y-8">
             {publications.map((paper) => (
-              <article key={paper.id} className="glass rounded-3xl p-8 md:p-10">
+              <article key={paper.doi} className="glass rounded-3xl p-8 md:p-10">
                 {/* Title */}
                 <h3 className="text-2xl md:text-3xl font-bold text-neutral-900 mb-4">
                   {paper.title}
@@ -156,27 +74,14 @@ export default function ResearchPage() {
                 {/* Meta Information */}
                 <div className="space-y-2 mb-6 text-sm md:text-base">
                   <p className="text-neutral-600">
-                    <span className="font-semibold">Authors:</span> {paper.authors}
+                    {paper.venue} ({paper.year}) · {paper.contribution}
                   </p>
-                  <p className="text-neutral-600">
-                    <span className="font-semibold">Published in:</span> {paper.venue} ({paper.year})
-                  </p>
-                  {paper.doi && (
-                    <p className="text-neutral-600">
-                      <span className="font-semibold">DOI:</span> {paper.doi}
-                    </p>
-                  )}
+                  <p className="text-neutral-600">DOI {paper.doi}</p>
                 </div>
 
-                {/* Abstract */}
-                <div className="mb-6">
-                  <h4 className="text-lg font-bold text-neutral-900 mb-3">
-                    Abstract
-                  </h4>
-                  <p className="text-neutral-600 leading-relaxed">
-                    {paper.abstract}
-                  </p>
-                </div>
+                <p className="mb-6 text-neutral-600 leading-relaxed">
+                  {paper.summary}
+                </p>
 
                 {/* Keywords */}
                 <div className="mb-6">
@@ -195,42 +100,28 @@ export default function ResearchPage() {
                   </div>
                 </div>
 
-                {/* Citations */}
-                {paper.citations && (
-                  <div className="mb-6">
-                    <h4 className="text-sm font-bold text-neutral-900 mb-2">
-                      Citations & Impact
-                    </h4>
-                    <p className="text-sm text-neutral-600">
-                      {paper.citations}
-                    </p>
-                  </div>
-                )}
-
-                {/* Link */}
-                {paper.url && (
-                  <a
-                    href={paper.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white font-semibold rounded-xl transition-colors"
-                  >
-                    Read Full Paper
-                    <ArrowTopRightOnSquareIcon className="w-5 h-5" />
-                  </a>
-                )}
+                <a
+                  href={paper.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${paper.linkLabel} · ${paper.title}`}
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white font-semibold rounded-xl transition-colors"
+                >
+                  {paper.linkLabel}
+                  <ArrowTopRightOnSquareIcon className="w-5 h-5" aria-hidden="true" />
+                </a>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Academic Background */}
+      {/* Education */}
       <section className="section">
         <div className="container-custom">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-neutral-900">
-              Academic Background
+              Education
             </h2>
             <div className="space-y-8">
               <div className="glass rounded-2xl p-8">
@@ -238,27 +129,16 @@ export default function ResearchPage() {
                   <AcademicCapIcon className="w-8 h-8 text-primary-600 flex-shrink-0" />
                   <div>
                     <h3 className="text-2xl font-bold text-neutral-900 mb-1">
-                      Master&apos;s Degree in Computer Engineering
+                      M.Sc. in Computer Engineering
                     </h3>
                     <p className="text-lg text-primary-600">
-                      Sharif University of Technology
+                      Sharif University of Technology · 2021 to 2023
                     </p>
                   </div>
                 </div>
-                <ul className="space-y-2 text-neutral-600 ml-12">
-                  <li className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary-600" />
-                    Ranked <strong>1st out of 200 students</strong>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary-600" />
-                    Master&apos;s Thesis: Blockchain and Health Care
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary-600" />
-                    Research: Kubernetes Scalability & Fault Tolerance (Grade: A)
-                  </li>
-                </ul>
+                <p className="text-neutral-600 ml-12">
+                  My thesis studied how blockchain can protect the security and integrity of healthcare data.
+                </p>
               </div>
 
               <div className="glass rounded-2xl p-8">
@@ -266,31 +146,16 @@ export default function ResearchPage() {
                   <AcademicCapIcon className="w-8 h-8 text-accent-600 flex-shrink-0" />
                   <div>
                     <h3 className="text-2xl font-bold text-neutral-900 mb-1">
-                      Bachelor&apos;s Degree in Computer Engineering
+                      B.Sc. in Computer Engineering
                     </h3>
                     <p className="text-lg text-accent-600">
-                      Top of Class
+                      Ferdowsi University of Mashhad · 2017 to 2021
                     </p>
                   </div>
                 </div>
-                <ul className="space-y-2 text-neutral-600 ml-12">
-                  <li className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-accent-600" />
-                    <strong>Perfect GPA: 20/20</strong>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-accent-600" />
-                    Graduated as <strong>top entrant in cohort</strong>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-accent-600" />
-                    <strong>2-year membership</strong> in Iran&apos;s National Elite Foundation
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-accent-600" />
-                    Multiple awards in robotics competitions
-                  </li>
-                </ul>
+                <p className="text-neutral-600 ml-12">
+                  I ranked first in my class of 200.
+                </p>
               </div>
             </div>
           </div>
