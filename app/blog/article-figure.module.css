@@ -1,0 +1,138 @@
+.figure {
+  overflow: hidden;
+  border: 1px solid #e5e5e5;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: #262626;
+}
+
+.figure figcaption {
+  border-bottom: 1px solid #e5e5e5;
+  background: #fafafa;
+  color: #171717;
+}
+
+.figure thead {
+  background: #eff6ff;
+  color: #171717;
+}
+
+.figure tbody {
+  background: #fff;
+}
+
+.figure tbody tr + tr {
+  border-top: 1px solid #e5e5e5;
+}
+
+.figure th,
+.figure td {
+  padding: 0.75rem 1rem;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.figure tbody th {
+  text-align: left;
+  font-weight: 500;
+}
+
+.diagram figcaption {
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+}
+
+.diagramSvg {
+  display: block;
+  width: 100%;
+  max-width: 24rem;
+  height: auto;
+  margin-inline: auto;
+}
+
+.panel {
+  fill: #f5f5f5;
+  stroke: #a3a3a3;
+  stroke-width: 1.5;
+}
+
+.heading {
+  fill: #111827;
+  font: 600 16px system-ui, sans-serif;
+}
+
+.code {
+  fill: #1f2937;
+  font: 14px ui-monospace, monospace;
+}
+
+.note {
+  fill: #4b5563;
+  font: 14px system-ui, sans-serif;
+}
+
+.label {
+  fill: #1f2937;
+  font: 14px system-ui, sans-serif;
+}
+
+.arrow {
+  fill: none;
+  stroke: #2563eb;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 400px) {
+  .figure th,
+  .figure td {
+    padding: 0.5rem;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .figure {
+    border-color: #525252;
+    background: #171717;
+    color: #f5f5f5;
+  }
+
+  .figure figcaption {
+    border-color: #525252;
+    background: #262626;
+    color: #fff;
+  }
+
+  .figure thead {
+    background: #262626;
+    color: #fff;
+  }
+
+  .figure tbody {
+    background: #171717;
+  }
+
+  .figure tbody tr + tr {
+    border-color: #525252;
+  }
+
+  .panel {
+    fill: #262626;
+    stroke: #525252;
+  }
+
+  .heading,
+  .code,
+  .label {
+    fill: #f5f5f5;
+  }
+
+  .note {
+    fill: #d4d4d4;
+  }
+
+  .arrow {
+    stroke: #60a5fa;
+  }
+}
