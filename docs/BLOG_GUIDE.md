@@ -4,7 +4,7 @@ Edit `lib/data/blog.ts` to change the index and article pages. The static export
 
 ## Dates and sources
 
-Give each post a title, an excerpt, tags and content. Use `publishedAt` for the site's publication date or its agreed editorial date. The December 2026 series follows the existing Monday and Thursday schedule. For a piece adapted from a published article, keep `originalPostDate` and `externalLink` so readers can see when and where it first appeared. Avoid assigning the build date to older writing.
+Give each post a title, an excerpt, tags and content. Set `publishedAt` to the date the article goes live on the site. Keep planned announcement dates in the editorial calendar. For a piece adapted from a published article, keep `originalPostDate` and `externalLink` so readers can see when and where it first appeared. Avoid assigning the build date to older writing.
 
 ## Article format
 

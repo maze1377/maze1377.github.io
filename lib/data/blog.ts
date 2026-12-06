@@ -22,7 +22,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     id: 'unifying-production-ai-agent',
     title: 'From five agent contexts to one',
     excerpt: 'Why I led the move to a shared agent runtime, and what it changed for memory and general-purpose tasks.',
-    publishedAt: '2026-12-07',
+    publishedAt: '2026-12-06',
     tags: ['AI Agents', 'Architecture', 'Context Engineering'],
     content: `When our agent lost track of a request, the problem was often in a handoff. OKTAI ran with five LangGraph contexts. Each handled part of the work, but the next context could miss a decision or a detail that mattered to the user. We saw some steps repeated because the next context did not have the same view of the task.
 
@@ -42,7 +42,7 @@ When an agent repeats work now, I first look at what information was available w
     id: 'rag-that-cites-sources',
     title: 'RAG that cites its sources',
     excerpt: 'How I built document retrieval for an AI agent so users could check the evidence behind an answer.',
-    publishedAt: '2026-12-07',
+    publishedAt: '2026-12-06',
     tags: ['AI Agents', 'RAG', 'Evaluations'],
     content: `A user can answer a question from a document more quickly with an agent. They still need a way to check the passage the answer came from. That was the requirement I worked from when I wrote the document retrieval pipeline for OKTAI.
 
@@ -60,7 +60,7 @@ A useful evaluation includes both a question with an answer in the documents and
     id: 'agent-memory-that-survives',
     title: 'Agent memory that survives the session',
     excerpt: 'What I learned from building persistent memory for an AI agent, including when a saved fact belongs in a reply.',
-    publishedAt: '2026-12-07',
+    publishedAt: '2026-12-06',
     tags: ['AI Agents', 'Memory', 'Context Engineering'],
     content: `A user who already told an agent how they work shouldn't have to start from scratch the next time they open it. Once we [moved to a shared runtime](/blog/unifying-production-ai-agent/), I wrote a Python memory layer so the agent could carry information across sessions for each user.
 
@@ -78,7 +78,7 @@ The test I care about is simple. Can the agent use a preference in a new session
     id: 'growing-a-team-and-reviewing-code',
     title: 'Growing an engineering team from 2 to 11 while shipping OKTAI',
     excerpt: 'What I learned about hiring, onboarding and code review while building an agent platform at Alien Intellect.',
-    publishedAt: '2026-12-07',
+    publishedAt: '2026-12-02',
     tags: ['Technical leadership', 'Code review', 'Agent platforms'],
     content: `At Alien Intellect, I gave each new engineer a buddy, an architecture session and a first ticket they could own by the end of the week. That ticket gave us a piece of real code to discuss in review.
 
@@ -129,7 +129,7 @@ Some discussions are quicker at a shared screen. We can trace the request togeth
     id: 'cafe-bazaar-update-service-at-10000-rps',
     title: 'Serving app updates at 10,000+ requests per second',
     excerpt: 'What a phone needs from the Cafe Bazaar update service, and what peak traffic taught me about measuring the request path.',
-    publishedAt: '2026-12-10',
+    publishedAt: '2026-12-02',
     tags: ['Distributed systems', 'Performance', 'Cafe Bazaar'],
     content: `I designed the update service for Cafe Bazaar, an app store with 51M+ users. In one call, its main endpoint checked for an update and found the version the phone could run. Pages across the store used that answer, so they showed the same compatible version.
 
@@ -181,7 +181,7 @@ At peak traffic, a dashboard should help the on-call engineer decide what to ins
     id: 'when-a-production-agent-change-is-done',
     title: 'When is a production agent change done?',
     excerpt: 'How we tested what users saw before the agent started a search, and what I check before calling a change done.',
-    publishedAt: '2026-12-14',
+    publishedAt: '2026-12-02',
     tags: ['Agent evals', 'LLMs', 'Release quality'],
     content: `At Alien Intellect I wrote OKTAI's agent memory, the document retrieval code that returned citations, and the evaluation suites and tests. I set the release criteria. A change was done when it ran in production and we had test results for the behavior we changed.
 
@@ -232,7 +232,7 @@ I'd keep a short release record of the behavior, the cases we ran and the import
     id: 'cafe-bazaar-service-consolidation',
     title: 'What changed when we consolidated 15+ services',
     excerpt: 'Most of the work was merging existing services. We compared memory use and response times in Grafana and Metabase before and after the change.',
-    publishedAt: '2026-12-17',
+    publishedAt: '2026-12-02',
     tags: ['Go', 'Service architecture', 'Cafe Bazaar'],
     content: `At Cafe Bazaar, I consolidated and rewrote 15+ services, leaving about 40 percent fewer services to run. Most of the work involved merging services, including Go services into other Go services. I also rewrote some Python services in Go.
 
@@ -275,7 +275,7 @@ Kafka carried production service events at Cafe Bazaar. In a merge that touches 
     id: 'bringing-ai-into-an-engineering-team',
     title: 'Bringing AI into an engineering team\'s process',
     excerpt: 'Where I would use AI in planning, coding, review and testing, and what engineers still own.',
-    publishedAt: '2026-12-21',
+    publishedAt: '2026-12-02',
     tags: ['Engineering teams', 'AI', 'Code review'],
     content: `At Alien Intellect, I wrote our code review rules and set up an AI pass before human review. I also used reviews to train junior engineers. The part worth automating was finding code worth a closer look. A reviewer still had to decide if the code could actually fail.
 
@@ -324,7 +324,7 @@ I would track whether AI reduces avoidable review cycles or helps find issues ea
     id: 'one-ab-test-standard-across-services',
     title: 'One A/B test standard across services',
     excerpt: 'A Cafe Bazaar user could land in different test groups across services. I built the library that gave each service the same answer.',
-    publishedAt: '2026-12-24',
+    publishedAt: '2026-12-02',
     tags: ['Experimentation', 'Hashing', 'Platform design'],
     content: `At Cafe Bazaar, each service used to assign people to A/B tests its own way. The same person could get the test version in one service and the control version in another. Experiments leaked into each other.
 
@@ -365,7 +365,7 @@ Assignment tells us who can see a treatment. To find out who actually saw it, I'
     id: 'wallet-transaction-success-at-cafe-bazaar',
     title: 'What 99.99 percent meant for our wallet API',
     excerpt: 'What counted as a successful wallet API response at Cafe Bazaar, and how I would track a payment through to confirmation.',
-    publishedAt: '2026-12-28',
+    publishedAt: '2026-12-02',
     tags: ['Payments', 'Reliability', 'Cafe Bazaar'],
     content: `I owned architecture and reliability for the payment and wallet platform at Cafe Bazaar. I measured the rate in Grafana. Of all wallet API responses, 99.99 percent came back without a 5xx server error. A declined payment could still count if the API returned that decision without a server error.
 
@@ -420,7 +420,7 @@ Reconciliation is the work of comparing records and resolving differences. The e
     id: 'writing-rubrics-for-ai-output',
     title: 'How I evaluate AI output with a rubric',
     excerpt: 'One of our tests asked the agent to review code it could not see. The rubric spelled out what a good answer could still do.',
-    publishedAt: '2026-12-31',
+    publishedAt: '2026-12-02',
     tags: ['Evaluation', 'LLMs', 'Quality'],
     content: `One case in our evaluation suite asked the agent to review a codebase for performance problems. The request came without the code or a link. Asking for the code was a valid answer. If the agent claimed to have found a bottleneck, it failed the case.
 
@@ -465,7 +465,7 @@ Over time, the regression set should reflect the failures the team has seen and 
     id: 'lessons-between-tpm-and-tech-lead',
     title: 'What product and engineering leads need to agree on',
     excerpt: 'The working habits I want to carry into my next engineering role after leading product and architecture for OKTAI.',
-    publishedAt: '2027-01-04',
+    publishedAt: '2026-12-02',
     tags: ['Technical leadership', 'Product management', 'Delivery'],
     content: `At Alien Intellect, I led product direction and architecture for OKTAI. When we prepared a change for private beta, I had to decide what users should be able to do and what evidence would show the change was ready.
 
@@ -506,7 +506,7 @@ The role ended in December 2026 and I am looking for my next Tech Lead or Senior
     id: 'one-misplaced-tab',
     title: 'One misplaced tab: six hours of install errors',
     excerpt: 'A tab moved in the Cafe Bazaar bundle builder. We rolled back quickly, then had to reprocess every application.',
-    publishedAt: '2027-01-07',
+    publishedAt: '2026-12-02',
     tags: ['Cafe Bazaar', 'Android', 'Production debugging'],
     content: `About six hours after a release at Cafe Bazaar, the install-error rate on our dashboards started to climb. We rolled the code back quickly. When we read through the change, we found the hardest production bug I remember working on. A line had moved one tab to the left. Fixing the line was the small part. We had to process every application again from the start.
 
@@ -551,7 +551,7 @@ What stays with me is the order of the recovery. We could roll back the refactor
     id: 'my-x86-bias',
     title: 'My x86 bias: when my own phone argued against the data',
     excerpt: 'I wanted full x86 support in our Android update service. The user statistics made me look again at the phone in my pocket.',
-    publishedAt: '2027-01-11',
+    publishedAt: '2026-12-02',
     tags: ['Cafe Bazaar', 'Android', 'Engineering decisions'],
     content: `I owned an Android phone with an x86 processor. We were discussing which phones the Cafe Bazaar update service should fully support. Before we even looked at the figures, I had a user in mind. It was me. I argued that x86 devices mattered and that we should keep full support for them. I changed my mind when I read the user statistics.
 
