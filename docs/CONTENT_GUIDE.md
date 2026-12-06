@@ -124,6 +124,12 @@ The homepage links to the contact page and case studies. The contact form prepar
 - Use paper records for author order, titles and publication dates.
 - Attribute user scale to Cafe Bazaar and academic rank to Ferdowsi.
 
+## Public discovery and resume
+
+The site sitemap includes the public resume PDF and all canonical HTML pages. Use the latest Technical Lead resume at the existing public PDF path. Keep the resume aligned with the About and Portfolio pages and verify that its text and links extract correctly.
+
+The static `/llms.txt` route points to the main profile, case studies, publications and selected articles. Update its selection when adding a stronger source. Link to the canonical HTML pages for citations. `robots.txt` signals search and AI-answer use and excludes Cloudflare utility routes from crawling.
+
 ## Blog & Articles
 
 See [`BLOG_GUIDE.md`](./BLOG_GUIDE.md) for detailed blogging instructions.

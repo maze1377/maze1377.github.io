@@ -2,7 +2,7 @@ import Image from 'next/image';
 import { pageMetadata } from '@/lib/metadata';
 import Link from 'next/link';
 import { ArrowRightIcon } from '@heroicons/react/24/outline';
-import { SITE_CONFIG } from '@/lib/constants';
+import { RESUME_PDF_PATH, SITE_CONFIG } from '@/lib/constants';
 import { HIGHLIGHTS, SKILL_CATEGORIES } from '@/lib/data/homepage';
 
 export const metadata = pageMetadata('/', `${SITE_CONFIG.name} | ${SITE_CONFIG.title}`, SITE_CONFIG.description, 'profile');
@@ -25,9 +25,9 @@ export default function Home() {
                 <Link prefetch={false} href="/portfolio" className="inline-flex items-center justify-center px-8 py-4 bg-primary-600 text-white font-semibold rounded-xl hover:bg-primary-700 shadow-lg shadow-primary-600/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 min-h-[52px]">
                   Read case studies <ArrowRightIcon className="w-5 h-5 ml-2" aria-hidden="true" />
                 </Link>
-                <Link prefetch={false} href="/contact" className="inline-flex items-center justify-center px-6 py-3 bg-white text-neutral-900 font-medium rounded-xl border-2 border-neutral-300 hover:border-primary-500 hover:bg-neutral-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 min-h-[48px]">
-                  Contact me
-                </Link>
+                <a href={RESUME_PDF_PATH} className="inline-flex items-center justify-center px-6 py-3 bg-white text-neutral-900 font-medium rounded-xl border-2 border-neutral-300 hover:border-primary-500 hover:bg-neutral-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 min-h-[48px]">
+                  Download resume (PDF)
+                </a>
               </div>
             </div>
             <div className="relative flex justify-center lg:justify-end">

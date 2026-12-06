@@ -1,18 +1,21 @@
 import type { BlogPost } from './data/blog';
 import { canonicalUrl } from './metadata';
-import type { Person, WithContext, WebSite, BlogPosting } from 'schema-dts';
-import { SITE_CONFIG } from './constants';
+import type { Person, ProfilePage, WithContext, WebSite, BlogPosting } from 'schema-dts';
+import { SITE_CONFIG, SOCIAL_LINKS } from './constants';
+
+const personId = canonicalUrl('/') + '#person';
+const websiteId = canonicalUrl('/') + '#website';
 
 export function getPersonSchema(): WithContext<Person> {
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
-    '@id': `${SITE_CONFIG.url}/#person`,
+    '@id': personId,
     name: SITE_CONFIG.name,
     givenName: 'Mahdi',
     familyName: 'Akbari Zarkesh',
     alternateName: 'Mahdi Akbari',
-    url: SITE_CONFIG.url,
+    url: canonicalUrl('/'),
     image: `${SITE_CONFIG.url}/images/profile.jpg`,
     jobTitle: [...SITE_CONFIG.roleTitles],
     hasOccupation: { '@type': 'Occupation', name: 'Software engineer' },
@@ -67,10 +70,7 @@ export function getPersonSchema(): WithContext<Person> {
       },
     ],
     award: 'Ranked first of 200 in Computer Engineering at Ferdowsi University of Mashhad',
-    sameAs: [
-      'https://www.linkedin.com/in/mahdiakbarizarkesh/',
-      'https://github.com/maze1377',
-    ],
+    sameAs: SOCIAL_LINKS.map(({ href }) => href),
     address: {
       '@type': 'PostalAddress',
       addressCountry: 'IR',
@@ -83,14 +83,26 @@ export function getWebSiteSchema(): WithContext<WebSite> {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    '@id': `${SITE_CONFIG.url}/#website`,
-    url: SITE_CONFIG.url,
+    '@id': websiteId,
+    url: canonicalUrl('/'),
     name: `${SITE_CONFIG.name} - ${SITE_CONFIG.title}`,
     description: SITE_CONFIG.description,
     inLanguage: 'en-US',
-    author: {
-      '@id': `${SITE_CONFIG.url}/#person`,
-    },
+    author: { '@id': personId },
+  };
+}
+
+export function getProfilePageSchema(name: string, description: string): WithContext<ProfilePage> {
+  const url = canonicalUrl('/about');
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    '@id': url + '#profile',
+    url,
+    name,
+    description,
+    mainEntity: { '@id': personId, '@type': 'Person', name: SITE_CONFIG.name },
+    isPartOf: { '@id': websiteId },
   };
 }
 
@@ -105,7 +117,8 @@ export function getBlogPostingSchema(post: BlogPost): WithContext<BlogPosting> {
     headline: post.title,
     description: post.excerpt,
     datePublished: post.publishedAt ?? post.originalPostDate,
-    author: { '@id': canonicalUrl('/') + '#person', '@type': 'Person', name: SITE_CONFIG.name, url: canonicalUrl('/about') },
+    author: { '@id': personId, '@type': 'Person', name: SITE_CONFIG.name, url: canonicalUrl('/about') },
+    isPartOf: { '@id': websiteId },
     image: new URL('/images/og-image.jpg', SITE_CONFIG.url).href,
     inLanguage: 'en',
     ...(post.externalLink && { isBasedOn: post.externalLink }),

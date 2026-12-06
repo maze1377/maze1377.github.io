@@ -1,6 +1,8 @@
 import { AcademicCapIcon, BriefcaseIcon, RocketLaunchIcon, UserGroupIcon } from '@heroicons/react/24/outline';
 import Link from 'next/link';
 import { pageMetadata } from '@/lib/metadata';
+import { getProfilePageSchema } from '@/lib/schema';
+import { RESUME_PDF_PATH, SITE_CONFIG } from '@/lib/constants';
 
 const title = 'About Mahdi Akbari Zarkesh | Technical Lead';
 const description = 'How I led the OKTAI agent platform and grew the engineering team at Alien Intellect, with earlier work in Go and Python at Cafe Bazaar.';
@@ -59,18 +61,27 @@ const achievements = [
 ] as const;
 
 export default function AboutPage() {
+  const profile = getProfilePageSchema(SITE_CONFIG.name, description);
+
   return (
     <div className="min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(profile).replace(/</g, '\\u003c') }}
+      />
       {/* Hero Section */}
       <section className="section bg-gradient-to-b from-primary-50 to-white">
         <div className="container-custom">
           <div className="max-w-4xl mx-auto text-center space-y-6">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-neutral-900">
-              About me
+              About {SITE_CONFIG.name}
             </h1>
             <p className="text-xl md:text-2xl text-neutral-600">
-              I set technical direction, build teams and write code.
+              Technical Lead with 7+ years in software engineering, building AI agents and backend systems in Python and Go.
             </p>
+            <a href={RESUME_PDF_PATH} className="inline-block font-medium text-primary-700 underline underline-offset-4">
+              Download resume (PDF)
+            </a>
             <div className="prose prose-lg mx-auto text-left space-y-4">
               <p>
                 At Alien Intellect, handoffs between five agent contexts made it hard for OKTAI to keep
@@ -91,7 +102,7 @@ export default function AboutPage() {
       </section>
 
       {/* Experience */}
-      <section className="section">
+      <section id="experience" className="section scroll-mt-24">
         <div className="container-custom">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-neutral-900">

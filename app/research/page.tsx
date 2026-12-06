@@ -76,7 +76,11 @@ export default function ResearchPage() {
                   <p className="text-neutral-600">
                     {paper.venue} ({paper.year}) · {paper.contribution}
                   </p>
-                  <p className="text-neutral-600">DOI {paper.doi}</p>
+                  <p className="text-neutral-600">
+                    <a href={`https://doi.org/${paper.doi}`} className="text-primary-700 underline underline-offset-4">
+                      DOI {paper.doi}
+                    </a>
+                  </p>
                 </div>
 
                 <p className="mb-6 text-neutral-600 leading-relaxed">

@@ -4,6 +4,8 @@
 
 const roleTitles = ['Technical Lead', 'Senior Software Engineer'] as const;
 
+export const RESUME_PDF_PATH = '/Mahdi-Akbari-Zarkesh-Resume.pdf';
+
 export const SITE_CONFIG = {
   name: 'Mahdi Akbari Zarkesh',
   roleTitles,

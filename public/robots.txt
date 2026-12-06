@@ -1,4 +1,5 @@
 User-agent: *
-Allow: /
+Content-Signal: search=yes, ai-input=yes
+Disallow: /cdn-cgi/
 
 Sitemap: https://mahdiakbarizarkesh.ir/sitemap.xml
