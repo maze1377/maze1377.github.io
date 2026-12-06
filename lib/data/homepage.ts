@@ -10,6 +10,7 @@ export interface Highlight {
   metric: string;
   label: string;
   description: string;
+  caseStudyId: string;
   icon: ComponentType<{ className?: string }>;
 }
 
@@ -21,10 +22,19 @@ export interface SkillCategory {
 
 export const HIGHLIGHTS: readonly Highlight[] = [
   {
+    id: 'engineering-team',
+    metric: '2 to 11',
+    label: 'Engineers in one year',
+    description: 'Alien Intellect',
+    caseStudyId: 'engineering-team',
+    icon: UserGroupIcon,
+  },
+  {
     id: 'requests-per-second',
     metric: '10,000+',
     label: 'Requests per second at peak',
     description: 'Cafe Bazaar update service',
+    caseStudyId: 'rps-architecture',
     icon: ServerIcon,
   },
   {
@@ -32,14 +42,8 @@ export const HIGHLIGHTS: readonly Highlight[] = [
     metric: '99.99%',
     label: 'Wallet API responses without a 5xx error',
     description: 'Cafe Bazaar, measured in Grafana',
+    caseStudyId: 'payment-wallet-platform',
     icon: ChartBarIcon,
-  },
-  {
-    id: 'engineering-team',
-    metric: '2 to 11',
-    label: 'Engineering team growth',
-    description: 'Alien Intellect',
-    icon: UserGroupIcon,
   },
 ] as const;
 
@@ -51,7 +55,7 @@ export const SKILL_CATEGORIES: readonly SkillCategory[] = [
       'System design and architecture',
       'Code review and mentoring',
       'Technical hiring and interviews',
-      'Engineer onboarding',
+      'Team building and onboarding',
     ],
   },
   {
@@ -62,7 +66,7 @@ export const SKILL_CATEGORIES: readonly SkillCategory[] = [
       'gRPC and REST APIs',
       'Distributed systems and microservices',
       'Kafka and service events',
-      'Service consolidation and migration',
+      'Service migrations and integration testing',
     ],
   },
   {
@@ -74,6 +78,7 @@ export const SKILL_CATEGORIES: readonly SkillCategory[] = [
       'Retrieval-augmented generation (RAG)',
       'Prompt and context engineering',
       'Agent evals and regression testing',
+      'Claude Code for development and test writing',
     ],
   },
   {
@@ -82,6 +87,7 @@ export const SKILL_CATEGORIES: readonly SkillCategory[] = [
     skills: [
       'PostgreSQL, Redis',
       'Indexing and caching',
+      'Apache Spark, PySpark and Scala',
       'Payment and wallet reliability',
     ],
   },
@@ -102,7 +108,7 @@ export const SKILL_CATEGORIES: readonly SkillCategory[] = [
     skills: [
       'Roadmaps and prioritization',
       'Beta releases and user feedback',
-      'Release criteria',
+      'Scrum, QA and release criteria',
     ],
   },
 ] as const;

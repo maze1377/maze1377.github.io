@@ -5,7 +5,7 @@ import { SITE_CONFIG } from '@/lib/constants';
 
 const topics = [
   { value: '', label: 'Choose a topic (optional)' },
-  { value: 'tech-lead', label: 'Tech Lead role' },
+  { value: 'tech-lead', label: 'Technical Lead role' },
   { value: 'senior-engineer', label: 'Senior Software Engineer role (Go)' },
   { value: 'consulting', label: 'Short consulting engagement' },
   { value: 'other', label: 'Other' },

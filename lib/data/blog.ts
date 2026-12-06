@@ -19,6 +19,62 @@ export function estimatedReadTime(content: string): string {
 
 export const BLOG_POSTS: readonly BlogPost[] = [
   {
+    id: 'unifying-production-ai-agent',
+    title: 'From five agent contexts to one',
+    excerpt: 'Why I led the move to a shared agent runtime, and what it changed for memory and general-purpose tasks.',
+    publishedAt: '2026-12-07',
+    tags: ['AI Agents', 'Architecture', 'Context Engineering'],
+    content: `When our agent lost track of a request, the problem was often in a handoff. OKTAI ran with five LangGraph contexts. Each handled part of the work, but the next context could miss a decision or a detail that mattered to the user. We saw some steps repeated because the next context did not have the same view of the task.
+
+## The decision
+
+I reviewed research on context management and chose a shared runtime in the Claude Agent SDK. We moved to it in a month. That decision made it easier to carry the user's goal and earlier steps between stages of a task. It also helped us handle general-purpose requests without making the user fit one of five workflows.
+
+It was a production migration. I had to think about how to move existing workflows while keeping the product usable. I wrote regression tests for agent behavior and used production eval results to decide when changes were ready.
+
+## What became easier to build
+
+With one runtime, I had a clearer place to add [persistent user memory](/blog/agent-memory-that-survives/). I also wrote the [document retrieval code that returns citations](/blog/rag-that-cites-sources/), so the agent could use the user's documents and show where it got an answer.
+
+When an agent repeats work now, I first look at what information was available when it took that step. That gives me a concrete place to start debugging.`,
+  },
+  {
+    id: 'rag-that-cites-sources',
+    title: 'RAG that cites its sources',
+    excerpt: 'How I built document retrieval for an AI agent so users could check the evidence behind an answer.',
+    publishedAt: '2026-12-07',
+    tags: ['AI Agents', 'RAG', 'Evaluations'],
+    content: `A user can answer a question from a document more quickly with an agent. They still need a way to check the passage the answer came from. That was the requirement I worked from when I wrote the document retrieval pipeline for OKTAI.
+
+## Keep the evidence with the answer
+
+Retrieval-augmented generation, or RAG, gives the model relevant text from a document before it replies. For citations to be useful, the reply needs to point back to the passage it used. A file name alone can leave the user searching through a long document to verify one sentence.
+
+I wrote the Python retrieval code that brought document passages into the agent's context and kept the citations available for the response. A user could then open the source and judge whether the answer matched it.
+
+## Test what happens when the source is missing
+
+A useful evaluation includes both a question with an answer in the documents and one the documents can't answer. For the first, I want to see the right passage cited. For the second, I want the agent to say it didn't find enough evidence. I'd include both cases before changing how the agent retrieves or uses documents.`,
+  },
+  {
+    id: 'agent-memory-that-survives',
+    title: 'Agent memory that survives the session',
+    excerpt: 'What I learned from building persistent memory for an AI agent, including when a saved fact belongs in a reply.',
+    publishedAt: '2026-12-07',
+    tags: ['AI Agents', 'Memory', 'Context Engineering'],
+    content: `A user who already told an agent how they work shouldn't have to start from scratch the next time they open it. Once we [moved to a shared runtime](/blog/unifying-production-ai-agent/), I wrote a Python memory layer so the agent could carry information across sessions for each user.
+
+## Decide what is worth keeping
+
+A preference can help with many future tasks. A one-off instruction may change tomorrow. If I treat both the same, the agent can drag an old instruction into an unrelated request. I look for information likely to change what the agent does in a future session.
+
+## Recall what helps with this task
+
+There is a cost to loading saved information into every answer. A stale preference can distract from the user's latest request, and the extra context increases the work for the model. I think about relevance and recency when deciding what to recall.
+
+The test I care about is simple. Can the agent use a preference in a new session where it matters? Can it leave the preference out when the user asks for something unrelated? I want to see both behaviors before I call the memory useful.`,
+  },
+  {
     id: 'growing-a-team-and-reviewing-code',
     title: 'Growing an engineering team from 2 to 11 while shipping OKTAI',
     excerpt: 'What I learned about hiring, onboarding and code review while building an agent platform at Alien Intellect.',

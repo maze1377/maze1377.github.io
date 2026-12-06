@@ -117,7 +117,7 @@ export default function ResearchPage() {
       </section>
 
       {/* Education */}
-      <section className="section">
+      <section id="education" className="section scroll-mt-24">
         <div className="container-custom">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-neutral-900">
@@ -137,7 +137,7 @@ export default function ResearchPage() {
                   </div>
                 </div>
                 <p className="text-neutral-600 ml-12">
-                  My thesis studied how blockchain can protect the security and integrity of healthcare data.
+                  My master&apos;s thesis was <cite>Improving Security and Integrity of Healthcare Data Using Blockchain</cite>.
                 </p>
               </div>
 
@@ -154,7 +154,7 @@ export default function ResearchPage() {
                   </div>
                 </div>
                 <p className="text-neutral-600 ml-12">
-                  I ranked first in my class of 200.
+                  <strong>Ranked 1st of 200</strong> in my graduating class.
                 </p>
               </div>
             </div>

@@ -13,7 +13,7 @@ interface CaseStudy {
   solution: string;
   results: string[];
   technologies?: string[];
-  article: string;
+  article?: string;
   icon: React.ComponentType<{ className?: string }>;
   color: 'primary' | 'accent';
 }
@@ -21,16 +21,29 @@ interface CaseStudy {
 const caseStudies: CaseStudy[] = [
   {
     id: 'oktai-agent-platform',
-    article: 'when-a-production-agent-change-is-done',
+    article: 'unifying-production-ai-agent',
     title: 'OKTAI agent platform',
     company: 'Alien Intellect',
-    challenge: 'OKTAI used five separate agent contexts. I led the work to bring them into one architecture.',
-    solution: 'I coded memory that persisted across sessions for each user and document retrieval that cited its sources. I also coded the evaluation suites and tests used to check agent changes. I extended tool calling so users could see the agent\'s plan and progress.',
+    challenge: 'OKTAI passed work between five LangGraph contexts. At each handoff, the next context could miss constraints or repeat work the user had already seen.',
+    solution: 'I reviewed research on context management and chose a shared Claude Agent SDK runtime for general-purpose tasks. I led the migration and wrote the Python code for persistent memory and document retrieval with citations.',
     results: [
-      'We launched OKTAI in private beta, running on production infrastructure.',
+      'We moved from five contexts to one shared runtime in a month and shipped private beta on schedule.',
     ],
     technologies: ['Python', 'LangGraph', 'Claude Agent SDK', 'Kubernetes', 'AWS'],
     icon: RocketLaunchIcon,
+    color: 'primary',
+  },
+  {
+    id: 'engineering-team',
+    article: 'growing-a-team-and-reviewing-code',
+    title: 'Growing the engineering team',
+    company: 'Alien Intellect',
+    challenge: 'As the OKTAI team grew, I needed a consistent way to interview engineers and help them get started.',
+    solution: 'I wrote a hiring rubric and ran two-stage interviews. I introduced a first-week ticket and a buddy for each joiner, and used code review to teach how the system worked.',
+    results: [
+      'The engineering team grew from 2 to 11 in one year.',
+    ],
+    icon: UserGroupIcon,
     color: 'primary',
   },
   {
@@ -39,10 +52,9 @@ const caseStudies: CaseStudy[] = [
     title: 'One A/B testing standard across services',
     company: 'Cafe Bazaar',
     challenge: 'Each service assigned users to test groups on its own. A user could end up in different groups across services, and one experiment could interfere with another.',
-    solution: 'I built a shared library that hashed the user ID with a fast non-cryptographic hash. Several teams used the library in more than five services. Each service computed the same bucket locally. The result was a number from 0 through 99.',
+    solution: 'I built a shared library that hashed a user ID into one of 100 buckets. Each service could compute the same assignment locally, without a network call.',
     results: [
-      'For example, a team could select buckets 20 through 29. That assigned ten of the hundred buckets to its test.',
-      'A user in that range got the test version in every participating service.',
+      'A user stayed in the same experiment group across more than five services.',
     ],
     technologies: ['Deterministic hashing', 'A/B testing'],
     icon: CodeBracketIcon,
@@ -53,8 +65,8 @@ const caseStudies: CaseStudy[] = [
     article: 'writing-rubrics-for-ai-output',
     title: 'Agent evals for OKTAI',
     company: 'Alien Intellect',
-    challenge: 'Changing a prompt or switching models could break a task that already worked. We ran evaluations before releasing changes to agent behavior.',
-    solution: 'I coded the eval suite and tests, then set the release criteria. The suite ran regression cases and used a language model to score the agent\'s answers.',
+    challenge: 'A new model or prompt could break a task that already worked, even when the new behavior looked good in a demo.',
+    solution: 'I wrote regression cases and used a language model to score answers against a rubric. I required production eval results before calling an agent change done.',
     results: [
       'While testing a model change, we found that one provider rejected a tool setting before its model could answer. We enabled that setting only for tiers where every model supported it. Each tier then answered a test request on the release build.',
     ],
@@ -63,31 +75,16 @@ const caseStudies: CaseStudy[] = [
     color: 'accent',
   },
   {
-    id: 'engineering-team',
-    article: 'growing-a-team-and-reviewing-code',
-    title: 'Growing the engineering team',
-    company: 'Alien Intellect',
-    challenge: 'As the OKTAI team grew, I needed a consistent way to interview engineers and help them get started.',
-    solution: 'I wrote the hiring rubric and designed the interview process. I set up a first-week plan and paired new engineers with a buddy. I wrote the code review rules and set up an AI first pass before the human review. I used code reviews to train junior engineers.',
-    results: [
-      'I grew the engineering team from 2 to 11 people.',
-      'New engineers had a clear first task and someone to pair with.',
-    ],
-    icon: UserGroupIcon,
-    color: 'primary',
-  },
-  {
     id: 'rps-architecture',
     article: 'cafe-bazaar-update-service-at-10000-rps',
     title: 'Cafe Bazaar update service',
     company: 'Cafe Bazaar',
-    challenge: 'I designed the app update service for Cafe Bazaar, a platform with 51M+ users.',
-    solution: 'I designed the main endpoint to check for updates and device compatibility in one call. Pages across the store used it to show the same compatible version. We used Redis, gRPC and Kubernetes to handle peak traffic.',
+    challenge: 'Different pages in Cafe Bazaar had to give the same answer when a user checked which app version would run on their phone. The platform served 51M+ users.',
+    solution: 'After researching Android compatibility, I designed a Go endpoint that checked for updates and compatibility in one call. I used Redis caching and gRPC between services to keep that path fast.',
     results: [
-      'The update service handled 10,000+ requests per second at peak.',
-      'On the main endpoint, the 99th percentile response time was under 70 ms and uptime was 99.9 percent.',
+      'The update service handled 10,000+ requests per second at peak, with p99 latency under 70 ms on the main endpoint.',
     ],
-    technologies: ['Kubernetes', 'Redis', 'gRPC'],
+    technologies: ['Go', 'Redis', 'gRPC', 'Kubernetes'],
     icon: CpuChipIcon,
     color: 'accent',
   },
@@ -97,11 +94,33 @@ const caseStudies: CaseStudy[] = [
     title: 'Service consolidation and rewrites',
     company: 'Cafe Bazaar',
     challenge: 'The team had separate services to deploy and maintain.',
-    solution: 'I consolidated and rewrote 15+ services, leaving about 40 percent fewer services to run. Most of the work merged services, including Go services into other Go services. Some rewrites moved Python services to Go.',
+    solution: 'I consolidated and rewrote 15+ services. Most of the work was merging services, including Go into Go. In a few cases I rewrote Python services in Go.',
     results: [
-      'We compared the week before release with the week after in Grafana and Metabase. Average memory use fell by 75 percent and average response time fell by 80 percent.',
+      'We ended up with about 40 percent fewer services. One-week averages in Grafana and Metabase showed 75 percent lower memory use and 80 percent lower response times after release.',
     ],
     technologies: ['Go', 'Python', 'Grafana', 'Metabase'],
+    icon: CodeBracketIcon,
+    color: 'primary',
+  },
+  {
+    id: 'app-details-resilience',
+    title: 'Keeping app details available during ad outages',
+    company: 'Cafe Bazaar',
+    challenge: 'Prometheus metrics in Grafana showed that an ad-service failure could slow the app-details endpoint and cause HTTP 500s.',
+    solution: 'I skipped ad rows when the dependency failed and added a circuit breaker. After repeated errors, it paused requests to the ad service to give it time to recover.',
+    results: ['Users could still open app details during an ad outage.'],
+    technologies: ['Circuit breaker', 'Prometheus', 'Grafana'],
+    icon: CpuChipIcon,
+    color: 'accent',
+  },
+  {
+    id: 'spark-migration',
+    title: 'Rewriting PySpark jobs in Scala',
+    company: 'Cafe Bazaar',
+    challenge: 'Python serialization added overhead to existing Spark jobs.',
+    solution: 'I traced what the old jobs produced, rewrote them in Scala and added logs for the team maintaining them. I used Spark execution plans to tune partitioning and compared both versions in parallel for a week before switching.',
+    results: ['CPU use per job, measured in Grafana, fell to about one-seventh of baseline.'],
+    technologies: ['Apache Spark', 'Scala', 'PySpark', 'Grafana'],
     icon: CodeBracketIcon,
     color: 'primary',
   },
@@ -128,7 +147,7 @@ export default function PortfolioPage() {
               Engineering case studies
             </h1>
             <p className="text-xl md:text-2xl text-neutral-600">
-              I led the OKTAI agent platform at Alien Intellect and built backend systems at Cafe Bazaar.
+              Decisions I made on AI architecture, team building and backend reliability, with the results we measured.
             </p>
             <nav aria-label="Case studies">
               <ul className="flex flex-wrap justify-center gap-x-5 gap-y-3 text-sm font-medium text-primary-700 underline underline-offset-4">
@@ -173,21 +192,6 @@ export default function PortfolioPage() {
 
                     {/* Content */}
                     <div className="space-y-6">
-                      {study.challenge && (
-                        <div>
-                          <p className="text-neutral-600 leading-relaxed">
-                            {study.challenge}
-                          </p>
-                        </div>
-                      )}
-
-                      {/* Solution */}
-                      <div>
-                        <p className="text-neutral-600 leading-relaxed">
-                          {study.solution}
-                        </p>
-                      </div>
-
                       {/* Results */}
                       <div>
                         <ul className="space-y-2">
@@ -204,6 +208,21 @@ export default function PortfolioPage() {
                         </ul>
                       </div>
 
+                      {study.challenge && (
+                        <div>
+                          <p className="text-neutral-600 leading-relaxed">
+                            {study.challenge}
+                          </p>
+                        </div>
+                      )}
+
+                      {/* Solution */}
+                      <div>
+                        <p className="text-neutral-600 leading-relaxed">
+                          {study.solution}
+                        </p>
+                      </div>
+
                       {study.technologies && (
                         <div>
                           <div className="flex flex-wrap gap-2">
@@ -218,9 +237,11 @@ export default function PortfolioPage() {
                           </div>
                         </div>
                       )}
-                      <Link prefetch={false} href={`/blog/${study.article}/`} className="inline-block font-medium text-primary-700 underline underline-offset-4">
-                        Read the article<span className="sr-only"> about {study.title}</span>
-                      </Link>
+                      {study.article && (
+                        <Link prefetch={false} href={`/blog/${study.article}/`} className="inline-block font-medium text-primary-700 underline underline-offset-4">
+                          Read the article<span className="sr-only"> about {study.title}</span>
+                        </Link>
+                      )}
                     </div>
                   </div>
 
@@ -243,8 +264,7 @@ export default function PortfolioPage() {
               Work with me
             </h2>
             <p className="text-xl text-neutral-600">
-              I&apos;m looking for a Tech Lead role on a backend or AI product team.
-              I&apos;m also open to Senior Software Engineer roles in Go backend development.
+              Get in touch about Technical Lead roles in AI or backend engineering.
             </p>
             <Link
               href="/contact"

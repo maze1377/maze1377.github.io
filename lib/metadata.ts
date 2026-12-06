@@ -13,7 +13,7 @@ export function pageMetadata(
   article?: { publishedTime: string; tags: readonly string[] },
 ): Metadata {
   const url = canonicalUrl(path);
-  const alt = 'Mahdi Akbari Zarkesh, Tech Lead and Senior Software Engineer';
+  const alt = SITE_CONFIG.name;
 
   return {
     title,

@@ -8,11 +8,11 @@ export const metadata = pageMetadata('/services', title, description);
 const roles = [
   {
     id: 'tech-lead',
-    name: 'Tech Lead',
-    description: 'I lead backend and AI product teams. I make architecture decisions and help the team agree on what to check before a release.',
+    name: 'Technical Lead',
+    description: 'I lead backend and AI product teams and still write production code. I work with product and engineering to decide what to ship and agree on how to test it.',
     work: [
-      'I break large changes into steps the team can ship and check.',
-      'I hire and onboard engineers. I use code reviews and pairing to help them grow.',
+      'I plan migrations and define what we need to see in production before moving on.',
+      'I build teams through hiring, pairing and code review.',
     ],
     icon: UserGroupIcon,
     color: 'primary',
@@ -56,8 +56,8 @@ export default function ServicesPage() {
               Work with me
             </h1>
             <p className="text-xl md:text-2xl text-neutral-600">
-              I&apos;m looking for a Tech Lead role on a backend or AI product team. I&apos;m also
-              open to senior Go backend roles and short consulting engagements.
+              I&apos;m looking for a Technical Lead role on a backend or AI product team.
+              I also take on short architecture and evaluation reviews.
             </p>
           </div>
         </div>

@@ -2,8 +2,8 @@ import { AcademicCapIcon, BriefcaseIcon, RocketLaunchIcon, UserGroupIcon } from 
 import Link from 'next/link';
 import { pageMetadata } from '@/lib/metadata';
 
-const title = 'About Mahdi Akbari Zarkesh | Tech Lead and Go Backend Engineer';
-const description = 'I built Go services at Cafe Bazaar and led the OKTAI agent platform and engineering team at Alien Intellect.';
+const title = 'About Mahdi Akbari Zarkesh | Technical Lead';
+const description = 'How I led the OKTAI agent platform and grew the engineering team at Alien Intellect, with earlier work in Go and Python at Cafe Bazaar.';
 
 export const metadata = pageMetadata('/about', title, description, 'profile');
 const timeline = [
@@ -12,7 +12,7 @@ const timeline = [
     year: 'Jul 2025 to Dec 2026',
     role: 'Technical Product Manager, AI (Technical Lead, Agent Platform)',
     company: 'Alien Intellect',
-    description: 'I joined Alien Intellect in July 2025, during my handover at Cafe Bazaar. I led architecture and product direction for OKTAI and grew the engineering team from 2 to 11.',
+    description: 'I shipped OKTAI to private beta on schedule after adjusting the release plan around power and internet outages. I owned the roadmap and architecture and grew the engineering team from 2 to 11 in one year.',
     icon: RocketLaunchIcon,
     color: 'primary',
   },
@@ -21,7 +21,7 @@ const timeline = [
     year: 'Sep 2020 to Aug 2025',
     role: 'Software Engineer',
     company: 'Cafe Bazaar',
-    description: 'I designed the app update service and owned architecture and reliability for the payment and wallet platform. I consolidated and rewrote 15+ services, leaving about 40 percent fewer services to run. I used Kafka in production for service events.',
+    description: 'I designed the Go app update endpoint and owned the architecture and reliability of the payment and wallet platform. I handed over my Cafe Bazaar work after joining Alien Intellect in July 2025.',
     icon: BriefcaseIcon,
     color: 'accent',
   },
@@ -29,7 +29,7 @@ const timeline = [
     id: 'ferdowsi-cloud',
     year: 'Oct 2019 to Sep 2020',
     role: 'Software Engineer',
-    company: 'Ferdowsi Cloud',
+    company: 'Ferdowsi Cloud · Mashhad (on-site)',
     description: 'I built REST APIs in Django for a cloud product that used OpenStack. I also wrote Python services to monitor cloud infrastructure.',
     icon: BriefcaseIcon,
     color: 'accent',
@@ -52,8 +52,9 @@ const achievements = [
   {
     id: 'education',
     icon: AcademicCapIcon,
-    title: 'Computer engineering',
-    description: "I ranked first of 200 in my bachelor's class at Ferdowsi University of Mashhad. I earned my master's degree at Sharif University of Technology.",
+    title: 'Ranked 1st of 200',
+    description: "B.Sc. in Computer Engineering at Ferdowsi University of Mashhad. M.Sc. in Computer Engineering at Sharif University of Technology.",
+    href: '/research/#education',
   },
 ] as const;
 
@@ -68,21 +69,21 @@ export default function AboutPage() {
               About me
             </h1>
             <p className="text-xl md:text-2xl text-neutral-600">
-              I lead engineering teams and build backend systems in Go.
+              I set technical direction, build teams and write code.
             </p>
             <div className="prose prose-lg mx-auto text-left space-y-4">
               <p>
-                I started out building APIs for cloud infrastructure. At Cafe Bazaar, I designed the app
-                update service for a platform with 51M+ users. I also built a{' '}
-                <Link href="/portfolio#experiment-assignment" className="text-primary-700 underline">
-                  shared A/B testing library
-                </Link>.
-                Several teams used it in more than five services. Each service assigned users to the same test group without a network call.
+                At Alien Intellect, handoffs between five agent contexts made it hard for OKTAI to keep
+                track of a user&apos;s task. I led a one-month move to a{' '}
+                <Link href="/blog/unifying-production-ai-agent/" className="text-primary-700 underline">
+                  shared Claude Agent SDK runtime
+                </Link>{' '}
+                and wrote the Python code for persistent memory and document retrieval with citations.
               </p>
               <p>
-                At Alien Intellect, I took the OKTAI agent platform to private beta. I coded memory
-                that let the agent remember users across sessions, document retrieval that cited its sources,
-                and the evaluation suites and tests used to check agent changes.
+                Before that, I spent five years at Cafe Bazaar building services for a platform with 51M+
+                users. Being on call shaped how I design systems. I want to know what users will see when
+                a dependency fails and what signals the team will have to diagnose it.
               </p>
             </div>
           </div>
@@ -137,6 +138,14 @@ export default function AboutPage() {
                 );
               })}
             </div>
+            <div className="mt-10 space-y-3">
+              <h3 className="text-xl font-bold text-neutral-900">Startup projects and advisory work</h3>
+              <p className="text-neutral-600">
+                I started two stock-market ventures. One focused on submitting orders at market open,
+                the other on copy trading. From April 2023 to July 2025, I also advised early-stage startups
+                part-time on what to build first and how to design software they could extend.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -157,6 +166,11 @@ export default function AboutPage() {
                     {item.title}
                   </h3>
                   <p className="text-neutral-600">{item.description}</p>
+                  {'href' in item && (
+                    <Link href={item.href} className="mt-3 inline-block text-primary-700 underline underline-offset-4">
+                      Education and thesis
+                    </Link>
+                  )}
                 </div>
               );
             })}
@@ -177,19 +191,21 @@ export default function AboutPage() {
                   Production checks
                 </h3>
                 <p className="text-neutral-600 leading-relaxed">
-                  I check that a change works in production before I call it done. At Cafe Bazaar,
-                  I added metrics, dashboards, and alerts for my services with Prometheus and Grafana.
-                  I used them on call. For the service consolidation, I compared measurements in Grafana and Metabase before and after the work.
+                  At Cafe Bazaar, I gave engineers ownership of CI/CD, deployments and production monitoring.
+                  We went from deploying monthly to deploying daily. Mean time to recovery fell by 70%.
+                  At Alien Intellect, I wrote regression tests and used production eval results to decide
+                  when an agent change was ready.
                 </p>
               </div>
 
               <div className="glass rounded-2xl p-8">
                 <h3 className="text-2xl font-bold text-accent-600 mb-4">
-                  Teach through code review
+                  Help engineers take ownership
                 </h3>
                 <p className="text-neutral-600 leading-relaxed">
-                  At Alien Intellect, I wrote the team&apos;s code review rules and set up an AI review
-                  before the human review. I used code reviews to train junior engineers.
+                  As the Alien Intellect team grew, I wrote the hiring rubric and set up onboarding and code review.
+                  A new engineer had a buddy, an architecture walkthrough and a scoped ticket in the first week.
+                  I used pairing and reviews to help engineers learn the system.
                 </p>
               </div>
             </div>
@@ -204,9 +220,8 @@ export default function AboutPage() {
               My next role
             </h2>
             <p className="text-xl text-neutral-600">
-              My role at Alien Intellect ended in December 2026. I&apos;m looking for a Tech Lead role
-              on a backend or AI product team. I&apos;m also open to Senior Software Engineer roles
-              building backend services in Go.
+              I&apos;m looking for a Technical Lead role on a backend or AI product team.
+              I&apos;m also open to senior backend roles in Go.
             </p>
           </div>
         </div>

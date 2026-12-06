@@ -4,7 +4,7 @@ import { pageMetadata } from '@/lib/metadata';
 import { ContactForm } from './sections/contact-form';
 
 const title = 'Contact Mahdi Akbari Zarkesh';
-const description = 'Contact me about Tech Lead roles on backend or AI product teams, senior Go backend roles, or short consulting engagements.';
+const description = 'Get in touch about Technical Lead roles in AI or backend engineering, senior Go roles or short architecture reviews.';
 export const metadata = pageMetadata('/contact', title, description);
 const contactMethods = [
   {
@@ -41,8 +41,8 @@ export default function ContactPage() {
               Contact me
             </h1>
             <p className="text-xl md:text-2xl text-neutral-600">
-              I&apos;m looking for a Tech Lead role on a backend or AI product team. You can also
-              reach me about Senior Software Engineer roles in Go or short consulting engagements.
+              Hiring a Technical Lead for a backend or AI team? Send me the role and tell me what
+              you&apos;re building. I&apos;m also open to senior Go roles and short reviews.
             </p>
           </div>
         </div>

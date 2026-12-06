@@ -2,15 +2,15 @@
  * Shared constants for the application
  */
 
-const roleTitles = ['Tech Lead', 'Senior Software Engineer'] as const;
+const roleTitles = ['Technical Lead', 'Senior Software Engineer'] as const;
 
 export const SITE_CONFIG = {
   name: 'Mahdi Akbari Zarkesh',
   roleTitles,
-  title: roleTitles.join(' | '),
-  description: "I designed Cafe Bazaar's app update service and led OKTAI's engineering team at Alien Intellect, where I coded agent memory and document retrieval.",
+  title: `${roleTitles[0]} | AI Agents & Backend Systems`,
+  description: "Hands-on technical lead with 7+ years in software engineering. I build AI agents and backend systems in Python and Go and lead the teams that ship them.",
   email: 'm_akbarizarkesh@yahoo.com',
-  location: 'Tehran, Iran · Open to remote work',
+  location: 'Tehran, Iran · Remote',
   url: process.env.NEXT_PUBLIC_SITE_URL || 'https://mahdiakbarizarkesh.ir',
 } as const;
 

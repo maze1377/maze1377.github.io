@@ -51,6 +51,8 @@ export function getPersonSchema(): WithContext<Person> {
       'Prompt and Context Engineering',
       'Agent Evals',
       'LangGraph',
+      'Claude Agent SDK',
+      'CI/CD',
     ],
     knowsLanguage: [
       {
