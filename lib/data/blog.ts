@@ -133,15 +133,15 @@ Some discussions are quicker at a shared screen. We can trace the request togeth
     tags: ['Distributed systems', 'Performance', 'Cafe Bazaar'],
     content: `I designed the update service for Cafe Bazaar, an app store with 51M+ users. In one call, its main endpoint checked for an update and found the version the phone could run. Pages across the store used that answer, so they showed the same compatible version.
 
-The update service worked with about 46 GB of data. We used Redis for caching, gRPC for service calls and Kubernetes to scale out at peak traffic.
+The update service worked with about 46 GB of data. It processed that data in memory, using pre-processing and distributed synchronization. It used gRPC for service calls and Kubernetes to scale out at peak traffic.
 
 ## Treat the lookup as a product decision
 
-A compatibility lookup answers which version the phone can use. Two devices asking about the same app may need different versions. That means the cache key has to represent the details that can change the answer. If I leave out one of those details, I risk returning a valid result for the wrong device. If I include details that do not matter, I make it harder to reuse a cached result.
+A compatibility lookup answers which version the phone can use. Two devices asking about the same app may need different versions. That means the lookup key has to represent the details that can change the answer. If I leave out one of those details, I risk returning a valid result for the wrong device. If I include details that do not matter, I make it harder to reuse a pre-processed result.
 
-Before tuning a cache like this, I'd ask which inputs can change the answer. A device detail belongs in the key if it affects compatibility. Leaving it out could serve someone a version their phone can't run.
+Before pre-processing data like this, I'd ask which inputs can change the answer. A device detail belongs in the key if it affects compatibility. Leaving it out could serve someone a version their phone can't run.
 
-Freshness needs its own rule. A correct key can still point to old information after the catalogue changes. I'd agree on how long an entry stays useful and how an app update invalidates it. I'd also decide how to respond when the service can't confirm the current answer. The right choice depends on how often the underlying data changes and the cost of giving an old answer. Those are product and operating decisions as much as they are cache settings.
+Freshness needs its own rule. A correct key can still point to old information after the catalogue changes. I'd agree on how long an entry stays useful and how an app update reaches every instance. I'd also decide how to respond when the service can't confirm the current answer. The right choice depends on how often the underlying data changes and the cost of giving an old answer. Those are product and operating decisions as much as they are in-memory data settings.
 
 ## Keep traffic, latency and errors in one view
 
@@ -163,19 +163,19 @@ Figure: One request checks for an update and returns a version the phone can run
 
 An average can improve while a smaller set of requests remains slow. A service can also return errors quickly and still report a low average. So when I review a performance change, I want request volume, successful and failed latency, and errors visible together. [Google's SRE chapter on monitoring](https://sre.google/sre-book/monitoring-distributed-systems/) calls out latency, traffic, errors and saturation as separate signals and explains why it tracks error latency separately.
 
-I would also separate the paths that produce an answer. Cache hits and misses can have different latency. A single service-wide percentile may hide that difference. A useful dashboard lets me check for more cache misses and slower downstream calls. I can also see whether the mix of traffic changed.
+I would also separate the paths that produce an answer. An answer served from memory and one that needs more work can have different latency. A single service-wide percentile may hide that difference. A useful dashboard lets me check for more lookups that miss the in-memory data and for slower downstream calls. I can also see whether the mix of traffic changed.
 
 ## Test the work behind a replica
 
 More replicas can give the service more capacity if each instance can take useful work. Before relying on horizontal scaling, I would check what a new instance needs at startup. Does it load data, open connections or wait for a dependency? If each replica creates work for an already busy dependency, adding replicas may move the bottleneck without removing it.
 
-I would test ordinary traffic with a warm cache and a period where the cache has to refill. Warm results show how quickly the service reuses work. Cold results show how much underlying work returns when reuse is unavailable. Both matter. A load test that only repeats warm requests can make capacity look better than it is during a restart or a catalogue update.
+I would test ordinary traffic with the data already in memory and a period where instances have to rebuild it. Warm results show how quickly the service answers from memory. Cold results show how much work returns when the data is not there yet. Both matter. A load test that only repeats warm requests can make capacity look better than it is during a restart or a catalogue update.
 
 The same thinking applies to callers. A timeout tells a caller how long it can wait, but retries can add pressure to a service that is already struggling. I want to know which layer retries, whether it uses backoff, and what result reaches the phone when the deadline expires. [Amazon's guide to timeouts, retries and backoff](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) explains how retrying at each layer can multiply the work at the busiest dependency.
 
 ## Make a graph answer a question
 
-At peak traffic, a dashboard should help the on-call engineer decide what to inspect next. I would put request volume, latency percentiles, errors and resource saturation close together. Then I would add views for cache behavior and downstream calls. The first view says whether users are having a worse time. The second helps locate where the delay may have entered the request.`
+At peak traffic, a dashboard should help the on-call engineer decide what to inspect next. I would put request volume, latency percentiles, errors and resource saturation close together. Then I would add views for the in-memory data and downstream calls. The first view says whether users are having a worse time. The second helps locate where the delay may have entered the request.`
   },
   {
     id: 'when-a-production-agent-change-is-done',
@@ -230,24 +230,23 @@ I'd keep a short release record of the behavior, the cases we ran and the import
   },
   {
     id: 'cafe-bazaar-service-consolidation',
-    title: 'What changed when we consolidated 15+ services',
+    title: 'What changed when we merged services with domain-driven design',
     excerpt: 'Most of the work was merging existing services. We compared memory use and response times in Grafana and Metabase before and after the change.',
     publishedAt: '2026-12-02',
     tags: ['Go', 'Service architecture', 'Cafe Bazaar'],
-    content: `At Cafe Bazaar, I consolidated and rewrote 15+ services, leaving about 40 percent fewer services to run. Most of the work involved merging services, including Go services into other Go services. I also rewrote some Python services in Go.
+    content: `At Cafe Bazaar, I merged microservices that depended on each other in business terms into single services, using domain-driven design. Most of the work involved merging Go services into other Go services. I also rewrote some Python services in Go.
 
-I added Prometheus metrics and Grafana dashboards to my services and set alerts that I used on call. In Grafana and Metabase, we compared the week before release with the week after. Average memory use fell by 75 percent and average response time fell by 80 percent.
+I added Prometheus metrics and Grafana dashboards to my services and set alerts that I used on call. In Grafana and Metabase, we compared the week before release with the week after. Average memory use fell about 75 percent and average response time 80 percent.
 
 Figure: What changed after the services were merged
 | Measure | Before | After |
 | --- | --- | --- |
-| Services | 15+ services in scope | About 40% fewer to run |
 | Average memory use | Week before release | 75% lower in the week after |
 | Average response time | Week before release | 80% lower in the week after |
 
 ## What we measured
 
-The service count measured a different part of the work. While two versions run side by side, both still need resources and someone on call. I count a service as retired once its callers have moved and the old deployment is down.
+While two versions run side by side, both still need resources and someone on call. I count a service as retired once its callers have moved and the old deployment is down.
 
 ## When does a service still need its own deployment?
 
@@ -328,7 +327,7 @@ I would track whether AI reduces avoidable review cycles or helps find issues ea
     tags: ['Experimentation', 'Hashing', 'Platform design'],
     content: `At Cafe Bazaar, each service used to assign people to A/B tests its own way. The same person could get the test version in one service and the control version in another. Experiments leaked into each other.
 
-I built a shared hashing library that several teams used in more than five services. Each service hashed the user ID locally and took the remainder after dividing by 100. The remainder was the bucket number. Every service got the same number from 0 through 99 without a network call.
+I built a shared hashing library that several teams used across all Cafe Bazaar services. Each service hashed the user ID locally and took the remainder after dividing by 100. The remainder was the bucket number. Every service got the same number from 0 through 99 without a network call.
 
 Figure: Two services apply the same test to an example user
 | Step | Service A | Service B |
@@ -363,20 +362,22 @@ Assignment tells us who can see a treatment. To find out who actually saw it, I'
   },
   {
     id: 'wallet-transaction-success-at-cafe-bazaar',
-    title: 'What 99.99 percent meant for our wallet API',
-    excerpt: 'What counted as a successful wallet API response at Cafe Bazaar, and how I would track a payment through to confirmation.',
+    title: 'Following a wallet payment to the confirmation the customer sees',
+    excerpt: 'I designed the Cafe Bazaar wallet as a state machine. Here is how I would still track a payment through to the confirmation the customer sees.',
     publishedAt: '2026-12-02',
     tags: ['Payments', 'Reliability', 'Cafe Bazaar'],
-    content: `I owned architecture and reliability for the payment and wallet platform at Cafe Bazaar. I measured the rate in Grafana. Of all wallet API responses, 99.99 percent came back without a 5xx server error. A declined payment could still count if the API returned that decision without a server error.
+    content: `I designed the payment and wallet platform at Cafe Bazaar as a state machine, so invalid transitions could not happen and the system could recover from unexpected states. Support calls fell. That design did not answer a different question: whether the customer saw the result of a payment.
+
+A dashboard can count a response without a server error and still miss it. A declined payment could also count if the API returned that decision without a server error.
 
 A customer who taps Pay needs to know whether the money moved. Even if the wallet completes the payment, its reply can get lost on the way back to the phone. To measure that experience, I'd follow each payment through retries to the confirmation the customer sees.
 
-Figure: Which wallet requests made it into the success figure?
+Figure: Which wallet steps a server-side count can see
 | Step | What Grafana could tell us |
 | --- | --- |
 | Customer attempts a payment | An attempt on the phone alone did not enter the calculation. |
-| Wallet API returns an HTTP response | All observed API responses formed the denominator. |
-| Response has no 5xx server error | The Grafana dashboard counted these responses as successful. A decline could qualify. |
+| Wallet API returns an HTTP response | A dashboard counts these responses. |
+| Response has no 5xx server error | A dashboard can count these responses as successful. A decline could qualify. |
 | Customer sees confirmation | An API response could get lost on the way back. This step needed its own measurement. |
 
 ## Follow the intended payment
@@ -469,7 +470,7 @@ Over time, the regression set should reflect the failures the team has seen and 
     tags: ['Technical leadership', 'Product management', 'Delivery'],
     content: `At Alien Intellect, I led product direction and architecture for OKTAI. When we prepared a change for private beta, I had to decide what users should be able to do and what evidence would show the change was ready.
 
-I joined in July 2025, during my handover at Cafe Bazaar. In my next role, I want to agree on what success looks like in the first week and report progress while there is still time to act.
+I joined in July 2025. In my next role, I want to agree on what success looks like in the first week and report progress while there is still time to act.
 
 ## Agree on the first checkpoints
 
@@ -500,7 +501,7 @@ In one sprint report, I described what happened when we restarted the agent and 
 
 In a new team, I would ask who owns each decision and how I should surface a disagreement. I would also ask how the team handles a missed target. Those conversations are easier when the relationship is new and the work is calm. Then, if the scope or evidence changes later, we have a shared way to talk about it.
 
-The role ended in December 2026 and I am looking for my next Tech Lead or Senior Software Engineer role. I want the first week to end with a written agreement about what I own and how we will measure it. The first update should use that agreement, so people can see how the work is going and where I need their help.`,
+The role ended in December 2026 and I am looking for my next engineering manager, Tech Lead or Senior Software Engineer role. I want the first week to end with a written agreement about what I own and how we will measure it. The first update should use that agreement, so people can see how the work is going and where I need their help.`,
   },
   {
     id: 'one-misplaced-tab',
@@ -652,12 +653,12 @@ When I join a project, the contribution guide tells me how to send my patch. The
   },
   {
     id: 'teaching-golang-python-bootcamps',
-    title: 'Teaching Go and Python at Quera',
+    title: 'Teaching Go and Django at Quera',
     excerpt: 'What I look for in a programming exercise, from my time teaching software engineering at Quera.',
     originalPostDate: '2024-05-10',
-    tags: ['Teaching', 'Go', 'Python'],
+    tags: ['Teaching', 'Go', 'Django'],
     externalLink: 'https://www.linkedin.com/posts/mahdiakbarizarkesh_ahyaepaexagvahyaezahy-aekaetaewaeaaec-aesagpaeuaewaesaewagyahy-activity-7194732197956792322-eQMe',
-    content: `I taught at Quera's Go and Python bootcamps on behalf of Cafe Bazaar. The Go course covered the language fundamentals, testing and concurrency. The Python course focused on working with network infrastructure.
+    content: `I taught at Quera's Go and Django bootcamps on behalf of Cafe Bazaar. The Go course covered the language fundamentals, testing and concurrency. The Django course focused on working with network infrastructure.
 
 Figure: What I ask students to do before and after running a Go program
 | Step | Student does |

@@ -1,11 +1,16 @@
 import Image from 'next/image';
-import { pageMetadata } from '@/lib/metadata';
 import Link from 'next/link';
+import { Fragment } from 'react';
 import { ArrowRightIcon } from '@heroicons/react/24/outline';
+import { pageMetadata } from '@/lib/metadata';
 import { RESUME_PDF_PATH, SITE_CONFIG } from '@/lib/constants';
 import { HIGHLIGHTS, SKILL_CATEGORIES } from '@/lib/data/homepage';
+import { caseStudiesForSkill } from '@/lib/data/case-studies';
 
 export const metadata = pageMetadata('/', `${SITE_CONFIG.name} | ${SITE_CONFIG.title}`, SITE_CONFIG.description, 'profile');
+
+/** The two words of the role stay on one line when the heading wraps. */
+const heroTitle = SITE_CONFIG.title.replace('Hands-on Tech Lead', 'Hands-on\u00a0Tech Lead');
 
 export default function Home() {
   return (
@@ -15,11 +20,12 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-neutral-900">{SITE_CONFIG.name}</h1>
-              <p className="text-2xl md:text-3xl font-semibold gradient-text text-balance">{SITE_CONFIG.title}</p>
+              <p className="text-2xl md:text-3xl font-semibold gradient-text text-balance">{heroTitle}</p>
               <p className="text-lg md:text-xl text-neutral-600 max-w-2xl">
-                I lead engineering teams and write production code in Python and Go.
-                I have 7+ years in software engineering, from building backend services at Cafe Bazaar
-                to taking an AI agent platform to private beta at Alien Intellect.
+                I design systems for scale and still write the code, in Go and Python.
+                I have 7+ years in software engineering. At Cafe Bazaar, I built backend services that handled
+                10,000+ requests per second at peak. At Alien Intellect, I took an AI agent platform to private
+                beta and grew the engineering team from 2 to 11.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 pt-2">
                 <Link prefetch={false} href="/portfolio" className="inline-flex items-center justify-center px-8 py-4 bg-primary-600 text-white font-semibold rounded-xl hover:bg-primary-700 shadow-lg shadow-primary-600/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 min-h-[52px]">
@@ -30,9 +36,9 @@ export default function Home() {
                 </a>
               </div>
             </div>
-            <div className="relative flex justify-center lg:justify-end">
-              <div className="relative w-full max-w-xs aspect-square glass rounded-3xl overflow-hidden">
-                <Image src="/images/profile.webp" alt="Mahdi Akbari Zarkesh" width={640} height={640} priority sizes="(max-width: 1024px) 80vw, 320px" className="h-full w-full object-cover" />
+            <div className="relative flex justify-center lg:justify-end min-w-0">
+              <div className="relative w-full sm:max-w-sm md:max-w-md aspect-square rounded-[2rem] overflow-hidden bg-white ring-1 ring-neutral-200 shadow-xl shadow-primary-900/10">
+                <Image src="/images/profile.webp" alt="Mahdi Akbari Zarkesh" width={800} height={800} priority sizes="(max-width: 1024px) 80vw, 28rem" className="h-full w-full object-cover" />
               </div>
             </div>
           </div>
@@ -44,7 +50,7 @@ export default function Home() {
           <h2 id="selected-work-title" className="text-3xl md:text-4xl font-bold text-center mb-12 text-neutral-900">Selected work</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
             {HIGHLIGHTS.map((item) => (
-              <Link key={item.id} href={`/portfolio/#${item.caseStudyId}`} prefetch={false} className="glass rounded-2xl p-6 text-center hover:border-primary-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600">
+              <Link key={item.id} href={item.href} prefetch={false} className="glass rounded-2xl p-6 text-center hover:border-primary-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600">
                 <item.icon className="w-10 h-10 mx-auto mb-3 text-primary-600" aria-hidden="true" />
                 <p className="text-4xl font-bold text-primary-600 mb-3">{item.metric}</p>
                 <h3 className="text-sm font-semibold text-neutral-900 mb-1">{item.label}</h3>
@@ -58,15 +64,32 @@ export default function Home() {
       <section className="section bg-neutral-50" aria-labelledby="skills-title">
         <div className="container-custom">
           <h2 id="skills-title" className="text-4xl md:text-5xl font-bold mb-12 text-neutral-900 text-center">Engineering experience</h2>
+          <p className="max-w-2xl mx-auto -mt-8 mb-12 text-center text-neutral-600">
+            Each area links to the case study that shows it.
+          </p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {SKILL_CATEGORIES.map((category) => (
-              <section key={category.id} className="glass rounded-2xl p-6">
-                <h3 className="text-xl font-semibold mb-4 text-primary-600">{category.category}</h3>
-                <ul className="space-y-2">
-                  {category.skills.map((skill) => <li key={skill} className="flex items-start gap-2 text-neutral-700"><span aria-hidden="true" className="text-accent-500">✓</span>{skill}</li>)}
-                </ul>
-              </section>
-            ))}
+            {SKILL_CATEGORIES.map((category) => {
+              const evidence = caseStudiesForSkill(category.id as never);
+              return (
+                <section key={category.id} id={`skills-${category.id}`} className="glass rounded-2xl p-6 scroll-mt-24">
+                  <h3 className="text-xl font-semibold mb-4 text-primary-600">{category.category}</h3>
+                  <ul className="space-y-2">
+                    {category.skills.map((skill) => <li key={skill} className="flex items-start gap-2 text-neutral-700"><span aria-hidden="true" className="text-accent-500">✓</span>{skill}</li>)}
+                  </ul>
+                  {evidence.length > 0 && (
+                    <p className="mt-4 text-sm text-neutral-600">
+                      <span className="font-semibold text-neutral-900">In practice:</span>{' '}
+                      {evidence.map((study, index) => (
+                        <Fragment key={study.id}>
+                          {index > 0 && ' · '}
+                          <Link prefetch={false} href={`/portfolio/#${study.id}`} className="text-primary-700 underline underline-offset-4">{study.shortTitle}</Link>
+                        </Fragment>
+                      ))}
+                    </p>
+                  )}
+                </section>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -77,12 +100,13 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             <Link prefetch={false} href="/blog/unifying-production-ai-agent/" className="glass rounded-2xl p-8 hover:border-primary-600">
               <h3 className="text-xl font-bold text-primary-700">From five agent contexts to one</h3>
-              <p className="mt-3 text-neutral-700">Why I led the migration to a shared runtime and what it changed for users.</p>
+              <p className="mt-3 text-neutral-700">Why I led the rewrite to a shared runtime and what it changed for users.</p>
             </Link>
             <div className="glass rounded-2xl p-8">
               <h3 className="text-xl font-bold">More engineering notes</h3>
               <div className="mt-3 flex flex-wrap gap-4 text-primary-700 underline underline-offset-4">
                 <Link prefetch={false} href="/blog">Browse the blog</Link>
+                <Link prefetch={false} href="/research/#talks">Talks and teaching</Link>
                 <a href="https://t.me/mahdi_akbari_zarkesh">Telegram channel</a>
               </div>
             </div>
@@ -92,7 +116,7 @@ export default function Home() {
 
       <section className="section bg-primary-800 text-white">
         <div className="px-4 text-center max-w-3xl mx-auto space-y-6">
-          <h2 className="text-4xl md:text-5xl font-bold">Looking for a Technical Lead?</h2>
+          <h2 className="text-4xl md:text-5xl font-bold">Looking for an engineering manager or tech lead?</h2>
           <p className="text-xl opacity-90 leading-relaxed">Tell me what your team is building and where you need help.</p>
           <Link prefetch={false} href="/contact" className="inline-flex items-center justify-center px-8 py-4 bg-white text-primary-600 font-semibold rounded-xl hover:bg-neutral-100 min-h-[52px]">Contact me</Link>
         </div>

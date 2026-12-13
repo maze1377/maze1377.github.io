@@ -1,6 +1,7 @@
 import { ArrowRightIcon, ChartBarIcon, CodeBracketIcon, CogIcon, UserGroupIcon } from '@heroicons/react/24/outline';
 import Link from 'next/link';
 import { pageMetadata } from '@/lib/metadata';
+import { CaseStudyLinks } from '@/components/case-study-links';
 
 const title = 'Engineering roles and consulting | Mahdi Akbari Zarkesh';
 const description = 'I lead backend and AI product teams, build Go services, and take on short reviews of backend architecture or AI agent evals.';
@@ -8,25 +9,27 @@ export const metadata = pageMetadata('/services', title, description);
 const roles = [
   {
     id: 'tech-lead',
-    name: 'Technical Lead',
-    description: 'I lead backend and AI product teams and still write production code. I work with product and engineering to decide what to ship and agree on how to test it.',
+    name: 'Engineering Manager and Technical Lead',
+    description: 'I lead backend and AI product teams and still write production code. I work with product and engineering to decide what to ship, design it for scale and agree on how to test it.',
     work: [
-      'I plan migrations and define what we need to see in production before moving on.',
-      'I build teams through hiring, pairing and code review.',
+      'I plan service merges and define what we need to see in production before moving on.',
+      'I build teams through hiring, onboarding, pairing and code review.',
     ],
     icon: UserGroupIcon,
     color: 'primary',
+    caseStudies: ['oktai-agent-platform', 'engineering-team', 'agent-evals', 'service-consolidation'],
   },
   {
     id: 'senior-engineer',
     name: 'Senior Software Engineer',
-    description: 'I build and run Go services. At Cafe Bazaar, I designed a high-traffic update service and worked on payment and wallet reliability.',
+    description: 'I build and run Go services. At Cafe Bazaar, I designed a high-traffic update service and a payment and wallet platform.',
     work: [
       'I use production metrics to find bottlenecks and measure changes to caching and database queries.',
-      'I plan migrations and service consolidation so the team can keep serving users during the change.',
+      'I plan service merges so the team can keep serving users during the change.',
     ],
     icon: CodeBracketIcon,
     color: 'accent',
+    caseStudies: ['rps-architecture', 'payment-wallet-platform', 'app-details-resilience', 'spark-migration'],
   },
 ] as const;
 
@@ -36,12 +39,14 @@ const engagements = [
     name: 'Go backend architecture review',
     description: 'I review a Go service and its production metrics with your team. You get a written review of the main risks and a plan for testing the proposed change.',
     icon: CogIcon,
+    caseStudies: ['service-consolidation', 'rps-architecture'],
   },
   {
     id: 'agent-eval-review',
     name: 'AI agent and eval review',
     description: 'I review one agent workflow with your team. You get a list of failure cases and proposed evals to run before the next release.',
     icon: ChartBarIcon,
+    caseStudies: ['agent-evals', 'skill-factory'],
   },
 ] as const;
 
@@ -56,7 +61,7 @@ export default function ServicesPage() {
               Work with me
             </h1>
             <p className="text-xl md:text-2xl text-neutral-600">
-              I&apos;m looking for a Technical Lead role on a backend or AI product team.
+              I&apos;m looking for an engineering manager or technical lead role on a backend or AI product team.
               I also take on short architecture and evaluation reviews.
             </p>
           </div>
@@ -112,6 +117,7 @@ export default function ServicesPage() {
                       ))}
                     </ul>
                   </div>
+                  <CaseStudyLinks ids={role.caseStudies} />
                 </div>
               );
             })}
@@ -140,6 +146,7 @@ export default function ServicesPage() {
                   <p className="text-sm text-neutral-600">
                     {engagement.description}
                   </p>
+                  <CaseStudyLinks ids={engagement.caseStudies} />
                 </div>
               );
             })}
@@ -160,6 +167,7 @@ export default function ServicesPage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/contact"
+                prefetch={false}
                 className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary-600 hover:bg-primary-700 text-white font-semibold rounded-xl transition-colors"
               >
                 Contact me
@@ -167,6 +175,7 @@ export default function ServicesPage() {
               </Link>
               <Link
                 href="/portfolio"
+                prefetch={false}
                 className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white hover:bg-neutral-50 text-primary-600 font-semibold rounded-xl border-2 border-primary-600 transition-colors"
               >
                 Read case studies

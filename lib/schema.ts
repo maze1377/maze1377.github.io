@@ -18,7 +18,7 @@ export function getPersonSchema(): WithContext<Person> {
     url: canonicalUrl('/'),
     image: `${SITE_CONFIG.url}/images/profile.jpg`,
     jobTitle: [...SITE_CONFIG.roleTitles],
-    hasOccupation: { '@type': 'Occupation', name: 'Software engineer' },
+    hasOccupation: { '@type': 'Occupation', name: 'Engineering manager and technical lead' },
     alumniOf: [
       {
         '@type': 'EducationalOrganization',
@@ -35,14 +35,15 @@ export function getPersonSchema(): WithContext<Person> {
     ],
     description: SITE_CONFIG.description,
     knowsAbout: [
+      'Engineering Management',
       'Technical Leadership',
       'Code Review',
       'Go',
       'Python',
       'Distributed Systems',
-      'Service Consolidation',
+      'Domain-Driven Design',
       'A/B Testing',
-      'Payment and Wallet Reliability',
+      'Payment and Wallet Platforms',
       'PostgreSQL',
       'Redis',
       'Kafka',

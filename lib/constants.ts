@@ -2,15 +2,15 @@
  * Shared constants for the application
  */
 
-const roleTitles = ['Technical Lead', 'Senior Software Engineer'] as const;
+const roleTitles = ['Engineering Manager', 'Technical Lead'] as const;
 
 export const RESUME_PDF_PATH = '/Mahdi-Akbari-Zarkesh-Resume.pdf';
 
 export const SITE_CONFIG = {
   name: 'Mahdi Akbari Zarkesh',
   roleTitles,
-  title: `${roleTitles[0]} | AI Agents & Backend Systems`,
-  description: "Hands-on technical lead with 7+ years in software engineering. I build AI agents and backend systems in Python and Go and lead the teams that ship them.",
+  title: `${roleTitles[0]} | Hands-on Tech Lead | Distributed Systems & AI`,
+  description: "Engineering manager and hands-on tech lead with 7+ years in software engineering. I design systems for scale and still write the code, in Go and Python, for AI agent platforms and high-traffic backend services.",
   email: 'm_akbarizarkesh@yahoo.com',
   location: 'Tehran, Iran · Remote',
   url: process.env.NEXT_PUBLIC_SITE_URL || 'https://mahdiakbarizarkesh.ir',

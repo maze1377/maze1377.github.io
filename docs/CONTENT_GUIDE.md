@@ -2,10 +2,12 @@
 
 ## Career facts
 
-The site presents Mahdi's backend engineering work at Cafe Bazaar and technical leadership at Alien Intellect. Use the employment dates in `app/about/page.tsx`. July 2025 was the handover month when the roles overlapped.
+The site presents Mahdi's engineering management and hands-on technical leadership at Alien Intellect and his backend engineering work at Cafe Bazaar. Use the employment dates in `app/about/page.tsx`. The main resume (`public/Mahdi-Akbari-Zarkesh-Resume.pdf`, built in the `mahdi-ai` repo by `projects/build_resume_pdf.py`) is the source for every career claim on the site. Where a page disagrees with it, the resume wins.
 
-- At Cafe Bazaar he consolidated and rewrote 15+ services, leaving about 40 percent fewer services. Most changes merged services, including Go into Go. Some rewrites moved Python services to Go. Grafana and Metabase showed 75 percent lower memory use and 80 percent lower response time.
-- Several teams used his shared hashing library in more than five services. Each service computed a bucket from 0 through 99 locally. Ten bucket values represent 10 percent of the bucket space.
+Never on the site: service counts, a wallet success-rate figure, the power and internet outage story or the war (he tells that story in interviews only), the name of his third fintech venture, and a handover note between Cafe Bazaar and Alien Intellect.
+
+- At Cafe Bazaar he merged microservices that depended on each other in business terms into single services, using domain-driven design. Most merges joined Go services. Some rewrites moved Python services to Go. Average memory use fell about 75% and average response time 80%, measured over one week before and after release.
+- Several teams used his shared hashing library across all Cafe Bazaar services. Each service computed a bucket from 0 through 99 locally. Ten bucket values represent 10 percent of the bucket space.
 - Cafe Bazaar used Kafka in production for service events. He added Prometheus metrics, Grafana dashboards and alerts to his services and used them on call.
 - At Alien Intellect he wrote the review rules, set up an AI first pass before human review and trained junior engineers through reviews.
 - Attribute the 51M+ user base to the Cafe Bazaar platform and peak request rate to its update service. Report only the measures Mahdi has supplied. Where the scope, window or denominator is unknown, leave that detail open.
@@ -27,15 +29,23 @@ The hero and `lib/data/homepage.ts` show the target roles and selected work. Kee
 
 ### About and portfolio
 
-Use `app/about/page.tsx` for the employment timeline and `app/portfolio/page.tsx` for the case studies. Keep each result attached to its service and employer.
+Use `app/about/page.tsx` for the employment timeline. The case studies live once, in `lib/data/case-studies.ts`, and `app/portfolio/page.tsx` renders them. Keep each result attached to its service and employer.
+
+How the pages connect (13 Dec 2026):
+
+- Each case study names the skill categories it is evidence for (`skills`) and the case studies next to it (`related`). A skill id must be one of the ids in `lib/data/homepage.ts`. A case-study id that does not exist stops the build (`caseStudiesByIds`).
+- Home: every "Selected work" card (`href` in `HIGHLIGHTS`) and every skill card ("In practice") links to its case study.
+- Portfolio: each case study links to its skills on the home page, to its related case studies, to its employer in the About timeline and to its article.
+- About lists the case studies of each role. Services does the same for each role and each review. An article that belongs to a case study links back to it.
+- To add a case study, add one entry in `lib/data/case-studies.ts`, then add its id to the roles and skills it belongs to. Never copy a case study into a page.
 
 The employment timeline distinguishes three roles.
 
 1. Technical Product Manager, AI at Alien Intellect, July 2025 to December 2026.
-2. Software Engineer at Cafe Bazaar, September 2020 to August 2025.
+2. Software Engineer at Cafe Bazaar, September 2020 to July 2025.
 3. Software Engineer at Ferdowsi Cloud, October 2019 to September 2020.
 
-The update service handled 10,000+ requests per second at peak. Grafana counted wallet API responses without a 5xx error. They made up 99.99 percent of responses. The team that grew from 2 to 11 was at Alien Intellect.
+The update service handled 10,000+ requests per second at peak, with p99 latency under 70 ms and 99.9% uptime on the main endpoint. It processed data in memory, using pre-processing and distributed synchronization. He designed the payment and wallet platform as a state machine, so invalid transitions could not happen, the system recovered from unexpected states and support calls fell. He traced the ad-service failure with monitoring, Sentry and distributed tracing. The team that grew from 2 to 11 was at Alien Intellect, where his one-on-ones were monthly.
 
 ### Services
 
@@ -46,6 +56,17 @@ The current roles and consulting engagements are in `app/services/page.tsx`.
 Use the publisher records and author order linked in `app/research/page.tsx`. The academic rank belongs to the bachelor's degree at Ferdowsi University of Mashhad.
 
 The three papers appeared in Scientia Iranica, IEEE CPSAT and The Journal of Supercomputing. Mahdi was first author of the IEEE paper and second author on the other two.
+
+Talks and teaching live in `lib/data/talks.ts`. Each entry links to the article on this site that reports it, and the article links back. The wording follows the "Publications & talks" line of the main resume and his own LinkedIn posts:
+
+- "Cafe Bazaar's update service architecture" at the Sharif University Job Fair, November 2024 (article `bazaar-update-service-challenges`, case study `rps-architecture`).
+- "Governance Models for Open Source Projects" at Software Freedom Day, Mashhad, 2023 (article `software-freedom-day-mashhad`).
+- Teaching Django and Go at Quera bootcamps as a Cafe Bazaar instructor. He places it in his last year at Cafe Bazaar (13 Dec 2026); the card shows 2024 from the write-up date of 10 May 2024 (article `teaching-golang-python-bootcamps`).
+- The Education section carries his National Elite Foundation membership, 2018 to 2020 (from his July resume; his call of 13 Dec 2026: site only, never the resume).
+
+"Other things I have done" repeats one sentence from each of those articles and one from the About page. Add a line there only when an article on this site or the resume backs it.
+
+The certifications block lists the same items as "Certifications & languages" on the resume, with issuer names and no links.
 
 ### Contact Page (`/contact`)
 **Purpose**: Lead capture via mailto
@@ -126,7 +147,7 @@ The homepage links to the contact page and case studies. The contact form prepar
 
 ## Public discovery and resume
 
-The site sitemap includes the public resume PDF and all canonical HTML pages. Use the latest Technical Lead resume at the existing public PDF path. Keep the resume aligned with the About and Portfolio pages and verify that its text and links extract correctly.
+The site sitemap includes the public resume PDF and all canonical HTML pages. Use the latest main resume (Engineering Manager | Hands-on Tech Lead | Distributed Systems & AI) at the existing public PDF path. Keep the resume aligned with the About and Portfolio pages and verify that its text and links extract correctly.
 
 The static `/llms.txt` route points to the main profile, case studies, publications and selected articles. Update its selection when adding a stronger source. Link to the canonical HTML pages for citations. `robots.txt` signals search and AI-answer use and excludes Cloudflare utility routes from crawling.
 
@@ -148,4 +169,4 @@ See [`BLOG_GUIDE.md`](./BLOG_GUIDE.md) for detailed blogging instructions.
 
 Check the biography, metadata and structured data against the same career facts. Verify paper titles and author order against the publication records.
 
-**Career facts reviewed December 2, 2026.**
+**Career facts reviewed December 13, 2026, against the main resume.**

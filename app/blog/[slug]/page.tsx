@@ -5,6 +5,8 @@ import { SITE_CONFIG } from '@/lib/constants';
 import { BLOG_POSTS, estimatedReadTime } from '@/lib/data/blog';
 import { getBlogPostingSchema } from '@/lib/schema';
 import { pageMetadata } from '@/lib/metadata';
+import { caseStudyForArticle } from '@/lib/data/case-studies';
+import { talkForArticle } from '@/lib/data/talks';
 import { ArticleBody } from '../article-body';
 import { PostDate } from '../post-date';
 
@@ -35,6 +37,8 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
 
 export default async function ArticlePage({ params }: ArticlePageProps) {
   const post = await getPost(params);
+  const caseStudy = caseStudyForArticle(post.id);
+  const talk = talkForArticle(post.id);
 
   return (
     <div className="section container-custom">
@@ -61,6 +65,26 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               Original post on LinkedIn
             </a>
           </p>
+        )}
+        {(caseStudy || talk) && (
+          <nav aria-label="Related pages" className="mt-6 space-y-2 text-sm">
+            {caseStudy && (
+              <p>
+                <span className="font-semibold text-neutral-900">Case study:</span>{' '}
+                <Link prefetch={false} href={`/portfolio/#${caseStudy.id}`} className="font-medium text-primary-700 underline underline-offset-4">
+                  {caseStudy.title}
+                </Link>
+              </p>
+            )}
+            {talk && (
+              <p>
+                <span className="font-semibold text-neutral-900">More talks and teaching:</span>{' '}
+                <Link prefetch={false} href="/research/#talks" className="font-medium text-primary-700 underline underline-offset-4">
+                  Research page
+                </Link>
+              </p>
+            )}
+          </nav>
         )}
       </article>
     </div>

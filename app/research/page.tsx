@@ -1,9 +1,19 @@
-import { AcademicCapIcon, ArrowTopRightOnSquareIcon } from '@heroicons/react/24/outline';
+import Link from 'next/link';
+import { AcademicCapIcon, ArrowTopRightOnSquareIcon, TicketIcon, TrophyIcon } from '@heroicons/react/24/outline';
 import { pageMetadata } from '@/lib/metadata';
+import { TALKS, talkCaseStudy } from '@/lib/data/talks';
 
-const title = 'Research and publications | Mahdi Akbari Zarkesh';
-const description = 'My three publications cover blockchain for healthcare data and energy-aware scheduling in fog computing.';
+const title = 'Research, talks and teaching | Mahdi Akbari Zarkesh';
+const description = 'My three publications cover blockchain for healthcare data and energy-aware scheduling in fog computing. I also spoke at the Sharif University Job Fair and at Software Freedom Day, and taught Django and Go at Quera.';
 export const metadata = pageMetadata('/research', title, description);
+
+const pageLinks = [
+  { href: '#publications', label: 'Published papers' },
+  { href: '#talks', label: 'Talks and teaching' },
+  { href: '#education', label: 'Education and honors' },
+  { href: '#certifications', label: 'Certifications' },
+];
+
 const publications = [
   {
     doi: '10.24200/sci.2025.66018.9798',
@@ -40,6 +50,38 @@ const publications = [
   },
 ] as const;
 
+/** Same list as "Certifications & languages" on the resume. */
+const certifications = [
+  { name: 'Google Cloud', detail: 'Fundamentals, Foundation, Core Services, Scaling and Automation' },
+  { name: 'Product Management', detail: 'Bozhan' },
+  { name: 'Teamwork Skills', detail: 'University of Colorado Boulder' },
+  { name: 'Ethical Hacking', detail: 'Maktabkhooneh' },
+  { name: 'English', detail: 'Professional working proficiency' },
+  { name: 'Persian', detail: 'Native' },
+] as const;
+
+/** Things outside my two main roles. Each sentence comes from an article on this site or from the About page. */
+const otherWork = [
+  {
+    id: 'linux-user-group',
+    text: 'I helped organize the Ferdowsi Linux User Group.',
+    href: '/blog/software-freedom-day-mashhad/',
+    linkLabel: 'The talk I gave there',
+  },
+  {
+    id: 'earlier-teaching',
+    text: 'Before Quera, I taught in schools, vocational classes and private lessons.',
+    href: '/blog/teaching-golang-python-bootcamps/',
+    linkLabel: 'How I teach now',
+  },
+  {
+    id: 'startups',
+    text: 'I founded three fintech startups and advised early-stage startups part-time from April 2023 to July 2025.',
+    href: '/about/#experience',
+    linkLabel: 'About page',
+  },
+] as const;
+
 export default function ResearchPage() {
   return (
     <div className="min-h-screen">
@@ -48,17 +90,23 @@ export default function ResearchPage() {
         <div className="container-custom">
           <div className="max-w-4xl mx-auto text-center space-y-6">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-neutral-900">
-              Research and publications
+              Research, talks and teaching
             </h1>
             <p className="text-xl md:text-2xl text-neutral-600">
-              I studied how to protect healthcare data and reduce energy use in fog computing.
+              I published on blockchain for healthcare data and on energy-aware scheduling in fog computing.
+              I also give talks and teach Django and Go.
             </p>
+            <nav aria-label="On this page">
+              <ul className="flex flex-wrap justify-center gap-x-5 gap-y-3 text-sm font-medium text-primary-700 underline underline-offset-4">
+                {pageLinks.map(({ href, label }) => <li key={href}><a href={href}>{label}</a></li>)}
+              </ul>
+            </nav>
           </div>
         </div>
       </section>
 
       {/* Publications */}
-      <section className="section bg-neutral-50">
+      <section id="publications" className="section bg-neutral-50 scroll-mt-24">
         <div className="container-custom">
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-neutral-900">
             Published papers
@@ -120,12 +168,68 @@ export default function ResearchPage() {
         </div>
       </section>
 
+      {/* Talks and teaching */}
+      <section id="talks" className="section scroll-mt-24">
+        <div className="container-custom">
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-neutral-900">
+            Talks and teaching
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            {TALKS.map((talk) => {
+              const Icon = talk.icon;
+              const study = talkCaseStudy(talk);
+              return (
+                <article key={talk.id} className="glass rounded-3xl p-6 md:p-8 flex flex-col">
+                  <div className="flex items-center gap-3 mb-5">
+                    <span className="w-12 h-12 rounded-2xl bg-primary-100 text-primary-600 flex items-center justify-center flex-shrink-0">
+                      <Icon className="w-6 h-6" aria-hidden="true" />
+                    </span>
+                    <p className="text-sm font-medium text-neutral-500">
+                      {talk.when ? `${talk.kind} · ${talk.when}` : talk.kind}
+                    </p>
+                  </div>
+                  <h3 className="text-xl font-bold text-neutral-900 mb-2">
+                    {talk.title}
+                  </h3>
+                  <p className="text-primary-700 font-medium mb-3">{talk.event}</p>
+                  <p className="mb-6 flex-1 text-neutral-600 leading-relaxed">{talk.summary}</p>
+                  <div className="space-y-2 text-sm font-medium">
+                    <Link prefetch={false} href={`/blog/${talk.articleId}/`} className="block text-primary-700 underline underline-offset-4">
+                      Read the write-up
+                    </Link>
+                    {study && (
+                      <Link prefetch={false} href={`/portfolio/#${study.id}`} className="block text-primary-700 underline underline-offset-4">
+                        The case study behind the talk
+                      </Link>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          <h3 className="text-2xl font-bold text-center mt-16 mb-8 text-neutral-900">
+            Other things I have done
+          </h3>
+          <ul className="max-w-4xl mx-auto space-y-4">
+            {otherWork.map((item) => (
+              <li key={item.id} className="glass rounded-2xl p-5 md:p-6 text-neutral-600">
+                {item.text}{' '}
+                <Link prefetch={false} href={item.href} className="text-primary-700 underline underline-offset-4">
+                  {item.linkLabel}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* Education */}
-      <section id="education" className="section scroll-mt-24">
+      <section id="education" className="section bg-neutral-50 scroll-mt-24">
         <div className="container-custom">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-neutral-900">
-              Education
+              Education and honors
             </h2>
             <div className="space-y-8">
               <div className="glass rounded-2xl p-8">
@@ -161,7 +265,39 @@ export default function ResearchPage() {
                   <strong>Ranked 1st of 200</strong> in my graduating class.
                 </p>
               </div>
+
+              <div className="glass rounded-2xl p-8">
+                <div className="flex items-start gap-4 mb-4">
+                  <TrophyIcon className="w-8 h-8 text-primary-600 flex-shrink-0" />
+                  <div>
+                    <h3 className="text-2xl font-bold text-neutral-900 mb-1">
+                      National Elite Foundation
+                    </h3>
+                    <p className="text-lg text-primary-600">Member · 2018 to 2020</p>
+                  </div>
+                </div>
+              </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Certifications */}
+      <section id="certifications" className="section scroll-mt-24">
+        <div className="container-custom">
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-neutral-900">
+            Certifications and languages
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-4xl mx-auto">
+            {certifications.map(({ name, detail }) => (
+              <div key={name} className="glass rounded-2xl p-5 flex items-start gap-3">
+                <TicketIcon className="w-6 h-6 text-primary-600 mt-1 flex-shrink-0" aria-hidden="true" />
+                <div>
+                  <h3 className="font-semibold text-neutral-900">{name}</h3>
+                  <p className="text-sm text-neutral-600">{detail}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

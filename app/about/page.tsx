@@ -3,8 +3,10 @@ import Link from 'next/link';
 import { pageMetadata } from '@/lib/metadata';
 import { getProfilePageSchema } from '@/lib/schema';
 import { RESUME_PDF_PATH, SITE_CONFIG } from '@/lib/constants';
+import { caseStudiesForCompany } from '@/lib/data/case-studies';
+import { CaseStudyLinks } from '@/components/case-study-links';
 
-const title = 'About Mahdi Akbari Zarkesh | Technical Lead';
+const title = 'About Mahdi Akbari Zarkesh | Engineering Manager | Hands-on Tech Lead';
 const description = 'How I led the OKTAI agent platform and grew the engineering team at Alien Intellect, with earlier work in Go and Python at Cafe Bazaar.';
 
 export const metadata = pageMetadata('/about', title, description, 'profile');
@@ -12,18 +14,18 @@ const timeline = [
   {
     id: 'alien-intellect',
     year: 'Jul 2025 to Dec 2026',
-    role: 'Technical Product Manager, AI (Technical Lead, Agent Platform)',
+    role: 'Technical Product Manager, AI',
     company: 'Alien Intellect',
-    description: 'I shipped OKTAI to private beta on schedule after adjusting the release plan around power and internet outages. I owned the roadmap and architecture and grew the engineering team from 2 to 11 in one year.',
+    description: 'I shipped OKTAI to private beta on schedule. I owned the roadmap and architecture and grew the engineering team from 2 to 11 in one year.',
     icon: RocketLaunchIcon,
     color: 'primary',
   },
   {
     id: 'cafe-bazaar',
-    year: 'Sep 2020 to Aug 2025',
+    year: 'Sep 2020 to Jul 2025',
     role: 'Software Engineer',
     company: 'Cafe Bazaar',
-    description: 'I designed the Go app update endpoint and owned the architecture and reliability of the payment and wallet platform. I handed over my Cafe Bazaar work after joining Alien Intellect in July 2025.',
+    description: 'I designed the Go service for app updates and device compatibility, and the payment and wallet platform as a state machine.',
     icon: BriefcaseIcon,
     color: 'accent',
   },
@@ -44,12 +46,16 @@ const achievements = [
     icon: RocketLaunchIcon,
     title: '10,000+ requests per second',
     description: 'The Cafe Bazaar update service I designed handled that load at peak.',
+    href: '/portfolio/#rps-architecture',
+    linkLabel: 'Update service case study',
   },
   {
     id: 'teaching',
     icon: UserGroupIcon,
-    title: 'Teaching Go and Python',
+    title: 'Teaching Django and Go',
     description: 'I taught working engineers at Quera while I was at Cafe Bazaar.',
+    href: '/research/#talks',
+    linkLabel: 'Talks and teaching',
   },
   {
     id: 'education',
@@ -57,6 +63,7 @@ const achievements = [
     title: 'Ranked 1st of 200',
     description: "B.Sc. in Computer Engineering at Ferdowsi University of Mashhad. M.Sc. in Computer Engineering at Sharif University of Technology.",
     href: '/research/#education',
+    linkLabel: 'Education and thesis',
   },
 ] as const;
 
@@ -77,19 +84,28 @@ export default function AboutPage() {
               About {SITE_CONFIG.name}
             </h1>
             <p className="text-xl md:text-2xl text-neutral-600">
-              Technical Lead with 7+ years in software engineering, building AI agents and backend systems in Python and Go.
+              Engineering manager and hands-on tech lead with 7+ years in software engineering, building AI agents and distributed backend systems in Python and Go.
             </p>
-            <a href={RESUME_PDF_PATH} className="inline-block font-medium text-primary-700 underline underline-offset-4">
-              Download resume (PDF)
-            </a>
+            <p className="flex flex-wrap justify-center gap-x-5 gap-y-2 font-medium">
+              <a href={RESUME_PDF_PATH} className="text-primary-700 underline underline-offset-4">
+                Download resume (PDF)
+              </a>
+              <Link prefetch={false} href="/portfolio/" className="text-primary-700 underline underline-offset-4">
+                Case studies
+              </Link>
+              <Link prefetch={false} href="/research/#talks" className="text-primary-700 underline underline-offset-4">
+                Talks and teaching
+              </Link>
+            </p>
             <div className="prose prose-lg mx-auto text-left space-y-4">
               <p>
                 At Alien Intellect, handoffs between five agent contexts made it hard for OKTAI to keep
-                track of a user&apos;s task. I led a one-month move to a{' '}
+                track of a user&apos;s task. In one month, I led the AI team through a{' '}
                 <Link href="/blog/unifying-production-ai-agent/" className="text-primary-700 underline">
-                  shared Claude Agent SDK runtime
+                  full rewrite of the agent service
                 </Link>{' '}
-                and wrote the Python code for persistent memory and document retrieval with citations.
+                on the Claude Agent SDK. I built persistent agent memory and retrieval-augmented generation (RAG),
+                so users could carry context across chats and check answers against their documents.
               </p>
               <p>
                 Before that, I spent five years at Cafe Bazaar building services for a platform with 51M+
@@ -111,8 +127,11 @@ export default function AboutPage() {
             <div className="space-y-8">
               {timeline.map((item, index) => {
                 const Icon = item.icon;
+                const caseStudyIds = item.id === 'ferdowsi-cloud'
+                  ? []
+                  : caseStudiesForCompany(item.id).map(({ id }) => id);
                 return (
-                  <div key={item.id} className="relative pl-8 md:pl-12">
+                  <div key={item.id} id={item.id} className="relative pl-8 md:pl-12 scroll-mt-24">
                     {/* Timeline line */}
                     {index !== timeline.length - 1 && (
                       <div className="absolute left-[19px] md:left-[27px] top-12 bottom-0 w-0.5 bg-neutral-200" />
@@ -144,6 +163,7 @@ export default function AboutPage() {
                         </span>
                       </div>
                       <p className="text-neutral-600">{item.description}</p>
+                      <CaseStudyLinks ids={caseStudyIds} label="Case studies from this role" />
                     </div>
                   </div>
                 );
@@ -152,8 +172,8 @@ export default function AboutPage() {
             <div className="mt-10 space-y-3">
               <h3 className="text-xl font-bold text-neutral-900">Startup projects and advisory work</h3>
               <p className="text-neutral-600">
-                I started two stock-market ventures. One focused on submitting orders at market open,
-                the other on copy trading. From April 2023 to July 2025, I also advised early-stage startups
+                I founded three fintech startups. Two were stock-market ventures: one focused on submitting orders
+                at market open, the other on copy trading. From April 2023 to July 2025, I also advised early-stage startups
                 part-time on what to build first and how to design software they could extend.
               </p>
             </div>
@@ -177,11 +197,9 @@ export default function AboutPage() {
                     {item.title}
                   </h3>
                   <p className="text-neutral-600">{item.description}</p>
-                  {'href' in item && (
-                    <Link href={item.href} className="mt-3 inline-block text-primary-700 underline underline-offset-4">
-                      Education and thesis
-                    </Link>
-                  )}
+                  <Link prefetch={false} href={item.href} className="mt-3 inline-block text-primary-700 underline underline-offset-4">
+                    {item.linkLabel}
+                  </Link>
                 </div>
               );
             })}
@@ -207,6 +225,14 @@ export default function AboutPage() {
                   At Alien Intellect, I wrote regression tests and used production eval results to decide
                   when an agent change was ready.
                 </p>
+                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+                  <Link prefetch={false} href="/portfolio/#agent-evals" className="text-primary-700 underline underline-offset-4">
+                    Agent evals case study
+                  </Link>
+                  <Link prefetch={false} href="/portfolio/#service-consolidation" className="text-primary-700 underline underline-offset-4">
+                    Service merges case study
+                  </Link>
+                </div>
               </div>
 
               <div className="glass rounded-2xl p-8">
@@ -218,6 +244,11 @@ export default function AboutPage() {
                   A new engineer had a buddy, an architecture walkthrough and a scoped ticket in the first week.
                   I used pairing and reviews to help engineers learn the system.
                 </p>
+                <div className="mt-4 text-sm">
+                  <Link prefetch={false} href="/portfolio/#engineering-team" className="text-primary-700 underline underline-offset-4">
+                    Team growth case study
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
@@ -231,7 +262,8 @@ export default function AboutPage() {
               My next role
             </h2>
             <p className="text-xl text-neutral-600">
-              I&apos;m looking for a Technical Lead role on a backend or AI product team.
+              I&apos;m looking for an engineering manager or technical lead role on a backend or AI product team.
+              I want to decide what to build, design it for scale and still write code.
               I&apos;m also open to senior backend roles in Go.
             </p>
           </div>

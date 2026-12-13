@@ -84,7 +84,7 @@ The [content guide](./CONTENT_GUIDE.md) records Mahdi's confirmed career facts. 
 
 This landing page serves as:
 1. **Professional Portfolio** - Showcasing real-world impact with measurable results
-2. **Personal Brand** - Backend engineer and technical lead
+2. **Personal Brand** - Engineering manager and hands-on technical lead
 3. **Lead Generation** - Consulting and full-time opportunities
 4. **Expertise Demonstration** - Technical and product leadership capabilities
 5. **Academic Credentials** - Published research and top-tier education
@@ -96,7 +96,7 @@ This landing page serves as:
 1. **Startups** seeking 0→1 product leadership
 2. **Growth-stage companies** needing scalability expertise
 3. **AI companies** building multi-agent systems
-4. **Recruiters** for technical lead and senior engineering roles
+4. **Recruiters** for engineering manager, technical lead and senior engineering roles
 5. **Search engines** for professional discovery and SEO
 
 ---
@@ -104,20 +104,20 @@ This landing page serves as:
 ## Site Sections
 
 ### 1. Home (`/`)
-- Hero with professional introduction
-- Selected work at Cafe Bazaar and Alien Intellect
-- Technical expertise (6 categories)
+- Hero with professional introduction and photo
+- Selected work (6 cards, each linking to its case study)
+- Technical expertise (6 categories, each linking to its case studies)
 - Call-to-actions
 
 ### 2. About (`/about`)
-- Employment timeline
+- Employment timeline (each role lists its case studies)
 - Academic background
 - Key achievements
 - Philosophy & approach
 - Beyond technology
 
 ### 3. Portfolio (`/portfolio`)
-- 7 case studies with measurable impact
+- 12 case studies with measurable impact, each linking to its skills, related case studies and article
 - Technologies used
 - Results and metrics
 - From alienintellect.ai and Cafe Bazaar
@@ -125,12 +125,14 @@ This landing page serves as:
 ### 4. Services (`/services`)
 - Full-time engineering roles
 - Short reviews of backend architecture and agent evaluations
+- Case studies behind each role
 
 ### 5. Research (`/research`)
 - Three academic publications
 - Springer, Scientia Iranica, IEEE
-- Research focus areas
-- Academic background details
+- Talks and teaching
+- Academic background and honors (National Elite Foundation)
+- Certifications and languages
 
 ### 6. Blog (`/blog`)
 - Technical articles and insights
@@ -182,9 +184,8 @@ This landing page serves as:
 - ✅ Accessibility (WCAG 2.2 AA)
 
 ### Performance
-- ✅ 148 KB homepage (first load, -8% after optimization)
-- ✅ 102-106 KB other pages (first load)
-- ✅ Static generation (13 pages)
+- ✅ 125 kB first-load JS on the homepage, 120 kB on other pages (Next build report, 13 Dec 2026)
+- ✅ Static generation (32 pages)
 - ✅ Optimized bundles (zero bloat)
 - ✅ Fast build times (~10s clean build)
 - ✅ Core Web Vitals optimized
@@ -221,9 +222,9 @@ This landing page serves as:
 │   ├── layout.tsx                # Root layout
 │   ├── globals.css               # Global styles
 │   ├── about/page.tsx            # About page
-│   ├── portfolio/page.tsx        # Portfolio
+│   ├── portfolio/page.tsx        # Portfolio (renders lib/data/case-studies.ts)
 │   ├── services/page.tsx         # Services
-│   ├── research/page.tsx         # Research
+│   ├── research/page.tsx         # Research, talks and teaching
 │   ├── blog/page.tsx             # Blog
 │   ├── contact/                  # Contact (mailto)
 │   │   ├── page.tsx
@@ -235,12 +236,15 @@ This landing page serves as:
 │   └── sitemap.ts                # Dynamic sitemap
 ├── components/                   # React components
 │   ├── header.tsx                # Navigation
-│   └── footer.tsx                # Footer
+│   ├── footer.tsx                # Footer
+│   └── case-study-links.tsx      # One labelled line of case-study links
 ├── lib/                          # Utilities & data
 │   ├── constants.ts              # Site config
 │   ├── schema.ts                 # Schema.org structured data
 │   └── data/
-│       ├── homepage.ts           # Homepage content
+│       ├── homepage.ts           # Homepage content (highlights, skill categories)
+│       ├── case-studies.ts        # The case studies and their links
+│       ├── talks.ts               # Talks and teaching
 │       └── blog.ts               # Blog posts
 ├── public/                       # Static assets
 │   ├── images/
@@ -388,7 +392,7 @@ git push origin main
 - ✅ All unnecessary files removed
 - ✅ Updated with accurate information
 - ✅ alienintellect.ai company name
-- ✅ Python-first language stack
+- ✅ Go and Python language stack
 - ✅ Top 1% academic positioning
 - ✅ Correct university attributions
 - ✅ Updated service durations
