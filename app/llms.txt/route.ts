@@ -18,7 +18,7 @@ export function GET() {
   const content = [
     `# ${SITE_CONFIG.name}`,
     '',
-    '> Engineering manager and hands-on tech lead with 7+ years in software engineering, building AI agents and distributed backend systems in Python and Go.',
+    `> ${SITE_CONFIG.description}`,
     '',
     '## Profile and work',
     '',

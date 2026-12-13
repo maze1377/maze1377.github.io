@@ -41,8 +41,8 @@ export default function ContactPage() {
               Contact me
             </h1>
             <p className="text-xl md:text-2xl text-neutral-600">
-              Hiring an engineering manager or technical lead for a backend or AI team? Send me the role and tell me what
-              you&apos;re building. I&apos;m also open to senior Go roles and short reviews.
+              I&apos;m open to engineering manager and tech lead roles on backend or AI teams, senior Go roles
+              and short technical reviews.
             </p>
           </div>
         </div>

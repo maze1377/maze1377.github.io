@@ -16,7 +16,7 @@ const timeline = [
     year: 'Jul 2025 to Dec 2026',
     role: 'Technical Product Manager, AI',
     company: 'Alien Intellect',
-    description: 'I shipped OKTAI to private beta on schedule. I owned the roadmap and architecture and grew the engineering team from 2 to 11 in one year.',
+    description: 'I led OKTAI to private beta and managed the whole team as engineering grew from 2 to 11 in one year.',
     icon: RocketLaunchIcon,
     color: 'primary',
   },
@@ -25,7 +25,7 @@ const timeline = [
     year: 'Sep 2020 to Jul 2025',
     role: 'Software Engineer',
     company: 'Cafe Bazaar',
-    description: 'I designed the Go service for app updates and device compatibility, and the payment and wallet platform as a state machine.',
+    description: 'I built the Go service that finds an app update that will run on your phone. I also designed the shared A/B testing system and the state machine behind payments and wallets.',
     icon: BriefcaseIcon,
     color: 'accent',
   },
@@ -84,7 +84,7 @@ export default function AboutPage() {
               About {SITE_CONFIG.name}
             </h1>
             <p className="text-xl md:text-2xl text-neutral-600">
-              Engineering manager and hands-on tech lead with 7+ years in software engineering, building AI agents and distributed backend systems in Python and Go.
+              I like working out what’s worth building and staying close enough to the code to help the team ship it.
             </p>
             <p className="flex flex-wrap justify-center gap-x-5 gap-y-2 font-medium">
               <a href={RESUME_PDF_PATH} className="text-primary-700 underline underline-offset-4">
@@ -99,18 +99,20 @@ export default function AboutPage() {
             </p>
             <div className="prose prose-lg mx-auto text-left space-y-4">
               <p>
-                At Alien Intellect, handoffs between five agent contexts made it hard for OKTAI to keep
-                track of a user&apos;s task. In one month, I led the AI team through a{' '}
+                At Alien Intellect, users told us they wanted to describe a task once and have OKTAI handle
+                the steps. We shifted the roadmap from a dashboard to an agent. The original system split work
+                across five contexts. I led a{' '}
                 <Link href="/blog/unifying-production-ai-agent/" className="text-primary-700 underline">
-                  full rewrite of the agent service
+                  month-long rewrite of the agent service
                 </Link>{' '}
-                on the Claude Agent SDK. I built persistent agent memory and retrieval-augmented generation (RAG),
-                so users could carry context across chats and check answers against their documents.
+                on the Claude Agent SDK. I built memory and document retrieval so users could pick up where
+                they left off and check the agent&apos;s answers against their documents.
               </p>
               <p>
-                Before that, I spent five years at Cafe Bazaar building services for a platform with 51M+
-                users. Being on call shaped how I design systems. I want to know what users will see when
-                a dependency fails and what signals the team will have to diagnose it.
+                I learned to think about failure while on call at Cafe Bazaar, where the marketplace served
+                51 million users. When I built the app-details backend, I used a circuit breaker so people
+                could still open an app page if the ad service failed. I want the team to know what a user
+                will see when something breaks and where to look for the cause.
               </p>
             </div>
           </div>
@@ -240,9 +242,9 @@ export default function AboutPage() {
                   Help engineers take ownership
                 </h3>
                 <p className="text-neutral-600 leading-relaxed">
-                  As the Alien Intellect team grew, I wrote the hiring rubric and set up onboarding and code review.
-                  A new engineer had a buddy, an architecture walkthrough and a scoped ticket in the first week.
-                  I used pairing and reviews to help engineers learn the system.
+                  A new engineer at Alien Intellect got a mentor, a walkthrough of the system and a real
+                  assignment in the first week. I held monthly one-on-ones with everyone and used pairing
+                  and code reviews to help people get comfortable working in the codebase.
                 </p>
                 <div className="mt-4 text-sm">
                   <Link prefetch={false} href="/portfolio/#engineering-team" className="text-primary-700 underline underline-offset-4">

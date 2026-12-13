@@ -10,7 +10,7 @@ const roles = [
   {
     id: 'tech-lead',
     name: 'Engineering Manager and Technical Lead',
-    description: 'I lead backend and AI product teams and still write production code. I work with product and engineering to decide what to ship, design it for scale and agree on how to test it.',
+    description: 'I work with the team to decide what to ship and how we’ll know it works. I stay involved in the design, write code with engineers and check what happens in production.',
     work: [
       'I plan service merges and define what we need to see in production before moving on.',
       'I build teams through hiring, onboarding, pairing and code review.',

@@ -7,10 +7,9 @@ import { RESUME_PDF_PATH, SITE_CONFIG } from '@/lib/constants';
 import { HIGHLIGHTS, SKILL_CATEGORIES } from '@/lib/data/homepage';
 import { caseStudiesForSkill } from '@/lib/data/case-studies';
 
-export const metadata = pageMetadata('/', `${SITE_CONFIG.name} | ${SITE_CONFIG.title}`, SITE_CONFIG.description, 'profile');
+export const metadata = pageMetadata('/', `${SITE_CONFIG.name} | Engineering Manager & Tech Lead`, SITE_CONFIG.description, 'profile');
 
-/** The two words of the role stay on one line when the heading wraps. */
-const heroTitle = SITE_CONFIG.title.replace('Hands-on Tech Lead', 'Hands-on\u00a0Tech Lead');
+const heroTitle = SITE_CONFIG.title.replace('Hands-on Tech Lead', 'Hands-on\u00a0Tech\u00a0Lead');
 
 export default function Home() {
   return (
@@ -22,10 +21,9 @@ export default function Home() {
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-neutral-900">{SITE_CONFIG.name}</h1>
               <p className="text-2xl md:text-3xl font-semibold gradient-text text-balance">{heroTitle}</p>
               <p className="text-lg md:text-xl text-neutral-600 max-w-2xl">
-                I design systems for scale and still write the code, in Go and Python.
-                I have 7+ years in software engineering. At Cafe Bazaar, I built backend services that handled
-                10,000+ requests per second at peak. At Alien Intellect, I took an AI agent platform to private
-                beta and grew the engineering team from 2 to 11.
+                I lead engineering teams and write code alongside them in Go and Python. At Alien Intellect,
+                I grew engineering from 2 to 11 and led an AI agent platform to private beta. At Cafe Bazaar,
+                I built an update service that handled 10,000+ requests per second at peak.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 pt-2">
                 <Link prefetch={false} href="/portfolio" className="inline-flex items-center justify-center px-8 py-4 bg-primary-600 text-white font-semibold rounded-xl hover:bg-primary-700 shadow-lg shadow-primary-600/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 min-h-[52px]">
@@ -64,9 +62,6 @@ export default function Home() {
       <section className="section bg-neutral-50" aria-labelledby="skills-title">
         <div className="container-custom">
           <h2 id="skills-title" className="text-4xl md:text-5xl font-bold mb-12 text-neutral-900 text-center">Engineering experience</h2>
-          <p className="max-w-2xl mx-auto -mt-8 mb-12 text-center text-neutral-600">
-            Each area links to the case study that shows it.
-          </p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {SKILL_CATEGORIES.map((category) => {
               const evidence = caseStudiesForSkill(category.id as never);
