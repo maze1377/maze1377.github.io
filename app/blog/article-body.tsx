@@ -97,7 +97,7 @@ export function ArticleBody({ content }: { content: string }) {
           const [fence, ...lines] = block.split('\n');
           const language = fence?.slice(3).trim();
           return (
-            <pre key={index} className="overflow-x-auto rounded-lg border border-neutral-200 bg-neutral-50 p-4 text-sm leading-6 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100">
+            <pre key={index} className="overflow-x-auto rounded-lg border border-neutral-200 bg-neutral-50 p-4 text-sm leading-6">
               <code className={language ? `language-${language}` : undefined}>
                 {lines.slice(0, -1).join('\n')}
               </code>

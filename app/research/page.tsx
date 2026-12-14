@@ -256,7 +256,7 @@ export default function ResearchPage() {
                     <h3 className="text-2xl font-bold text-neutral-900 mb-1">
                       B.Sc. in Computer Engineering
                     </h3>
-                    <p className="text-lg text-accent-600">
+                    <p className="text-lg text-accent-700">
                       Ferdowsi University of Mashhad · 2017 to 2021
                     </p>
                   </div>

@@ -1,10 +1,11 @@
 import type { BlogPost } from './data/blog';
 import { canonicalUrl } from './metadata';
 import type { Person, ProfilePage, WithContext, WebSite, BlogPosting } from 'schema-dts';
-import { SITE_CONFIG, SOCIAL_LINKS } from './constants';
+import { PROFILE_IMAGE_PATH, SITE_CONFIG, SOCIAL_LINKS } from './constants';
 
 const personId = canonicalUrl('/') + '#person';
 const websiteId = canonicalUrl('/') + '#website';
+const authorUrl = canonicalUrl('/about');
 
 export function getPersonSchema(): WithContext<Person> {
   return {
@@ -14,9 +15,9 @@ export function getPersonSchema(): WithContext<Person> {
     name: SITE_CONFIG.name,
     givenName: 'Mahdi',
     familyName: 'Akbari Zarkesh',
-    alternateName: 'Mahdi Akbari',
-    url: canonicalUrl('/'),
-    image: `${SITE_CONFIG.url}/images/profile.jpg`,
+    alternateName: SITE_CONFIG.shortName,
+    url: authorUrl,
+    image: new URL(PROFILE_IMAGE_PATH, SITE_CONFIG.url).href,
     jobTitle: [...SITE_CONFIG.roleTitles],
     hasOccupation: { '@type': 'Occupation', name: 'Engineering manager and technical lead' },
     alumniOf: [
@@ -86,7 +87,8 @@ export function getWebSiteSchema(): WithContext<WebSite> {
     '@type': 'WebSite',
     '@id': websiteId,
     url: canonicalUrl('/'),
-    name: `${SITE_CONFIG.name} - ${SITE_CONFIG.title}`,
+    name: SITE_CONFIG.name,
+    alternateName: SITE_CONFIG.shortName,
     description: SITE_CONFIG.description,
     inLanguage: 'en-US',
     author: { '@id': personId },
@@ -94,7 +96,7 @@ export function getWebSiteSchema(): WithContext<WebSite> {
 }
 
 export function getProfilePageSchema(name: string, description: string): WithContext<ProfilePage> {
-  const url = canonicalUrl('/about');
+  const url = authorUrl;
   return {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
@@ -118,9 +120,8 @@ export function getBlogPostingSchema(post: BlogPost): WithContext<BlogPosting> {
     headline: post.title,
     description: post.excerpt,
     datePublished: post.publishedAt ?? post.originalPostDate,
-    author: { '@id': personId, '@type': 'Person', name: SITE_CONFIG.name, url: canonicalUrl('/about') },
+    author: { '@id': personId, '@type': 'Person', name: SITE_CONFIG.name, url: authorUrl },
     isPartOf: { '@id': websiteId },
-    image: new URL('/images/og-image.jpg', SITE_CONFIG.url).href,
     inLanguage: 'en',
     ...(post.externalLink && { isBasedOn: post.externalLink }),
   };

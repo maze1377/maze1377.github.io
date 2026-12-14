@@ -3,11 +3,11 @@ import Link from 'next/link';
 import { Fragment } from 'react';
 import { ArrowRightIcon } from '@heroicons/react/24/outline';
 import { pageMetadata } from '@/lib/metadata';
-import { RESUME_PDF_PATH, SITE_CONFIG } from '@/lib/constants';
+import { PROFILE_IMAGE_PATH, RESUME_PDF_PATH, SITE_CONFIG } from '@/lib/constants';
 import { HIGHLIGHTS, SKILL_CATEGORIES } from '@/lib/data/homepage';
 import { caseStudiesForSkill } from '@/lib/data/case-studies';
 
-export const metadata = pageMetadata('/', `${SITE_CONFIG.name} | Engineering Manager & Tech Lead`, SITE_CONFIG.description, 'profile');
+export const metadata = pageMetadata('/', `${SITE_CONFIG.name} | ${SITE_CONFIG.roleTitles[0]} & Hands-on Tech Lead`, SITE_CONFIG.description, 'profile');
 
 const heroTitle = SITE_CONFIG.title.replace('Hands-on Tech Lead', 'Hands-on\u00a0Tech\u00a0Lead');
 
@@ -36,7 +36,7 @@ export default function Home() {
             </div>
             <div className="relative flex justify-center lg:justify-end min-w-0">
               <div className="relative w-full sm:max-w-sm md:max-w-md aspect-square rounded-[2rem] overflow-hidden bg-white ring-1 ring-neutral-200 shadow-xl shadow-primary-900/10">
-                <Image src="/images/profile.webp" alt="Mahdi Akbari Zarkesh" width={800} height={800} priority sizes="(max-width: 1024px) 80vw, 28rem" className="h-full w-full object-cover" />
+                <Image src={PROFILE_IMAGE_PATH} alt={SITE_CONFIG.name} width={800} height={800} priority sizes="(max-width: 1024px) 80vw, 28rem" className="h-full w-full object-cover" />
               </div>
             </div>
           </div>

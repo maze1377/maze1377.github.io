@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { SITE_CONFIG } from '@/lib/constants';
 import { BLOG_POSTS, estimatedReadTime } from '@/lib/data/blog';
 import { getBlogPostingSchema } from '@/lib/schema';
-import { pageMetadata } from '@/lib/metadata';
+import { pageMetadata, serializeStructuredData } from '@/lib/metadata';
 import { caseStudyForArticle } from '@/lib/data/case-studies';
 import { talkForArticle } from '@/lib/data/talks';
 import { ArticleBody } from '../article-body';
@@ -43,7 +43,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   return (
     <div className="section container-custom">
       <article className="mx-auto max-w-3xl">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(getBlogPostingSchema(post)).replace(/</g, '\\u003c') }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeStructuredData(getBlogPostingSchema(post)) }} />
         <Link prefetch={false} href="/blog" className="font-medium text-primary-700 hover:underline">
           All articles
         </Link>

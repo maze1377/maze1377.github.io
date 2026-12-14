@@ -1,6 +1,6 @@
 import { AcademicCapIcon, BriefcaseIcon, RocketLaunchIcon, UserGroupIcon } from '@heroicons/react/24/outline';
 import Link from 'next/link';
-import { pageMetadata } from '@/lib/metadata';
+import { pageMetadata, serializeStructuredData } from '@/lib/metadata';
 import { getProfilePageSchema } from '@/lib/schema';
 import { RESUME_PDF_PATH, SITE_CONFIG } from '@/lib/constants';
 import { caseStudiesForCompany } from '@/lib/data/case-studies';
@@ -74,7 +74,7 @@ export default function AboutPage() {
     <div className="min-h-screen">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(profile).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeStructuredData(profile) }}
       />
       {/* Hero Section */}
       <section className="section bg-gradient-to-b from-primary-50 to-white">

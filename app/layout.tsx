@@ -5,6 +5,7 @@ import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { getPersonSchema, getWebSiteSchema } from '@/lib/schema';
 import { SITE_CONFIG } from '@/lib/constants';
+import { serializeStructuredData } from '@/lib/metadata';
 
 const inter = localFont({
   src: './fonts/inter-latin.woff2',
@@ -30,11 +31,11 @@ export default function RootLayout({
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+          dangerouslySetInnerHTML={{ __html: serializeStructuredData(personSchema) }}
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+          dangerouslySetInnerHTML={{ __html: serializeStructuredData(websiteSchema) }}
         />
       </head>
       <body className={inter.className}>
@@ -48,7 +49,7 @@ export default function RootLayout({
 
         <div className="flex flex-col min-h-screen">
           <Header />
-          <main id="main-content" className="flex-1">
+          <main id="main-content" tabIndex={-1} className="flex-1">
             {children}
           </main>
           <Footer />

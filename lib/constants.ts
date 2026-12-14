@@ -5,9 +5,11 @@
 const roleTitles = ['Engineering Manager', 'Technical Lead'] as const;
 
 export const RESUME_PDF_PATH = '/Mahdi-Akbari-Zarkesh-Resume.pdf';
+export const PROFILE_IMAGE_PATH = '/images/profile.webp';
 
 export const SITE_CONFIG = {
   name: 'Mahdi Akbari Zarkesh',
+  shortName: 'Mahdi Akbari',
   roleTitles,
   title: `${roleTitles[0]} | Hands-on Tech Lead | Distributed Systems & AI`,
   description: "I grew engineering from 2 to 11 at Alien Intellect and led OKTAI to private beta. I also write production code in Go and Python.",
