@@ -1,289 +1,32 @@
-# Mahdi Akbari Zarkesh - Personal Landing Page
+# Mahdi Akbari Zarkesh’s portfolio
 
-A modern, production-ready personal landing page built with Next.js 15, TypeScript, and Tailwind CSS. Optimized for SEO, accessibility, and performance with a clean, professional light theme design.
+The [public website](https://mahdiakbarizarkesh.ir/) contains my engineering case studies, articles, research, talks and resume. It uses Next.js, React, TypeScript and Tailwind CSS and is served as a static export by GitHub Pages.
 
-## 🚀 Quick Start
+## Develop and verify
 
-```bash
-# Install dependencies
-npm install
+Use Node.js 24 and Python 3.
 
-# Set up environment variables
-cp .env.example .env.local
-# Edit .env.local and add your NEXT_PUBLIC_SITE_URL
-
-# Run development server
+```sh
+npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000)
+Open [the development server](http://localhost:3000/). To verify the production output before pushing:
 
-## 📦 Features
-
-### Design & UX
-- ✨ Modern glassmorphism UI with clean light theme
-- 📱 Fully responsive (mobile-first design)
-- ♿ WCAG 2.2 AA accessible
-- 🎨 Professional color scheme with primary (blue) and accent (cyan) tones
-
-### Performance & SEO
-- ⚡ Core Web Vitals optimized (90+ score)
-- 🔍 SEO optimized with proper metadata, canonical URLs, and OpenGraph tags
-- 🗺️ Dynamic sitemap generation
-- 📊 Structured data (Schema.org Person, WebSite, ProfilePage)
-- 🚀 Static page generation for optimal performance
-
-### Security
-- 🔒 Client-side form validation
-- 📧 Mailto contact form (no server-side processing)
-- 🛡️ Static export (minimal attack surface)
-- ✅ Zero npm vulnerabilities
-
-### Content Sections
-- 🏠 Hero with professional introduction
-- 📊 Selected work at Cafe Bazaar and Alien Intellect
-- 💼 Technical expertise (6 optimized categories)
-- 🔗 "Learn & Connect" section (Telegram channel, Blog)
-- 📁 Portfolio with case studies
-- 📝 Blog & Articles section
-- 🔬 Academic research publications
-- 🎯 Services & consulting offerings
-- 📧 Contact form (opens email client)
-
-## 🛠️ Tech Stack
-
-- **Framework**: Next.js 15.5.4 (App Router, Static Export)
-- **Language**: TypeScript 5+ (strict mode)
-- **UI**: React 19.1.0
-- **Styling**: Tailwind CSS 3.4
-- **Icons**: Heroicons 2.2.0
-- **Structured Data**: schema-dts 1.1.5
-- **Deployment**: GitHub Pages + GitHub Actions
-- **Container**: Docker (multi-stage build)
-
-## 📁 Project Structure
-
-```
-├── app/                      # Next.js app directory
-│   ├── page.tsx             # Homepage
-│   ├── about/               # About page
-│   ├── portfolio/           # Portfolio/case studies
-│   ├── blog/                # Blog & articles
-│   ├── research/            # Academic research
-│   ├── services/            # Services & consulting
-│   ├── contact/             # Contact page & form
-│   ├── privacy/             # Privacy policy
-│   ├── layout.tsx           # Root layout with SEO
-│   ├── sitemap.ts           # Dynamic sitemap
-│   ├── error.tsx            # Error boundary
-│   ├── not-found.tsx        # 404 page
-│   └── globals.css          # Global styles + dark mode
-├── components/              # React components
-│   ├── header.tsx           # Site header & navigation
-│   └── footer.tsx           # Site footer
-├── lib/                     # Utilities and data
-│   ├── data/                # Content data
-│   │   ├── homepage.ts      # Homepage data
-│   │   └── blog.ts          # Blog posts
-│   ├── constants.ts         # Site constants
-│   ├── schema.ts            # Schema.org markup
-├── public/                  # Static assets
-│   ├── images/              # Images
-│   ├── robots.txt           # Robots.txt
-│   ├── CNAME                # Custom domain
-│   └── .nojekyll            # GitHub Pages config
-└── docs/                    # Documentation
-```
-
-**Total Source Files**: 21 TypeScript/React files
-**Dependencies**: 6 production packages (zero bloat)
-**Bundle Size**: ~148 KB First Load JS (homepage)
-
-## 📝 Content Management
-
-### Add Your Information
-
-1. **Profile Photo**: Add `public/images/profile.jpg` (square, 800x800px recommended)
-2. **Personal Info**: Edit `lib/constants.ts`
-3. **Homepage Content**: Edit `lib/data/homepage.ts`
-4. **Blog Posts**: Edit `lib/data/blog.ts`
-5. **Environment**: Copy `.env.example` to `.env.local` and configure
-
-### Add Blog Posts
-
-Edit `lib/data/blog.ts`:
-
-```typescript
-export const BLOG_POSTS: readonly BlogPost[] = [
-  {
-    id: 'your-post-slug',
-    title: 'Your Post Title',
-    excerpt: 'Brief description...',
-    content: `Full markdown content...`,
-    publishedAt: '2024-01-01',
-
-    tags: ['AI', 'Product Management'],
-    externalLink: 'https://linkedin.com/...',  // Optional
-
-  },
-];
-```
-
-## 🚀 Deployment
-
-### GitHub Pages (Current Setup) - **READY TO DEPLOY!**
-
-Your site is configured for GitHub Pages with automated deployment:
-
-```bash
-# 1. Test build
-npm run build
-
-# 2. Push to GitHub
-git push origin main
-
-# 3. Monitor deployment
-# Visit: https://github.com/maze1377/maze1377.github.io/actions
-```
-
-**Complete setup instructions**: See `DEPLOYMENT.md`
-
-**Key features**:
-- ✅ Automated builds with GitHub Actions
-- ✅ Custom domain support (mahdiakbarizarkesh.ir)
-- ✅ Docker configuration included
-- ✅ Mailto contact form (no backend needed)
-- ✅ Static export optimized for performance
-
-### Alternative: Vercel
-
-For server-side features (if needed):
-
-```bash
-vercel
-```
-
-### Environment Variables
-
-Required:
-- `NEXT_PUBLIC_SITE_URL`: Your production domain (e.g., `https://mahdiakbarizarkesh.ir`)
-
-## 📊 SEO Features
-
-- ✅ Proper meta tags on all pages
-- ✅ Canonical URLs configured
-- ✅ OpenGraph tags for social sharing
-- ✅ Twitter Card support
-- ✅ Structured data (JSON-LD)
-- ✅ Sitemap generation
-- ✅ Robots.txt
-- ✅ Mobile viewport configuration
-
-## 🎨 Customization
-
-### Colors
-
-Edit `tailwind.config.ts` to customize the color palette:
-
-**Light Theme Colors** (Current):
-- **Primary**: Blue tones (#2563eb → #1d4ed8)
-- **Accent**: Cyan tones (#06b6d4 → #0891b2)
-- **Neutral**: Grays for text and borders
-- **Background**: White with subtle neutral tones
-
-### Layout
-
-Edit `app/globals.css` to modify the gradient background or global styles.
-
-## 📚 Documentation
-
-- **`README.md`** - This file (project overview & quick start)
-- **`DEPLOYMENT.md`** - GitHub Pages deployment guide
-- **`BROWSER_COMPATIBILITY.md`** - Browser support details (>99% coverage)
-- **`Dockerfile`** - Docker containerization
-
-### `/docs` Folder
-- `PROJECT_OVERVIEW.md` - Project architecture & features
-- `CONTENT_GUIDE.md` - Content management guidelines
-- `BLOG_GUIDE.md` - Blog post creation guide
-
-## 🧪 Testing
-
-```bash
-# Run ESLint
+```sh
 npm run lint
-
-# Build for production
 npm run build
-
-# Preview the static export locally (requires Python 3)
+python3 scripts/check-export.py
 npm start
 ```
 
-## 📈 Performance
+The production preview runs at [127.0.0.1:3000](http://127.0.0.1:3000/). The contact form opens an email draft through the visitor’s mail app.
 
-- **Build Time**: ~10 seconds (clean build)
-- **Lighthouse Score**: 90+ (Performance, Accessibility, Best Practices, SEO)
-- **Bundle Size**:
-  - Homepage: ~168 KB First Load JS
-  - Other pages: ~120-123 KB First Load JS
-- **Static Pages**: All 13 pages pre-rendered at build time
-- **Deployment**: 2-5 minutes via GitHub Actions
-- **Dependencies**: 6 production packages (optimized)
+## Update the site
 
-## 🧹 Code Quality
+- Profile and contact details live in `lib/constants.ts`. The portrait shown on the homepage is `public/images/profile.webp`.
+- Case studies live in `lib/data/case-studies.ts`. The [content guide](docs/CONTENT_GUIDE.md) explains how they connect to the homepage, roles and articles.
+- Articles live in `lib/data/blog.ts`. Follow the [blog guide](docs/BLOG_GUIDE.md) and keep existing article URLs stable.
+- The [deployment guide](DEPLOYMENT.md) covers GitHub Pages and the public URL checks. See [browser checks](BROWSER_COMPATIBILITY.md) for what to verify in the preview.
 
-- ✅ **Zero npm vulnerabilities**
-- ✅ **No duplicate code** (DRY principle applied)
-- ✅ **No unused files or dependencies**
-- ✅ **TypeScript strict mode**
-- ✅ **ESLint with Next.js rules**
-- ✅ **Clean component architecture**
-- ✅ **Optimized bundle sizes**
-
-## 🆕 What's New (v2.2.0 - October 12, 2025)
-
-### Light Theme Only
-- 🎨 **Single Theme**: Removed dark mode for simplified, clean light theme
-- 🧹 **Code Cleanup**: Removed 5 unused files (theme-toggle, contact layout, etc.)
-- 📦 **Dependencies**: Removed next-themes, clsx, tailwind-merge (now 6 packages)
-- ♻️ **Simplified Codebase**: All dark: classes removed from components
-- 🖼️ **Profile Image**: Square layout filling entire placement area
-- ✅ **Zero Bloat**: Minimal dependencies, maximum performance
-
-### Previous (v2.1.0 - October 11, 2025)
-- 🧹 **Code Cleanup**: Removed 4 unused files and 3 unused dependencies
-- 📦 **Bundle Reduction**: 13 KB reduction in main bundle sizes
-- ♻️ **Refactored Header**: Eliminated navigation link duplication (DRY principle)
-- 🔒 **Security**: Zero npm vulnerabilities
-
-### Previous Updates (v2.0.0)
-- 🚀 **GitHub Pages Deployment**: Automated CI/CD with GitHub Actions
-- 📧 **Mailto Contact Form**: Opens email client (perfect for static hosting)
-- 🎨 **Enhanced Mobile UX**: Better typography, navigation, and gradients
-- 🏷️ **Updated Branding**: "Technical Product Manager, AI | Solutions Architect"
-- 📊 **Experience**: Changed to "+7 Years" (ongoing growth)
-- 💼 **Role Update**: "Solutions Architect" (business-focused)
-- ✨ **Smooth Gradients**: Each section visually distinct with blue tints
-- 🔗 **"Learn & Connect"**: New section with Telegram channel and Blog
-- 📱 **React 19 Compatible**: Updated to React 19.1.0
-- 🐳 **Docker Support**: Multi-stage containerized builds
-
-### Professional Bio Rewrite
-The case studies describe Mahdi’s work on Cafe Bazaar services and the OKTAI agent platform at Alien Intellect.
-
-## 🤝 Contributing
-
-This is a personal portfolio project. Feel free to use it as a template for your own site!
-
-## 📄 License
-
-MIT License - Feel free to use this template for your own portfolio.
-
----
-
-**Version**: 2.2.0
-**Last Updated**: October 12, 2025
-**Built with**: Next.js 15, React 19, TypeScript 5+, Tailwind CSS 3.4
-**Deployed on**: GitHub Pages
-**Domain**: https://mahdiakbarizarkesh.ir
+The site template is available under the MIT License.

@@ -120,12 +120,12 @@ Name the employer, product or university to which each result belongs.
 
 When changing content:
 - [ ] Update source data in `lib/data/homepage.ts` or page component
-- [ ] Update metadata (title, description, keywords)
+- [ ] Update the page title and description where the page focus changed
 - [ ] Update structured data in `lib/schema.ts`
 - [ ] Rebuild and test: `npm run build`
 - [ ] Verify TypeScript: `npm run lint`
 - [ ] Check responsive design
-- [ ] Validate SEO with Lighthouse (target: 90+)
+- [ ] Run `python3 scripts/check-export.py` against the generated site
 
 ---
 

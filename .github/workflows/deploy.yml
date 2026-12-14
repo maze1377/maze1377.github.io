@@ -54,11 +54,8 @@ jobs:
         env:
           NEXT_PUBLIC_SITE_URL: https://mahdiakbarizarkesh.ir
 
-      - name: Add custom domain CNAME
-        run: echo "mahdiakbarizarkesh.ir" > ./out/CNAME
-
-      - name: Add .nojekyll file
-        run: touch ./out/.nojekyll
+      - name: Check public URLs in the export
+        run: python3 scripts/check-export.py
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
