@@ -17,7 +17,7 @@ This document provides comprehensive instructions for deploying your Next.js 15 
 
 Your website is configured for static export deployment to GitHub Pages at:
 - **Repository**: https://github.com/maze1377/maze1377.github.io
-- **Custom Domain**: http://mahdiakbarizarkesh.ir/
+- **Custom Domain**: https://mahdiakbarizarkesh.ir/
 - **Deployment Method**: GitHub Actions (automated on push to main branch)
 
 ## Important Limitations
