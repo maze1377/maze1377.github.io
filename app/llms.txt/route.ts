@@ -1,5 +1,6 @@
 import { RESUME_PDF_PATH, SITE_CONFIG } from '@/lib/constants';
 import { BLOG_POSTS } from '@/lib/data/blog';
+import { caseStudiesByIds } from '@/lib/data/case-studies';
 import { canonicalUrl } from '@/lib/metadata';
 
 export const dynamic = 'force-static';
@@ -13,12 +14,19 @@ const featuredArticleIds = new Set([
   'bazaar-update-service-challenges',
 ]);
 
+const featuredCaseStudies = caseStudiesByIds([
+  'engineering-team',
+  'oktai-agent-platform',
+  'rps-architecture',
+  'experiment-assignment',
+]);
+
 export function GET() {
   const articles = BLOG_POSTS.filter(({ id }) => featuredArticleIds.has(id));
   const content = [
     `# ${SITE_CONFIG.name}`,
     '',
-    `> ${SITE_CONFIG.description}`,
+    `> ${SITE_CONFIG.title}. ${SITE_CONFIG.description}`,
     '',
     '## Profile and work',
     '',
@@ -28,10 +36,17 @@ export function GET() {
     `- [Research, talks and teaching](${canonicalUrl('/research')}): Academic publications with DOI links, talks, teaching, education and certifications.`,
     `- [Contact](${canonicalUrl('/contact')}): Ways to get in touch about engineering roles.`,
     '',
+    '## Selected case studies',
+    '',
+    ...featuredCaseStudies.map(({ id, title, company, results }) =>
+      `- [${title}](${canonicalUrl('/portfolio')}#${id}): ${company}. ${results.join(' ')}`),
+    '',
     '## Engineering articles',
     '',
     ...articles.map((post) => `- [${post.title}](${canonicalUrl(`/blog/${post.id}`)}): ${post.excerpt}`),
     `- [All engineering articles](${canonicalUrl('/blog')})`,
+    '',
+    `- [Sitemap](${new URL('/sitemap.xml', SITE_CONFIG.url).href})`,
     '',
   ].join('\n');
 

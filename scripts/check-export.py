@@ -2,6 +2,7 @@
 """Check the public URLs and crawl metadata in the GitHub Pages export."""
 
 import argparse
+import re
 import xml.etree.ElementTree as ET
 from functools import cache
 from html.parser import HTMLParser
@@ -62,10 +63,11 @@ def check_export(output):
     site_hosts = {domain, f"www.{domain}", "maze1377.github.io"}
     robots = RobotFileParser()
     robots.parse((output / "robots.txt").read_text().splitlines())
+    search_crawlers = ("Googlebot", "OAI-SearchBot", "*")
     sitemap_url = f"{origin}/sitemap.xml"
     if sitemap_url not in (robots.site_maps() or []):
         errors.add("robots.txt must point to the canonical sitemap")
-    if not robots.can_fetch("Googlebot", sitemap_url) or not robots.can_fetch("*", sitemap_url):
+    if not all(robots.can_fetch(crawler, sitemap_url) for crawler in search_crawlers):
         errors.add("robots.txt blocks the sitemap file")
     if not (output / ".nojekyll").is_file():
         errors.add("Export is missing .nojekyll")
@@ -98,7 +100,7 @@ def check_export(output):
         if not url or urlsplit(url).query or urlsplit(url).fragment:
             errors.add(f"Invalid sitemap URL: {url}")
             continue
-        if not robots.can_fetch("Googlebot", url) or not robots.can_fetch("*", url):
+        if not all(robots.can_fetch(crawler, url) for crawler in search_crawlers):
             errors.add(f"robots.txt blocks a sitemap URL: {url}")
         path = check_target(url)
         if not path or path.suffix != ".html":
@@ -130,6 +132,18 @@ def check_export(output):
 
     for target in internal_links:
         check_target(target)
+
+    guide = output / "llms.txt"
+    if not guide.is_file():
+        errors.add("Export is missing llms.txt")
+    else:
+        if not robots.can_fetch("OAI-SearchBot", f"{origin}/llms.txt"):
+            errors.add("robots.txt blocks OAI-SearchBot from llms.txt")
+        guide_links = re.findall(r"\]\(([^\s)]+)\)", guide.read_text(encoding="utf-8"))
+        if not guide_links:
+            errors.add("llms.txt is missing source links")
+        for target in guide_links:
+            check_target(target)
 
     for file in output.rglob("index.html"):
         route = file.relative_to(output).parent.as_posix()
