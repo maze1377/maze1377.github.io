@@ -10,6 +10,10 @@ import { caseStudiesForSkill } from '@/lib/data/case-studies';
 export const metadata = pageMetadata('/', `${SITE_CONFIG.name} | ${SITE_CONFIG.roleTitles[0]} & Hands-on Tech Lead`, SITE_CONFIG.description, 'profile');
 
 const heroTitle = SITE_CONFIG.title.replace('Hands-on Tech Lead', 'Hands-on\u00a0Tech\u00a0Lead');
+const portraitSizes = '(min-width: 768px) 448px, (min-width: 640px) 384px, calc(100vw - 32px)';
+const portraitSrcSet = [480, 680, 800]
+  .map((width) => `/images/profile-${width}.avif ${width}w`)
+  .join(', ');
 
 export default function Home() {
   return (
@@ -36,7 +40,10 @@ export default function Home() {
             </div>
             <div className="relative flex justify-center lg:justify-end min-w-0">
               <div className="relative w-full sm:max-w-sm md:max-w-md aspect-square rounded-[2rem] overflow-hidden bg-white ring-1 ring-neutral-200 shadow-xl shadow-primary-900/10">
-                <Image src={PROFILE_IMAGE_PATH} alt={SITE_CONFIG.name} width={800} height={800} priority sizes="(max-width: 1024px) 80vw, 28rem" className="h-full w-full object-cover" />
+                <picture className="block h-full">
+                  <source type="image/avif" srcSet={portraitSrcSet} sizes={portraitSizes} />
+                  <Image src={PROFILE_IMAGE_PATH} alt={SITE_CONFIG.name} width={800} height={800} loading="eager" fetchPriority="high" className="h-full w-full object-cover" />
+                </picture>
               </div>
             </div>
           </div>

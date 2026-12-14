@@ -24,7 +24,7 @@ The production preview runs at [127.0.0.1:3000](http://127.0.0.1:3000/). The con
 
 ## Update the site
 
-- Profile and contact details live in `lib/constants.ts`. The portrait shown on the homepage is `public/images/profile.webp`.
+- Profile and contact details live in `lib/constants.ts`. When replacing the homepage portrait, update `public/images/profile.webp` and regenerate the 480, 680 and 800 pixel AVIF versions beside it.
 - Case studies live in `lib/data/case-studies.ts`. The [content guide](docs/CONTENT_GUIDE.md) explains how they connect to the homepage, roles and articles.
 - Articles live in `lib/data/blog.ts`. Follow the [blog guide](docs/BLOG_GUIDE.md) and keep existing article URLs stable.
 - The [deployment guide](DEPLOYMENT.md) covers GitHub Pages and the public URL checks. See [browser checks](BROWSER_COMPATIBILITY.md) for what to verify in the preview.
