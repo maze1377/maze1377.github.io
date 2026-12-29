@@ -1,20 +1,20 @@
 .figure {
   overflow: hidden;
-  border: 1px solid #e5e5e5;
+  border: 1px solid #e6dfd4;
   border-radius: 0.5rem;
   background: #fff;
-  color: #262626;
+  color: #1c1917;
 }
 
 .figure figcaption {
-  border-bottom: 1px solid #e5e5e5;
-  background: #fafafa;
-  color: #171717;
+  border-bottom: 1px solid #e6dfd4;
+  background: #f7f4ef;
+  color: #1c1917;
 }
 
 .figure thead {
-  background: #f3f8f8;
-  color: #171717;
+  background: #f6f3ea;
+  color: #1c1917;
 }
 
 .figure tbody {
@@ -22,7 +22,7 @@
 }
 
 .figure tbody tr + tr {
-  border-top: 1px solid #e5e5e5;
+  border-top: 1px solid #e6dfd4;
 }
 
 .figure th,

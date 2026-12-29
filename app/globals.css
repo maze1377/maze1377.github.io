@@ -13,12 +13,12 @@ html {
 }
 
 body {
-  @apply bg-[#f4f7f7] text-neutral-900 antialiased;
+  @apply bg-[#F6F1E8] text-neutral-900 antialiased;
 }
 
 ::selection {
-  background: #bed8df;
-  color: #15334a;
+  background: #E6EBDD;
+  color: #1A3344;
 }
 
 /* Custom Scrollbar */
@@ -40,7 +40,7 @@ body {
 
 /* Glassmorphism */
 .glass {
-  @apply bg-white border border-neutral-200;
+  @apply border border-neutral-200 bg-[#FFFCF8];
 }
 
 /* Focus Visible for Accessibility - WCAG 2.2 AA */
@@ -54,11 +54,11 @@ body {
   @apply outline-white;
 }
 
-/* A teal control on a light page needs a dark ring, offset so it
+/* A pine control on a light page needs a dark ring, offset so it
    stays visible against both the control and the page. */
 :is(a, button).bg-primary-600:focus-visible,
 :is(a, button).bg-primary-700:focus-visible {
-  outline-color: #0e2436;
+  outline-color: #102430;
   outline-offset: 3px;
 }
 
@@ -80,11 +80,11 @@ body {
 
 /* Utility Classes */
 .section {
-  @apply py-16 md:py-24 lg:py-32;
+  @apply py-10 md:py-24 lg:py-32;
 }
 
 .section-sm {
-  @apply py-12 md:py-16 lg:py-20;
+  @apply py-8 md:py-16 lg:py-20;
 }
 
 .container-custom {

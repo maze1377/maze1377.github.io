@@ -171,7 +171,7 @@ export default function AboutPage() {
                           <h3 className="text-xl md:text-2xl font-bold text-neutral-900">
                             {item.role}
                           </h3>
-                          <p className="text-lg text-primary-600">{item.company}</p>
+                          <p className="text-lg text-primary-800">{item.company}</p>
                         </div>
                         <span className="text-sm md:text-base font-medium text-neutral-500 mt-2 md:mt-0">
                           {item.year}
@@ -231,7 +231,7 @@ export default function AboutPage() {
             </h2>
             <div className="space-y-8">
               <div className="glass rounded-2xl p-8">
-                <h3 className="text-2xl font-bold text-primary-600 mb-4">
+                <h3 className="mb-4 text-2xl font-bold text-primary-800">
                   Production checks
                 </h3>
                 <p className="text-neutral-600 leading-relaxed">
@@ -251,7 +251,7 @@ export default function AboutPage() {
               </div>
 
               <div className="glass rounded-2xl p-8">
-                <h3 className="text-2xl font-bold text-accent-600 mb-4">
+                <h3 className="mb-4 text-2xl font-bold text-primary-800">
                   Help engineers take ownership
                 </h3>
                 <p className="text-neutral-600 leading-relaxed">

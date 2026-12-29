@@ -106,11 +106,11 @@ export default function ServicesPage() {
                   <div>
                     <ul className="space-y-2">
                       {role.work.map((item, idx) => (
-                        <li key={idx} className="flex items-start gap-2 text-sm text-neutral-600">
-                          <ArrowRightIcon className={`w-4 h-4 flex-shrink-0 mt-0.5 ${
+                        <li key={idx} className="flex items-start gap-3 text-base text-neutral-700">
+                          <span aria-hidden="true" className={`mt-2 h-2 w-2 flex-shrink-0 rounded-full ${
                             role.color === 'primary'
-                              ? 'text-primary-600'
-                              : 'text-accent-600'
+                              ? 'bg-primary-600'
+                              : 'bg-accent-600'
                           }`} />
                           <span>{item}</span>
                         </li>

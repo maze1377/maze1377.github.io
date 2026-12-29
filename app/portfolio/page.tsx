@@ -57,8 +57,12 @@ export default function PortfolioPage() {
               <Link prefetch={false} href="/about/#experience" className="text-primary-700 underline underline-offset-4">See them by role</Link>
             </p>
             <nav aria-label="Case studies">
-              <ul className="flex flex-wrap justify-center gap-x-5 gap-y-3 text-sm font-medium text-primary-700 underline underline-offset-4">
-                {CASE_STUDIES.map((study) => <li key={study.id}><a href={`#${study.id}`}>{study.title}</a></li>)}
+              <ul className="flex flex-wrap justify-start gap-x-5 gap-y-1 text-left text-base font-medium leading-6 text-primary-700 sm:justify-center sm:text-center">
+                {CASE_STUDIES.map((study) => (
+                  <li key={study.id}>
+                    <a href={`#${study.id}`} className="inline-block py-2 underline decoration-primary-300 underline-offset-4">{study.title}</a>
+                  </li>
+                ))}
               </ul>
             </nav>
           </div>
@@ -110,8 +114,8 @@ export default function PortfolioPage() {
                           <ul className="space-y-2">
                             {study.results.map((result, idx) => (
                               <li key={idx} className="flex items-start gap-3">
-                                <ArrowRightIcon className={`mt-0.5 h-5 w-5 flex-shrink-0 ${
-                                  study.color === 'primary' ? 'text-primary-600' : 'text-accent-600'
+                                <span aria-hidden="true" className={`mt-3 h-2 w-2 flex-shrink-0 rounded-full ${
+                                  study.color === 'primary' ? 'bg-primary-600' : 'bg-accent-600'
                                 }`} />
                                 <span className="text-lg leading-8 text-neutral-800">{result}</span>
                               </li>

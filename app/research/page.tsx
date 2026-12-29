@@ -97,8 +97,12 @@ export default function ResearchPage() {
               I also give talks and teach Django and Go.
             </p>
             <nav aria-label="On this page">
-              <ul className="flex flex-wrap justify-center gap-x-5 gap-y-3 text-sm font-medium text-primary-700 underline underline-offset-4">
-                {pageLinks.map(({ href, label }) => <li key={href}><a href={href}>{label}</a></li>)}
+              <ul className="flex flex-wrap justify-start gap-x-5 gap-y-1 text-left text-base font-medium leading-6 text-primary-700 sm:justify-center sm:text-center">
+                {pageLinks.map(({ href, label }) => (
+                  <li key={href}>
+                    <a href={href} className="inline-block py-2 underline decoration-primary-300 underline-offset-4">{label}</a>
+                  </li>
+                ))}
               </ul>
             </nav>
           </div>
@@ -239,7 +243,7 @@ export default function ResearchPage() {
                     <h3 className="text-2xl font-bold text-neutral-900 mb-1">
                       M.Sc. in Computer Engineering
                     </h3>
-                    <p className="text-lg text-primary-600">
+                    <p className="text-lg text-primary-800">
                       Sharif University of Technology · 2021 to 2023
                     </p>
                   </div>
@@ -251,12 +255,12 @@ export default function ResearchPage() {
 
               <div className="glass rounded-2xl p-8">
                 <div className="flex items-start gap-4 mb-4">
-                  <AcademicCapIcon className="w-8 h-8 text-accent-600 flex-shrink-0" />
+                  <AcademicCapIcon className="w-8 h-8 text-primary-600 flex-shrink-0" />
                   <div>
                     <h3 className="text-2xl font-bold text-neutral-900 mb-1">
                       B.Sc. in Computer Engineering
                     </h3>
-                    <p className="text-lg text-accent-700">
+                    <p className="text-lg text-primary-800">
                       Ferdowsi University of Mashhad · 2017 to 2021
                     </p>
                   </div>
@@ -273,7 +277,7 @@ export default function ResearchPage() {
                     <h3 className="text-2xl font-bold text-neutral-900 mb-1">
                       National Elite Foundation
                     </h3>
-                    <p className="text-lg text-primary-600">Member · 2018 to 2020</p>
+                    <p className="text-lg text-primary-800">Member · 2018 to 2020</p>
                   </div>
                 </div>
               </div>

@@ -13,7 +13,10 @@ export function Header() {
     if (menu.current) menu.current.open = false;
   }
 
-  function links() {
+  function links(menu: boolean) {
+    const item = menu
+      ? 'block rounded-lg px-3 py-3 text-base font-medium hover:bg-neutral-100'
+      : 'block rounded-lg px-3 py-2 text-sm font-medium hover:bg-neutral-100';
     return NAVIGATION_ITEMS.map(({ id, name, href }) => {
       const current = pathname === href;
       const active = current || (href !== '/' && pathname.startsWith(href + '/'));
@@ -21,7 +24,7 @@ export function Header() {
         <li key={id}>
           <Link href={href} prefetch={false} onClick={closeMenu}
             aria-current={current ? 'page' : active ? 'location' : undefined}
-            className={`block rounded-lg px-3 py-2 text-sm font-medium hover:bg-neutral-100 ${active ? 'bg-primary-50 text-primary-800' : 'text-neutral-700'}`}>
+            className={`${item} ${active ? 'bg-primary-50 text-primary-800' : 'text-neutral-700'}`}>
             {name}
           </Link>
         </li>
@@ -30,10 +33,10 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b-2 border-primary-600 bg-white">
+    <header className="sticky top-0 z-50 border-b-2 border-primary-600 bg-[#FFFCF8]">
       <nav className="container-custom flex h-16 items-center justify-between" aria-label="Main navigation">
         <Link href="/" prefetch={false} onClick={closeMenu} className="text-xl font-bold text-primary-800">Mahdi Akbari</Link>
-        <ul className="hidden items-center gap-1 md:flex">{links()}</ul>
+        <ul className="hidden items-center gap-1 md:flex">{links(false)}</ul>
         <details ref={menu} className="relative md:hidden" onKeyDown={(event) => {
           if (event.key === 'Escape' && menu.current?.open) {
             closeMenu();
@@ -41,7 +44,7 @@ export function Header() {
           }
         }}>
           <summary className="cursor-pointer rounded-lg px-3 py-3 text-sm font-semibold text-primary-800">Menu</summary>
-          <ul className="absolute right-0 mt-1 w-48 rounded-lg border border-neutral-200 bg-white p-2 shadow-lg">{links()}</ul>
+          <ul className="absolute right-0 mt-1 w-56 rounded-lg border border-neutral-200 bg-white p-2 shadow-lg">{links(true)}</ul>
         </details>
       </nav>
     </header>
