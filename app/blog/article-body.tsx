@@ -107,7 +107,7 @@ export function ArticleBody({ content }: { content: string }) {
 
         if (block.startsWith('## ')) {
           return (
-            <h2 key={index} className="pt-4 text-2xl font-semibold text-neutral-900 sm:text-3xl">
+            <h2 key={index} className="border-b-2 border-primary-200 pb-2 pt-8 text-2xl font-semibold text-neutral-900 sm:text-3xl">
               {block.slice(3)}
             </h2>
           );

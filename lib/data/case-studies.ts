@@ -46,7 +46,7 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     companyId: 'alien-intellect',
     company: 'Alien Intellect',
     challenge: 'OKTAI passed work between five LangGraph contexts. At each handoff, the next context could miss constraints or repeat work the user had already seen.',
-    solution: 'I led a one-month rewrite in Python on AWS. We replaced five LangGraph contexts with a single agent on the Claude Agent SDK. I built memory and retrieval-augmented generation (RAG) so the agent could remember earlier chats and users could check answers against their documents.',
+    solution: 'I led a one-month rewrite in Python on AWS. We replaced five LangGraph contexts with a single agent on the Claude Agent SDK. I wrote persistent memory and retrieval-augmented generation (RAG), including source citations, so users could resume across chats and check answers against their documents.',
     results: [
       'Users could describe a task once and let the agent handle the steps.',
       'We took the platform to private beta.',
@@ -83,7 +83,7 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     companyId: 'alien-intellect',
     company: 'Alien Intellect',
     challenge: 'As the OKTAI team grew, I needed a consistent way to interview engineers and help them get started.',
-    solution: 'I wrote a hiring rubric and ran two-stage interviews. I introduced a first-week ticket and a buddy for each joiner, and used code review to teach how the system worked.',
+    solution: 'I wrote a hiring rubric and ran two-stage interviews. I introduced a first-week ticket and a buddy for each joiner. I also wrote the team\'s code review rules, with an AI pass before an engineer\'s review, and used reviews to train new engineers.',
     results: [
       'The engineering team grew from 2 to 11 in one year.',
     ],
@@ -100,9 +100,9 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     companyId: 'cafe-bazaar',
     company: 'Cafe Bazaar',
     challenge: 'Each service assigned users to test groups on its own. A user could end up in different groups across services, and one experiment could interfere with another.',
-    solution: 'I designed a central testing system where each team defined its own experiments. A shared library hashed a user ID into one of 100 buckets, so every service computed the same assignment locally, without a network call.',
+    solution: 'I wrote a shared hashing library that each service ran locally. Each service hashed the user ID and took the remainder after dividing by 100, so the bucket was a stable number from 0 through 99. One range was the same group across all Cafe Bazaar services, with no extra network call.',
     results: [
-      'A user stayed in the same experiment group across all Cafe Bazaar services.',
+      'A team could assign 10 percent of the bucket space to one test. A user in that range saw the same variant in every service.',
     ],
     technologies: ['Deterministic hashing', 'A/B testing'],
     skills: ['backend-engineering', 'product-delivery'],
@@ -136,7 +136,7 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     companyId: 'cafe-bazaar',
     company: 'Cafe Bazaar',
     challenge: 'Different pages in Cafe Bazaar had to give the same answer when a user checked which app version would run on their phone. The platform served 51M+ users.',
-    solution: 'After researching Android compatibility, I designed a Go service that checked for updates and device compatibility in one request, to reduce failed installs. It processed data in memory, using pre-processing and distributed synchronization.',
+    solution: 'After researching Android compatibility, I designed a Go service that checked for updates and device compatibility in one request, to reduce failed installs. It kept a 46 GB dataset in memory and processed requests with pre-processing and distributed synchronization. It used gRPC for service calls and Kubernetes to scale out at peak traffic.',
     results: [
       'The update service handled 10,000+ requests per second at peak, with p99 latency under 70 ms and 99.9% uptime on the main endpoint.',
     ],
@@ -154,11 +154,11 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     companyId: 'cafe-bazaar',
     company: 'Cafe Bazaar',
     challenge: 'Related business logic lived in separate services, so changes crossed service boundaries.',
-    solution: 'I used domain-driven design to bring closely related business logic into the same service.',
+    solution: 'I merged microservices that depended on each other in business terms into single services, using domain-driven design. That made later changes easier.',
     results: [
       'The code was easier to change. Comparing one week before release with one week after, average memory use fell about 75% and average response time fell 80%.',
     ],
-    technologies: ['Go', 'Python', 'Domain-driven design', 'Grafana'],
+    technologies: ['Go', 'Python', 'Domain-driven design', 'Grafana', 'Metabase'],
     skills: ['backend-engineering', 'technical-leadership'],
     related: ['rps-architecture', 'app-details-resilience'],
     icon: CodeBracketIcon,
@@ -239,8 +239,12 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
   },
 ];
 
-/** Site articles that belong to a case study, including the talk report on the update service. */
+/** Articles that tell the same work as a case study but are not that study's main article. */
 export const ARTICLE_CASE_STUDY: Readonly<Record<string, string>> = {
+  'rag-that-cites-sources': 'oktai-agent-platform',
+  'agent-memory-that-survives': 'oktai-agent-platform',
+  'when-a-production-agent-change-is-done': 'agent-evals',
+  'bringing-ai-into-an-engineering-team': 'engineering-team',
   'bazaar-update-service-challenges': 'rps-architecture',
 };
 

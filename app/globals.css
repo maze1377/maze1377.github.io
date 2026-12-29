@@ -13,7 +13,12 @@ html {
 }
 
 body {
-  @apply bg-white text-neutral-900 antialiased;
+  @apply bg-[#f4f7f7] text-neutral-900 antialiased;
+}
+
+::selection {
+  background: #bed8df;
+  color: #15334a;
 }
 
 /* Custom Scrollbar */
@@ -38,11 +43,6 @@ body {
   @apply bg-white border border-neutral-200;
 }
 
-/* Gradient Text */
-.gradient-text {
-  @apply bg-gradient-to-r from-primary-800 to-primary-700 bg-clip-text text-transparent;
-}
-
 /* Focus Visible for Accessibility - WCAG 2.2 AA */
 *:focus-visible {
   @apply outline outline-2 outline-offset-2 outline-primary-600 rounded-sm;
@@ -52,6 +52,14 @@ body {
 .bg-primary-600 *:focus-visible,
 .bg-accent-500 *:focus-visible {
   @apply outline-white;
+}
+
+/* A teal control on a light page needs a dark ring, offset so it
+   stays visible against both the control and the page. */
+:is(a, button).bg-primary-600:focus-visible,
+:is(a, button).bg-primary-700:focus-visible {
+  outline-color: #0e2436;
+  outline-offset: 3px;
 }
 
 /* Screen reader only content */

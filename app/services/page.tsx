@@ -22,14 +22,14 @@ const roles = [
   {
     id: 'senior-engineer',
     name: 'Senior Software Engineer',
-    description: 'I build and run Go services. At Cafe Bazaar, I designed a high-traffic update service and a payment and wallet platform.',
+    description: 'I build and run Go services. At Cafe Bazaar, I designed a high-traffic update service, a shared A/B testing system and a payment and wallet platform.',
     work: [
       'I use production metrics to find bottlenecks and measure changes to caching and database queries.',
       'I plan service merges so the team can keep serving users during the change.',
     ],
     icon: CodeBracketIcon,
     color: 'accent',
-    caseStudies: ['rps-architecture', 'payment-wallet-platform', 'app-details-resilience', 'spark-migration'],
+    caseStudies: ['rps-architecture', 'experiment-assignment', 'service-consolidation', 'payment-wallet-platform', 'app-details-resilience', 'spark-migration'],
   },
 ] as const;
 

@@ -28,6 +28,8 @@ export function GET() {
     '',
     `> ${SITE_CONFIG.title}. ${SITE_CONFIG.description}`,
     '',
+    SITE_CONFIG.summary,
+    '',
     '## Profile and work',
     '',
     `- [About and experience](${canonicalUrl('/about')}): Roles, dates, team leadership and education.`,

@@ -30,7 +30,7 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-neutral-200 bg-white">
+    <header className="sticky top-0 z-50 border-b-2 border-primary-600 bg-white">
       <nav className="container-custom flex h-16 items-center justify-between" aria-label="Main navigation">
         <Link href="/" prefetch={false} onClick={closeMenu} className="text-xl font-bold text-primary-800">Mahdi Akbari</Link>
         <ul className="hidden items-center gap-1 md:flex">{links()}</ul>

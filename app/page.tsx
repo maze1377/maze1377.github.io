@@ -9,7 +9,7 @@ import { caseStudiesForSkill } from '@/lib/data/case-studies';
 
 export const metadata = pageMetadata('/', `${SITE_CONFIG.name} | ${SITE_CONFIG.roleTitles[0]} & Hands-on Tech Lead`, SITE_CONFIG.description, 'profile');
 
-const heroTitle = SITE_CONFIG.title.replace('Hands-on Tech Lead', 'Hands-on\u00a0Tech\u00a0Lead');
+const heroTitle = SITE_CONFIG.title.replace('Hands-on Tech Lead', 'Hands\u2011on\u00a0Tech\u00a0Lead');
 const portraitSizes = '(min-width: 768px) 448px, (min-width: 640px) 384px, calc(100vw - 32px)';
 const portraitSrcSet = [480, 680, 800]
   .map((width) => `/images/profile-${width}.avif ${width}w`)
@@ -23,23 +23,24 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-neutral-900">{SITE_CONFIG.name}</h1>
-              <p className="text-2xl md:text-3xl font-semibold gradient-text text-balance">{heroTitle}</p>
-              <p className="text-lg md:text-xl text-neutral-600 max-w-2xl">
+              <p className="text-2xl md:text-3xl font-semibold text-primary-700 text-balance">{heroTitle}</p>
+              <p className="text-lg md:text-xl leading-relaxed text-neutral-800 max-w-2xl">
                 I lead engineering teams and write code alongside them in Go and Python. At Alien Intellect,
                 I grew engineering from 2 to 11 and led an AI agent platform to private beta. At Cafe Bazaar,
-                I built an update service that handled 10,000+ requests per second at peak.
+                I built an update service for 51 million users. It handled 10,000+ requests per second at peak,
+                with p99 latency under 70 ms and 99.9% uptime.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 pt-2">
-                <Link prefetch={false} href="/portfolio" className="inline-flex items-center justify-center px-8 py-4 bg-primary-600 text-white font-semibold rounded-xl hover:bg-primary-700 shadow-lg shadow-primary-600/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 min-h-[52px]">
-                  Read case studies <ArrowRightIcon className="w-5 h-5 ml-2" aria-hidden="true" />
+              <div className="flex flex-col gap-4 pt-2 sm:flex-row">
+                <Link prefetch={false} href="/portfolio" className="inline-flex min-h-14 w-full items-center justify-center rounded-xl bg-primary-600 px-8 font-semibold text-white shadow-lg shadow-primary-600/20 hover:bg-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 sm:w-auto">
+                  Read case studies <ArrowRightIcon className="ml-2 h-5 w-5" aria-hidden="true" />
                 </Link>
-                <a href={RESUME_PDF_PATH} className="inline-flex items-center justify-center px-6 py-3 bg-white text-neutral-900 font-medium rounded-xl border-2 border-neutral-300 hover:border-primary-500 hover:bg-neutral-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 min-h-[48px]">
+                <a href={RESUME_PDF_PATH} className="inline-flex min-h-14 w-full items-center justify-center rounded-xl border-2 border-neutral-300 bg-white px-8 font-medium text-neutral-900 hover:border-primary-500 hover:bg-neutral-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 sm:w-auto">
                   Download resume (PDF)
                 </a>
               </div>
             </div>
             <div className="relative flex justify-center lg:justify-end min-w-0">
-              <div className="relative w-full sm:max-w-sm md:max-w-md aspect-square rounded-[2rem] overflow-hidden bg-white ring-1 ring-neutral-200 shadow-xl shadow-primary-900/10">
+              <div className="relative w-full sm:max-w-sm md:max-w-md aspect-square rounded-[2rem] overflow-hidden bg-white ring-2 ring-primary-200 shadow-xl shadow-primary-900/10">
                 <picture className="block h-full">
                   <source type="image/avif" srcSet={portraitSrcSet} sizes={portraitSizes} />
                   <Image src={PROFILE_IMAGE_PATH} alt={SITE_CONFIG.name} width={800} height={800} loading="eager" fetchPriority="high" className="h-full w-full object-cover" />

@@ -72,55 +72,53 @@ export default function PortfolioPage() {
             {CASE_STUDIES.map((study, index) => {
               const Icon = study.icon;
               return (
-                <div key={study.id} id={study.id} className="max-w-5xl mx-auto scroll-mt-24">
+                <div key={study.id} id={study.id} className="mx-auto max-w-3xl scroll-mt-24">
                   <div className="glass rounded-3xl p-5 sm:p-8 md:p-12">
                     {/* Header */}
-                    <div className="flex items-start gap-6 mb-8">
-                      <div className={`w-16 h-16 rounded-2xl flex items-center justify-center flex-shrink-0 ${
+                    <div className="mb-8 flex items-start gap-4 md:gap-6">
+                      <div className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl md:h-16 md:w-16 md:rounded-2xl ${
                         study.color === 'primary' ? 'bg-primary-100' : 'bg-accent-100'
                       }`}>
-                        <Icon className={`w-8 h-8 ${study.color === 'primary' ? 'text-primary-600' : 'text-accent-600'}`} />
+                        <Icon className={`h-6 w-6 md:h-8 md:w-8 ${study.color === 'primary' ? 'text-primary-600' : 'text-accent-600'}`} />
                       </div>
-                      <div className="flex-1">
-                        <h2 className="text-2xl md:text-3xl font-bold text-neutral-900 mb-2">
+                      <div className="min-w-0 flex-1">
+                        <h2 className="mb-2 text-2xl font-bold text-neutral-900 md:text-3xl">
                           {study.title}
                         </h2>
-                        <div className="flex flex-wrap gap-4 text-sm md:text-base text-neutral-600">
-                          <Link prefetch={false} href={`/about/#${study.companyId}`} className="font-medium text-primary-700 hover:underline">{study.company}</Link>
+                        <div className="flex flex-wrap gap-4 text-sm text-neutral-600 md:text-base">
+                          <Link prefetch={false} href={`/about/#${study.companyId}`} className="font-medium text-primary-700 underline underline-offset-4">{study.company}</Link>
                         </div>
                       </div>
                     </div>
 
-                    {/* Content */}
                     <div className="space-y-6">
-                      {/* Results */}
-                      <div>
-                        <ul className="space-y-2">
-                          {study.results.map((result, idx) => (
-                            <li key={idx} className="flex items-start gap-3">
-                              <ArrowRightIcon className={`w-5 h-5 flex-shrink-0 mt-0.5 ${
-                                study.color === 'primary' ? 'text-primary-600' : 'text-accent-600'
-                              }`} />
-                              <span className="text-neutral-600">{result}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
                       {study.challenge && (
                         <div>
-                          <p className="text-neutral-600 leading-relaxed">
-                            {study.challenge}
-                          </p>
+                          <h3 className="mb-2 text-sm font-semibold text-primary-800">Problem</h3>
+                          <p className="max-w-prose text-lg leading-8 text-neutral-800">{study.challenge}</p>
                         </div>
                       )}
 
-                      {/* Solution */}
                       <div>
-                        <p className="text-neutral-600 leading-relaxed">
-                          {study.solution}
-                        </p>
+                        <h3 className="mb-2 text-sm font-semibold text-primary-800">What I did</h3>
+                        <p className="max-w-prose text-lg leading-8 text-neutral-800">{study.solution}</p>
                       </div>
+
+                      {study.results.length > 0 && (
+                        <div>
+                          <h3 className="mb-2 text-sm font-semibold text-primary-800">Result</h3>
+                          <ul className="space-y-2">
+                            {study.results.map((result, idx) => (
+                              <li key={idx} className="flex items-start gap-3">
+                                <ArrowRightIcon className={`mt-0.5 h-5 w-5 flex-shrink-0 ${
+                                  study.color === 'primary' ? 'text-primary-600' : 'text-accent-600'
+                                }`} />
+                                <span className="text-lg leading-8 text-neutral-800">{result}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
 
                       {study.technologies && (
                         <div>

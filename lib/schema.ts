@@ -1,7 +1,7 @@
 import type { BlogPost } from './data/blog';
 import { canonicalUrl } from './metadata';
 import type { Person, ProfilePage, WithContext, WebSite, BlogPosting } from 'schema-dts';
-import { PROFILE_IMAGE_PATH, SITE_CONFIG, SOCIAL_LINKS } from './constants';
+import { CONTACT_LINKS, PROFILE_IMAGE_PATH, RESUME_PDF_PATH, SITE_CONFIG, SOCIAL_LINKS } from './constants';
 
 const personId = canonicalUrl('/') + '#person';
 const websiteId = canonicalUrl('/') + '#website';
@@ -34,7 +34,15 @@ export function getPersonSchema(): WithContext<Person> {
         description: 'Bachelor\'s Degree in Computer Engineering (ranked first of 200)',
       },
     ],
-    description: SITE_CONFIG.description,
+    description: SITE_CONFIG.summary,
+    disambiguatingDescription: SITE_CONFIG.description,
+    homeLocation: { '@type': 'Place', name: 'Tehran, Iran' },
+    subjectOf: {
+      '@type': 'DigitalDocument',
+      name: 'Mahdi Akbari Zarkesh resume',
+      encodingFormat: 'application/pdf',
+      url: new URL(RESUME_PDF_PATH, SITE_CONFIG.url).href,
+    },
     knowsAbout: [
       'Engineering Management',
       'Technical Leadership',
@@ -72,7 +80,7 @@ export function getPersonSchema(): WithContext<Person> {
       },
     ],
     award: 'Ranked first of 200 in Computer Engineering at Ferdowsi University of Mashhad',
-    sameAs: SOCIAL_LINKS.map(({ href }) => href),
+    sameAs: [...SOCIAL_LINKS.map(({ href }) => href), CONTACT_LINKS.telegram.channel.url],
     address: {
       '@type': 'PostalAddress',
       addressCountry: 'IR',

@@ -36,7 +36,8 @@ How the pages connect (13 Dec 2026):
 - Each case study names the skill categories it is evidence for (`skills`) and the case studies next to it (`related`). A skill id must be one of the ids in `lib/data/homepage.ts`. A case-study id that does not exist stops the build (`caseStudiesByIds`).
 - Home: every "Selected work" card (`href` in `HIGHLIGHTS`) and every skill card ("In practice") links to its case study.
 - Portfolio: each case study links to its skills on the home page, to its related case studies, to its employer in the About timeline and to its article.
-- About lists the case studies of each role. Services does the same for each role and each review. An article that belongs to a case study links back to it.
+- About lists the case studies of each role. Services does the same for each role and each review. The Senior Software Engineer card includes the update service, the A/B library and the service merges, the same Cafe Bazaar work named on About.
+- An article that belongs to a case study links back to it. The main article is the case study's `article` field. `ARTICLE_CASE_STUDY` adds the rest: the RAG and memory articles point at the OKTAI case study, the release-criteria article points at agent evals, the review-rules article points at team growth, and the Sharif talk report points at the update service.
 - To add a case study, add one entry in `lib/data/case-studies.ts`, then add its id to the roles and skills it belongs to. Never copy a case study into a page.
 
 The employment timeline distinguishes three roles.
@@ -45,7 +46,7 @@ The employment timeline distinguishes three roles.
 2. Software Engineer at Cafe Bazaar, September 2020 to July 2025.
 3. Software Engineer at Ferdowsi Cloud, October 2019 to September 2020.
 
-The update service handled 10,000+ requests per second at peak, with p99 latency under 70 ms and 99.9% uptime on the main endpoint. It processed data in memory, using pre-processing and distributed synchronization. He designed the payment and wallet platform as a state machine, so invalid transitions could not happen, the system recovered from unexpected states and support calls fell. He traced the ad-service failure with monitoring, Sentry and distributed tracing. The team that grew from 2 to 11 was at Alien Intellect, where his one-on-ones were monthly.
+The update service handled 10,000+ requests per second at peak, with p99 latency under 70 ms and 99.9% uptime on the main endpoint. It kept a 46 GB dataset in memory and processed requests with pre-processing and distributed synchronization. The article and case study also name gRPC for service calls and Kubernetes for scaling at peak. Those two details stay off the public resume PDF, which remains the Engineering Manager file. He designed the payment and wallet platform as a state machine, so invalid transitions could not happen, the system recovered from unexpected states and support calls fell. He traced the ad-service failure with monitoring, Sentry and distributed tracing. The team that grew from 2 to 11 was at Alien Intellect, where his one-on-ones were monthly.
 
 ### Services
 
@@ -87,7 +88,7 @@ Use the job titles in `lib/constants.ts` and a description specific to the page.
 
 ### Tone and voice
 
-- Start a case study with the engineering problem and what Mahdi did.
+- On the portfolio page, each card is labeled Problem, What I did, then Result. Start with the engineering problem and what Mahdi did. A card with no recorded problem skips the Problem label.
 - Explain the metric and name the service that produced it.
 - Use Go and Python where the work supports them.
 - Use a source when stating a measurement, date or academic rank.
@@ -147,9 +148,13 @@ The homepage links to the contact page and case studies. The contact form prepar
 
 ## Public discovery and resume
 
-The site sitemap includes the public resume PDF and all canonical HTML pages. Use the latest main resume (Engineering Manager | Hands-on Tech Lead | Distributed Systems & AI) at the existing public PDF path. Keep the resume aligned with the About and Portfolio pages and verify that its text and links extract correctly.
+The site sitemap includes the public resume PDF and all canonical HTML pages. Use the latest main resume (Engineering Manager | Hands-on Tech Lead | Distributed Systems & AI) at the existing public PDF path. The public file was replaced from `projects/Mahdi-Akbari-Zarkesh-Resume.pdf` on 29 Dec 2026. Keep the resume aligned with the About and Portfolio pages and verify that its text and links extract correctly.
 
-The static `/llms.txt` route points to the main profile, case studies, publications and selected articles. Update its selection when adding a stronger source. Link to the canonical HTML pages for citations. `robots.txt` signals search and AI-answer use and excludes Cloudflare utility routes from crawling.
+`SITE_CONFIG.summary` in `lib/constants.ts` is the paragraph for Person structured data and `llms.txt`. `SITE_CONFIG.description` stays the short line for the page description. Both use only numbers that are on the main resume. Do not add a ranking or a superlative.
+
+Color follows the resume. Navy `#15334A` is `primary-800` (wordmark and the closing band). Teal `#006F71` is `primary-600` (buttons, links and numbers). Copper is `accent` and only marks the second role. Long text stays in a column near 65 characters, in dark ink on a light ground. Do not put a sentence in a light gradient. The portfolio link list above the first card stays as it is.
+
+The static `/llms.txt` route points to the main profile, case studies, publications and selected articles. Update its selection when adding a stronger source. Link to the canonical HTML pages for citations. `robots.txt` signals search and AI-answer use and excludes Cloudflare utility routes from crawling. Each named AI crawler repeats that signal. A named group that only says `Allow: /` would drop it.
 
 ## Blog & Articles
 

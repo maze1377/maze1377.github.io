@@ -10,22 +10,26 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Resume palette. Navy is the wordmark and dark bands.
+        // Teal is buttons, links and numbers. Copper is the second role only.
         primary: {
-          50: '#eff6ff',
-          100: '#dbeafe',
-          200: '#bfdbfe',
-          300: '#93c5fd',
-          400: '#60a5fa',
-          500: '#3b82f6',
-          600: '#2563eb',
-          700: '#1d4ed8',
-          800: '#1e40af',
-          900: '#1e3a8a',
+          50: '#F3F8F8',
+          100: '#D7EBEC',
+          200: '#A9D4D6',
+          300: '#6BB3B6',
+          400: '#2F8C8F',
+          500: '#0B6A6C',
+          600: '#006F71',
+          700: '#00585A',
+          800: '#15334A',
+          900: '#0E2436',
         },
         accent: {
-          400: '#22d3ee',
-          500: '#06b6d4',
-          600: '#0891b2',
+          100: '#F8EFE6',
+          400: '#C4844E',
+          500: '#9A5418',
+          600: '#8A4B22',
+          700: '#7A3E16',
         },
         neutral: {
           50: '#fafafa',

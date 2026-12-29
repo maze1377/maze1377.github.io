@@ -2,4 +2,34 @@ User-agent: *
 Content-Signal: search=yes, ai-input=yes
 Disallow: /cdn-cgi/
 
+User-agent: GPTBot
+Content-Signal: search=yes, ai-input=yes
+Allow: /
+Disallow: /cdn-cgi/
+
+User-agent: OAI-SearchBot
+Content-Signal: search=yes, ai-input=yes
+Allow: /
+Disallow: /cdn-cgi/
+
+User-agent: ChatGPT-User
+Content-Signal: search=yes, ai-input=yes
+Allow: /
+Disallow: /cdn-cgi/
+
+User-agent: ClaudeBot
+Content-Signal: search=yes, ai-input=yes
+Allow: /
+Disallow: /cdn-cgi/
+
+User-agent: PerplexityBot
+Content-Signal: search=yes, ai-input=yes
+Allow: /
+Disallow: /cdn-cgi/
+
+User-agent: Google-Extended
+Content-Signal: search=yes, ai-input=yes
+Allow: /
+Disallow: /cdn-cgi/
+
 Sitemap: https://mahdiakbarizarkesh.ir/sitemap.xml

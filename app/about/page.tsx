@@ -97,16 +97,29 @@ export default function AboutPage() {
                 Talks and teaching
               </Link>
             </p>
-            <div className="prose prose-lg mx-auto text-left space-y-4">
+            <div className="mx-auto max-w-prose space-y-5 text-left text-lg leading-8 text-neutral-800">
+              <p>
+                I am an engineering manager and a hands-on tech lead. At Alien Intellect I grew engineering
+                from 2 to 11 and led OKTAI to private beta. At Cafe Bazaar I built the Go update service for
+                a marketplace with 51 million users. It handled 10,000+ requests per second at peak, with
+                p99 latency under 70 ms and 99.9% uptime.
+              </p>
               <p>
                 At Alien Intellect, users told us they wanted to describe a task once and have OKTAI handle
                 the steps. We shifted the roadmap from a dashboard to an agent. The original system split work
                 across five contexts. I led a{' '}
-                <Link href="/blog/unifying-production-ai-agent/" className="text-primary-700 underline">
+                <Link prefetch={false} href="/blog/unifying-production-ai-agent/" className="text-primary-700 underline underline-offset-4">
                   month-long rewrite of the agent service
                 </Link>{' '}
-                on the Claude Agent SDK. I built memory and document retrieval so users could pick up where
-                they left off and check the agent&apos;s answers against their documents.
+                on the Claude Agent SDK. I built{' '}
+                <Link prefetch={false} href="/blog/agent-memory-that-survives/" className="text-primary-700 underline underline-offset-4">
+                  memory
+                </Link>{' '}
+                and{' '}
+                <Link prefetch={false} href="/blog/rag-that-cites-sources/" className="text-primary-700 underline underline-offset-4">
+                  document retrieval
+                </Link>{' '}
+                so users could pick up where they left off and check the agent&apos;s answers against their documents.
               </p>
               <p>
                 I learned to think about failure while on call at Cafe Bazaar, where the marketplace served

@@ -38,7 +38,7 @@ export default function PrivacyPolicyPage() {
             <p className="text-lg md:text-xl text-neutral-600">
               The contact form opens a draft in your email app. You decide whether to send it.
             </p>
-            <div className="text-sm text-neutral-500">
+            <div className="text-sm text-neutral-600">
               Updated December 2, 2026
             </div>
           </div>
@@ -47,13 +47,13 @@ export default function PrivacyPolicyPage() {
 
       <section className="section bg-white">
         <div className="container-custom">
-          <div className="max-w-4xl mx-auto space-y-10">
+          <div className="mx-auto max-w-3xl space-y-10">
             {sections.map((section) => (
               <section key={section.id} className="glass rounded-3xl p-6 md:p-8">
                 <h2 className="text-2xl md:text-3xl font-bold text-neutral-900 mb-4">
                   {section.title}
                 </h2>
-                <div className="space-y-4 text-neutral-600">
+                <div className="max-w-prose space-y-4 text-lg leading-8 text-neutral-800">
                   {section.content.map((paragraph, index) => (
                     <p key={index} className="leading-relaxed">
                       {paragraph}
